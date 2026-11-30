@@ -6,7 +6,7 @@ The HCA Data Browser is built using [Next.js](https://nextjs.org/).
 
 ## Prerequisites
 
-Node.js 22.13.0 (see `.nvmrc`) is required to run the app.
+The Node.js version pinned in `.nvmrc` is required to run the app.
 
 ### 1. Clone the Repo
 

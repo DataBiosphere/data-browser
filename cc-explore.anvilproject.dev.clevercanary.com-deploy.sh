@@ -8,7 +8,7 @@ rm -rf ./out
 echo \"Deleting ./build/\"
 rm -rf ./build
 
-n "$(cat .nvmrc)"
+n auto
 npm ci
 
 mkdir -p build/explore/anvil-cmg

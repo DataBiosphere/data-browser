@@ -5,7 +5,7 @@ set -e
 echo \"Deleting ./out/\"
 rm -rf ./out
 
-n "$(cat .nvmrc)"
+n auto
 npm ci
 
 # Build
