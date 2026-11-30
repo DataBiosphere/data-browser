@@ -1,5 +1,4 @@
 import { AzulEntitiesStaticResponse } from "@databiosphere/findable-ui/lib/apis/azul/common/entities";
-import { Main as DXMain } from "@databiosphere/findable-ui/lib/components/Layout/components/Main/main.styles";
 import { EntityConfig } from "@databiosphere/findable-ui/lib/config/entities";
 import { getEntityConfig } from "@databiosphere/findable-ui/lib/config/utils";
 import { getEntityService } from "@databiosphere/findable-ui/lib/hooks/useEntityService";
@@ -55,15 +54,13 @@ const seedDatabase = async function seedDatabase( // TODO get rid of this duplic
 /**
  * Explore view page.
  * @param props - Explore view page props.
+ * @param props.data - Statically loaded entities response; absent for server-side fetched entities.
  * @param props.entityListType - Entity list type.
  * @returns Explore view component.
  */
-const IndexPage = ({
-  entityListType,
-  ...props
-}: ListPageProps): JSX.Element => {
+const IndexPage = ({ data, entityListType }: ListPageProps): JSX.Element => {
   if (!entityListType) return <></>;
-  return <ExploreView entityListType={entityListType} {...props} />;
+  return <ExploreView data={data?.hits} entityListType={entityListType} />;
 };
 
 /**
@@ -121,7 +118,5 @@ export const getStaticProps: GetStaticProps<
     props,
   };
 };
-
-IndexPage.Main = DXMain;
 
 export default IndexPage;

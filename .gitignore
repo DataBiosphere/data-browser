@@ -63,9 +63,10 @@ _templates
 #Python
 __pycache__/
 *.egg-info/
-/analytics/**/_build
 /analytics/**/site/
 /analytics/venv
+/analytics/.venv
+.ruff_cache/
 
 # Credentials
 .credentials/

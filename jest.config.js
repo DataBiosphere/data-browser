@@ -20,10 +20,15 @@ const customJestConfig = {
     // chain, which next/jest leaves untransformed; stub it (no test renders markdown).
     "^@databiosphere/findable-ui/lib/components/MarkdownRenderer/markdownRenderer$":
       "<rootDir>/__mocks__/markdownRenderer.tsx",
-    "^ky$": "<rootDir>/__mocks__/ky.ts",
   },
   testEnvironment: "jest-environment-jsdom",
-  testPathIgnorePatterns: ["/node_modules/", "/e2e/", "/analytics/"],
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "/e2e/",
+    "/analytics/",
+    // Shared helpers for the view model builder tests, not test suites.
+    "/__tests__/viewModelBuilders/utils/",
+  ],
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async

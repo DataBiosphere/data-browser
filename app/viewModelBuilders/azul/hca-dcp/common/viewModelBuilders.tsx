@@ -56,6 +56,7 @@ import {
 } from "../../../../../site-config/hca-dcp/category";
 import { EXPORT_ROUTE } from "../../../../../site-config/hca-dcp/ma-dev/export/routes";
 import {
+  filterUniqueValues,
   processAggregatedBooleanOrArrayValue,
   processAggregatedOrArrayValue,
   processEntityArrayValue,
@@ -84,6 +85,7 @@ import { DATE_TIME_FORMAT_OPTIONS } from "../../../common/contants";
 import { formatDate } from "../../../common/utils";
 import { mapAccessions } from "./accessionMapper/accessionMapper";
 import { Accession } from "./accessionMapper/entities";
+import { AGE_UNIT_ABBREVIATION } from "./constants";
 import { DATA_SUMMARY_DISPLAY_TEXT } from "./dataSummaryMapper/constants";
 import { mapProjectDataSummary } from "./dataSummaryMapper/dataSummaryMapper";
 import { AnalysisPortal } from "./projectMapper/projectEdits/entities";
@@ -401,20 +403,6 @@ export const buildAggregatedSampleEntityType = (
       entityResponse.samples,
       HCA_DCP_CATEGORY_KEY.SAMPLE_ENTITY_TYPE
     ),
-  };
-};
-
-/**
- * Build props for the aggregated sample ID NTagCell component from the given entity response.
- * @param entityResponse - Response model return from the entity response API.
- * @returns model to be used as props for the NTagCell component.
- */
-export const buildAggregatedSampleId = (
-  entityResponse: ProjectsResponse | FilesResponse
-): React.ComponentProps<typeof C.NTagCell> => {
-  return {
-    label: getPluralizedMetadataLabel(METADATA_KEY.SAMPLE_ID),
-    values: processAggregatedOrArrayValue(entityResponse.samples, "id"),
   };
 };
 
@@ -927,22 +915,14 @@ export const buildExportEntityToTerra = (
 };
 
 /**
- * Build props for export BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export function buildExportHero(
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> {
-  const { exploreState } = viewContext;
-  const { tabValue } = exploreState || {};
+export function buildExportHero(): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> {
   return {
-    breadcrumbs: [
-      { path: `/${tabValue}`, text: "Explore" },
-      { path: "", text: "Export Selected Data" },
-    ],
+    breadcrumbs: [{ path: "", text: "Export Selected Data" }],
     title: "Choose Export Method",
   };
 }
@@ -967,54 +947,33 @@ export const buildExportMethodBulkDownload = (
 };
 
 /**
- * Build props for download curl command BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for download curl command ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroCurlCommand = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = 'Download Selected Data Using "curl"';
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroCurlCommand = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero('Download Selected Data Using "curl"');
 };
 
 /**
- * Build props for manifest download BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for manifest download ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroManifestDownload = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Request File Manifest";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroManifestDownload = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Request File Manifest");
 };
 
 /**
- * Build props for export to terra BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export to terra ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroTerra = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Export to Terra";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroTerra = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Export to Terra");
 };
 
 /**
@@ -1251,18 +1210,16 @@ export function getExportSelectedDataSummary(
 }
 
 /**
- * Build props for managed access BackPageHero component from the given projects response.
+ * Build props for managed access ExploreBackPageHero component from the given projects response.
  * @param projectsResponse - Response model return from projects API.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildMAHero = (
-  projectsResponse: ProjectsResponse,
-  viewContext: ViewContext<ProjectsResponse>
-): React.ComponentProps<typeof C.BackPageHero> => {
+  projectsResponse: ProjectsResponse
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   return {
     actions: getProjectCallToAction(projectsResponse),
-    breadcrumbs: getProjectBreadcrumbs(projectsResponse, viewContext),
+    breadcrumbs: getProjectBreadcrumbs(projectsResponse),
     title: processEntityValue(projectsResponse.projects, "projectTitle"),
   };
 };
@@ -1393,19 +1350,6 @@ export const buildSampleEntityType = (
 };
 
 /**
- * Build props for sample identifier BasicCell component from the given sample response.
- * @param samplesResponse - Response model return from samples API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildSampleId = (
-  samplesResponse: SamplesResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: processEntityValue(samplesResponse.samples, "id"),
-  };
-};
-
-/**
  * Build props for the model organ BasicCell component from the given samples response.
  * @param samplesResponse - Response model return from the samples API.
  * @returns model to be used as props for the BasicCell component.
@@ -1501,7 +1445,7 @@ export function filterBioNetworks(
 /**
  * Returns age and age unit object values.
  * @param donorOrganisms - Donor organisms.
- * @returns age and age unit values.
+ * @returns age and age unit values, each listed once in first-seen order, with null values removed.
  */
 function processDonorOrganismAge(
   donorOrganisms: AggregatedDonorOrganismResponse[]
@@ -1514,14 +1458,16 @@ function processDonorOrganismAge(
         let formattedAge = organismAge.value;
         if (organismAge.unit) {
           // Only add unit if there is a value.
-          const truncatedUnit = organismAge.unit.charAt(0); // For example, convert year to y.
-          formattedAge += ` ${truncatedUnit}`;
+          const abbreviatedUnit =
+            AGE_UNIT_ABBREVIATION[organismAge.unit] ??
+            organismAge.unit.charAt(0); // For example, convert year to y.
+          formattedAge += ` ${abbreviatedUnit}`;
         }
         return formattedAge;
       }
       return organismAge;
     });
-  return processNullElements(organismAges);
+  return processNullElements(filterUniqueValues(organismAges));
 }
 
 /**
@@ -1822,18 +1768,15 @@ function getExportMethodAccessibility(
 }
 
 /**
- * Returns breadcrumbs and title for export method Hero component.
- * @param explorePath - Explore path.
+ * Returns breadcrumbs and title for export method ExploreBackPageHero component.
  * @param title - Export method title.
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getExportMethodHero(
-  explorePath: string,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
-      { path: `/${explorePath}`, text: "Explore" },
       { path: "/export", text: "Export Selected Data" },
       { path: "", text: title },
     ],
@@ -2132,27 +2075,18 @@ export function getProjectAggregateLastModifiedDate(
 }
 
 /**
- * Returns project related breadcrumbs.
+ * Returns project related breadcrumbs, following the "Explore" breadcrumb.
  * @param projectsResponse - Response model return from projects API.
- * @param viewContext - View context.
  * @returns project breadcrumbs.
  */
 export function getProjectBreadcrumbs(
-  projectsResponse: ProjectsResponse,
-  viewContext?: ViewContext<ProjectsResponse>
+  projectsResponse: ProjectsResponse
 ): Breadcrumb[] {
-  const { exploreState } = viewContext || {};
-  const { tabValue } = exploreState || {};
-  const firstCrumb = { path: `/${tabValue}`, text: "Explore" };
   const projectTitle = processEntityValue(
     projectsResponse.projects,
     "projectTitle"
   );
-  const breadcrumbs = [firstCrumb];
-  if (projectTitle) {
-    breadcrumbs.push({ path: "", text: projectTitle });
-  }
-  return breadcrumbs;
+  return projectTitle ? [{ path: "", text: projectTitle }] : [];
 }
 
 /**

@@ -3,11 +3,11 @@ import {
   ComponentsConfig,
 } from "@databiosphere/findable-ui/lib/config/entities";
 import * as C from "../../../../app/components";
-import { RAS } from "../../../../app/components/anvil/banner/RAS/ras";
+import { RASRecertification } from "../../../../app/components/anvil/banner/RASRecertification/rasRecertification";
 
 export const announcements: ComponentsConfig = [
   {
     component: C.Announcements,
-    props: { generalAnnouncement: <RAS /> },
+    props: { generalAnnouncement: <RASRecertification /> },
   } as ComponentConfig<typeof C.Announcements>,
 ];

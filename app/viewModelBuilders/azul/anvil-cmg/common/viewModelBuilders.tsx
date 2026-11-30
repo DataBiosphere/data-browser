@@ -9,7 +9,6 @@ import {
 import { ALERT_PROPS } from "@databiosphere/findable-ui/lib/components/common/Alert/constants";
 import { Breadcrumb } from "@databiosphere/findable-ui/lib/components/common/Breadcrumbs/breadcrumbs";
 import { CallToAction } from "@databiosphere/findable-ui/lib/components/common/Button/components/CallToActionButton/callToActionButton";
-import { STATUS_BADGE_COLOR } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 import {
   FileSummaryFacet,
   FileSummaryTerm,
@@ -20,6 +19,8 @@ import { CurrentQuery } from "@databiosphere/findable-ui/lib/components/Export/c
 import { Summary } from "@databiosphere/findable-ui/lib/components/Export/components/ExportSummary/components/ExportSelectedDataSummary/exportSelectedDataSummary";
 import { AzulFileDownload } from "@databiosphere/findable-ui/lib/components/Index/components/AzulFileDownload/azulFileDownload";
 import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
+import type { IdentityChipProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/components/Chips/components/Chip/types";
+import type { IdentityLinkProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/types";
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
@@ -29,6 +30,8 @@ import {
 } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/utils";
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
 import { SIZE } from "@databiosphere/findable-ui/lib/styles/common/constants/size";
+import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
+import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
 import { CategoryKeyLabel } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/entities";
 import {
   mapCategoryKeyLabel,
@@ -38,6 +41,7 @@ import {
   ChipProps as MChipProps,
   FadeProps as MFadeProps,
   Tooltip,
+  Typography,
 } from "@mui/material";
 import React, { ComponentProps, ReactNode } from "react";
 import {
@@ -54,15 +58,15 @@ import {
   AggregatedDonorResponse,
 } from "../../../../apis/azul/anvil-cmg/common/aggregatedEntities";
 import {
-  ActivityEntityResponse,
-  BioSampleEntityResponse,
   DonorEntityResponse,
-  FileEntityResponse,
   FileFormat,
   LibraryEntityResponse,
 } from "../../../../apis/azul/anvil-cmg/common/entities";
 import {
+  ActivitiesResponse,
+  BioSamplesResponse,
   DatasetsResponse,
+  DonorsResponse,
   EntityResponse,
   FilesResponse,
   SummaryResponse,
@@ -113,15 +117,19 @@ import { SUMMARY_DISPLAY_TEXT } from "./summaryMapper/constants";
 import { mapExportSummary } from "./summaryMapper/summaryMapper";
 
 /**
- * Build props for activity type BasicCell component from the given activities response.
- * @param response - Response model return from activities API.
- * @returns model to be used as props for the BasicCell component.
+ * Build props for the activity IdentityCell component from the given activities response.
+ * The document ID is the title, in plain text as activities have no detail page. The activity type renders as a chip,
+ * and the subtitle is the dataset title, or the dataset count when there is more than one.
+ * @param response - Response model return from index/activities API endpoint.
+ * @returns model to be used as props for the IdentityCell component.
  */
-export const buildActivityType = (
-  response: ActivityEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
+export const buildActivityIdentity = (
+  response: ActivitiesResponse
+): React.ComponentProps<typeof C.IdentityCell> => {
   return {
-    value: getActivityType(response),
+    chips: getIdentityChips("activity type", [getActivityType(response)]),
+    subtitle: getIdentityDatasetsSubtitle(response),
+    title: { label: getDocumentId(response), url: "" },
   };
 };
 
@@ -216,41 +224,20 @@ export const buildAlertExportWarning = (
 };
 
 /**
- * Build props for anatomical site BasicCell component from the given index/biosamples response.
- * @param response - Response model return from index/biosamples API.
- * @returns model to be used as props for the BasicCell component.
+ * Build props for the biosample IdentityCell component from the given biosamples response.
+ * The biosample ID is the title, in plain text as biosamples have no detail page. The biosample type, anatomical site
+ * and organism type values render as chips, and the subtitle is the dataset title, or the dataset count when there is
+ * more than one.
+ * @param response - Response model return from index/biosamples API endpoint.
+ * @returns model to be used as props for the IdentityCell component.
  */
-export const buildAnatomicalSite = (
-  response: BioSampleEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
+export const buildBioSampleIdentity = (
+  response: BioSamplesResponse
+): React.ComponentProps<typeof C.IdentityCell> => {
   return {
-    value: getAnatomicalSite(response),
-  };
-};
-
-/**
- * Build props for biosample id BasicCell component from the given index/biosamples response.
- * @param response - Response model return from index/biosamples API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildBioSampleId = (
-  response: BioSampleEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getBioSampleId(response),
-  };
-};
-
-/**
- * Build props for biosample type BasicCell component from the given index/biosamples response.
- * @param response - Response model return from index/biosamples API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildBioSampleType = (
-  response: BioSampleEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getBioSampleType(response),
+    chips: getBioSampleIdentityChips(response),
+    subtitle: getIdentityDatasetsSubtitle(response),
+    title: { label: getBioSampleId(response), url: "" },
   };
 };
 
@@ -269,19 +256,6 @@ export const buildBioSampleTypes = (
 };
 
 /**
- * Build props for consent group BasicCell component from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildConsentGroup = (
-  datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getConsentGroup(datasetsResponse),
-  };
-};
-
-/**
  * Build props for the cohort DownloadSection component.
  * @param _ - Unused.
  * @param viewContext - View context.
@@ -292,39 +266,6 @@ export const buildCohortDownloadSectionProps = (
   viewContext: ViewContext<DatasetsResponse>
 ): { viewContext: ViewContext<DatasetsResponse> } => {
   return { viewContext };
-};
-
-/**
- * Build props for data modality NTagCell component from the given response.
- * @param response - Response model return from API.
- * @returns model to be used as props for the NTagCell component.
- */
-export const buildDataModality = (
-  response: FilesResponse
-): React.ComponentProps<typeof C.NTagCell> => {
-  return {
-    label: getPluralizedMetadataLabel(METADATA_KEY.DATA_MODALITY),
-    values: processEntityArrayValue(response.files, "data_modality"),
-  };
-};
-
-/**
- * Build dataset StatusBadge component from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the StatusBadge component.
- */
-export const buildDatasetAccess = (
-  datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.StatusBadge> => {
-  const isAccessGranted = isDatasetAccessible(datasetsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Granted" : "Required";
-  return {
-    color,
-    label,
-  };
 };
 
 /**
@@ -385,8 +326,7 @@ export const buildDatasetDetails = (
 };
 
 /**
- * Build base breadcrumbs for dataset export. Includes link to all datasets and
- * the selected dataset.
+ * Build base breadcrumbs for dataset export, following the "Explore" breadcrumb. Includes a link to the selected dataset.
  * @param datasetsResponse  - Response model return from datasets API.
  * @returns array of breadcrumbs to be used by dataset export and dataset export method pages.
  */
@@ -395,20 +335,17 @@ export function buildDatasetExportBreadcrumbs(
 ): Breadcrumb[] {
   const datasetPath = buildDatasetPath(datasetsResponse);
   const datasetTitle = getDatasetTitle(datasetsResponse);
-  return [
-    { path: "/datasets", text: "Datasets" },
-    { path: datasetPath, text: datasetTitle },
-  ];
+  return [{ path: datasetPath, text: datasetTitle }];
 }
 
 /**
- * Build props for dataset export BackPageHero component.
+ * Build props for dataset export ExploreBackPageHero component.
  * @param datasetsResponse  - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export function buildDatasetExportHero(
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
       ...buildDatasetExportBreadcrumbs(datasetsResponse),
@@ -420,15 +357,15 @@ export function buildDatasetExportHero(
 }
 
 /**
- * Returns breadcrumbs and title for dataset export method Hero component.
+ * Returns breadcrumbs and title for dataset export method ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
  * @param title - Short export method description (e.g. Request File Manifest).
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getDatasetExportMethodHero(
   datasetsResponse: DatasetsResponse,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   const datasetPath = buildDatasetPath(datasetsResponse);
   return {
     breadcrumbs: [
@@ -441,25 +378,25 @@ function getDatasetExportMethodHero(
 }
 
 /**
- * Build props for dataset manifest download BackPageHero component.
+ * Build props for dataset manifest download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroManifestDownload = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = "File Manifest";
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
 
 /**
- * Build props for dataset manifest download BackPageHero component.
+ * Build props for dataset manifest download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroTerraExport = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = "Analyze in Terra";
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
@@ -520,13 +457,13 @@ export const buildDatasetExportMethodTerra = (
 };
 
 /**
- * Build props for dataset curl download BackPageHero component.
+ * Build props for dataset curl download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroCurlCommand = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = 'Download Selected Data Using "curl"';
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
@@ -589,7 +526,7 @@ export const buildDatasetDownloadCurlCommand = (
 export const buildDatasetExportToPlatform = (
   props: Pick<
     ComponentProps<typeof C.ExportToPlatform>,
-    "buttonLabel" | "description" | "successTitle" | "title"
+    "buttonLabel" | "description" | "platformImport" | "successTitle" | "title"
   >
 ): ((
   response: DatasetsResponse,
@@ -609,16 +546,15 @@ export const buildDatasetExportToPlatform = (
 };
 
 /**
- * Build props for dataset ExportToPlatform BackPageHero component.
+ * Build props for dataset ExportToPlatform ExploreBackPageHero component.
  * @param title - Title of the export method.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportToPlatformHero = (
   title: string
 ): ((
-  response: DatasetsResponse,
-  viewContext: ViewContext<unknown>
-) => React.ComponentProps<typeof C.BackPageHero>) => {
+  response: DatasetsResponse
+) => React.ComponentProps<typeof C.ExploreBackPageHero>) => {
   return (response: DatasetsResponse) => {
     return getDatasetExportMethodHero(response, title);
   };
@@ -635,7 +571,7 @@ export const buildDatasetExportToPlatformMethod = ({
   ...props
 }: Pick<
   ComponentProps<typeof ExportMethod>,
-  "description" | "icon" | "route" | "title"
+  "comingSoon" | "description" | "icon" | "route" | "title"
 >): ((
   response: DatasetsResponse,
   viewContext: ViewContext<unknown>
@@ -645,25 +581,42 @@ export const buildDatasetExportToPlatformMethod = ({
     return {
       ...props,
       ...getExportMethodAccessibility(viewContext),
-      comingSoon: true,
       route: `${datasetPath}${route}`,
     };
   };
 };
 
 /**
- * Build props for BackPageHero component from the given datasets response.
+ * Build props for ExploreBackPageHero component from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetHero = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   return {
     actions: getDatasetRequestAccess(datasetsResponse),
     breadcrumbs: getDatasetBreadcrumbs(datasetsResponse),
     callToAction: getDatasetCallToAction(datasetsResponse),
     title: getDatasetTitle(datasetsResponse),
+  };
+};
+
+/**
+ * Build props for the dataset IdentityCell component from the given datasets response.
+ * The title links to the dataset, and the access, identifier and consent group values render as chips.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the IdentityCell component.
+ */
+export const buildDatasetIdentity = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.IdentityCell> => {
+  return {
+    chips: getDatasetIdentityChips(datasetsResponse),
+    title: {
+      label: getDatasetTitle(datasetsResponse),
+      url: buildDatasetPath(datasetsResponse),
+    },
   };
 };
 
@@ -722,34 +675,6 @@ export const buildDatasetTerraExport = (
 };
 
 /**
- * Build dataset title Link component from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the Link component.
- */
-export const buildDatasetTitle = (
-  datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.Link> => {
-  return {
-    label: getDatasetTitle(datasetsResponse),
-    url: `/datasets/${getDatasetEntryId(datasetsResponse)}`,
-  };
-};
-
-/**
- * Build dataset ID NTagCell component from the given entity response.
- * @param response - Response model return from Azul that includes aggregated datasets.
- * @returns model to be used as props for the NTagCell component.
- */
-export const buildDatasetTitles = (
-  response: AggregatedDatasetResponse
-): React.ComponentProps<typeof C.NTagCell> => {
-  return {
-    label: getPluralizedMetadataLabel(METADATA_KEY.DATASET_NAME),
-    values: getAggregatedDatasetTitles(response),
-  };
-};
-
-/**
  * Build props for diagnosis type NTagCell component from the given entity response.
  * @param response - Response model return from Azul that includes aggregated diagnoses.
  * @returns model to be used as props for the NTagCell component.
@@ -773,33 +698,27 @@ export const buildDiagnosesPhenotype = (
 ): React.ComponentProps<typeof C.NTagCell> => {
   return {
     label: getPluralizedMetadataLabel(METADATA_KEY.PHENOTYPE),
-    values: processAggregatedOrArrayValue(response.diagnoses, "phenotype"),
+    values: processAggregatedOrArrayValue(response.diagnoses, "phenotype").map(
+      mapDiagnosisValue
+    ),
   };
 };
 
 /**
- * Build props for donor ID BasicCell component from the given donors response.
+ * Build props for the donor IdentityCell component from the given donors response.
+ * The donor ID is the title, in plain text as donors have no detail page. The organism type, phenotypic sex and
+ * reported ethnicity values render as chips, and the subtitle is the dataset title, or the dataset count when there is
+ * more than one.
  * @param response - Response model return from index/donors API endpoint.
- * @returns model to be used as props for the BasicCell component.
+ * @returns model to be used as props for the IdentityCell component.
  */
-export const buildDonorId = (
-  response: DonorEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
+export const buildDonorIdentity = (
+  response: DonorsResponse
+): React.ComponentProps<typeof C.IdentityCell> => {
   return {
-    value: getDonorId(response),
-  };
-};
-
-/**
- * Build props for document ID BasicCell component from the given activities response.
- * @param response - Response model return from activities API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildDocumentId = (
-  response: ActivityEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getDocumentId(response),
+    chips: getDonorIdentityChips(response),
+    subtitle: getIdentityDatasetsSubtitle(response),
+    title: { label: getDonorId(response), url: "" },
   };
 };
 
@@ -835,57 +754,36 @@ export const buildExportCurrentQuery = (
 };
 
 /**
- * Build props for export BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export function buildExportHero(
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> {
-  const { exploreState } = viewContext;
-  const { tabValue } = exploreState || {};
+export function buildExportHero(): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> {
   return {
-    breadcrumbs: [
-      { path: `/${tabValue}`, text: "Explore" },
-      { path: "", text: "Export Selected Data" },
-    ],
+    breadcrumbs: [{ path: "", text: "Export Selected Data" }],
     title: "Choose Export Method",
   };
 }
 
 /**
- * Build props for manifest download BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for manifest download ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroManifestDownload = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Request File Manifest";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroManifestDownload = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Request File Manifest");
 };
 
 /**
- * Build props for export to terra BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export to terra ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroTerra = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, "Export to Terra");
+export const buildExportMethodHeroTerra = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Export to Terra");
 };
 
 /**
@@ -981,20 +879,13 @@ export const buildExportMethodBulkDownload = (
 };
 
 /**
- * Build props for download curl command BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for download curl command ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroCurlCommand = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = 'Download Selected Data Using "curl"';
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroCurlCommand = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero('Download Selected Data Using "curl"');
 };
 
 /**
@@ -1029,7 +920,7 @@ export const buildExportSelectedDataSummary = (
 export const buildExportToPlatform = (
   props: Pick<
     ComponentProps<typeof C.ExportToPlatform>,
-    "buttonLabel" | "description" | "successTitle" | "title"
+    "buttonLabel" | "description" | "platformImport" | "successTitle" | "title"
   >
 ): ((
   _: unknown,
@@ -1052,22 +943,14 @@ export const buildExportToPlatform = (
 };
 
 /**
- * Build props for ExportToPlatform BackPageHero component.
+ * Build props for ExportToPlatform ExploreBackPageHero component.
  * @param title - Title of the export method.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns view builder returning props for the ExploreBackPageHero component.
  */
 export const buildExportToPlatformHero = (
   title: string
-): ((
-  _: unknown,
-  viewContext: ViewContext<unknown>
-) => React.ComponentProps<typeof C.BackPageHero>) => {
-  return (_, viewContext) => {
-    const {
-      exploreState: { tabValue },
-    } = viewContext;
-    return getExportMethodHero(tabValue, title);
-  };
+): (() => React.ComponentProps<typeof C.ExploreBackPageHero>) => {
+  return () => getExportMethodHero(title);
 };
 
 /**
@@ -1078,7 +961,7 @@ export const buildExportToPlatformHero = (
 export const buildExportToPlatformMethod = (
   props: Pick<
     ComponentProps<typeof ExportMethod>,
-    "description" | "icon" | "route" | "title"
+    "comingSoon" | "description" | "icon" | "route" | "title"
   >
 ): ((
   _: unknown,
@@ -1088,7 +971,6 @@ export const buildExportToPlatformMethod = (
     return {
       ...props,
       ...getExportMethodAccessibility(viewContext),
-      comingSoon: true,
     };
   };
 };
@@ -1120,20 +1002,6 @@ export const buildExportToTerra = (
     manifestDownloadFormat: MANIFEST_DOWNLOAD_FORMAT.VERBATIM_PFB,
     manifestDownloadFormats: [MANIFEST_DOWNLOAD_FORMAT.VERBATIM_PFB],
     speciesFacetName: ANVIL_CMG_CATEGORY_KEY.DONOR_ORGANISM_TYPE,
-  };
-};
-
-/**
- * Build props for file data modality NTagCell component from the given files response.
- * @param response - Response model return from index/files API endpoint.
- * @returns model to be used as props for the NTagCell component.
- */
-export const buildFileDataModality = (
-  response: FileEntityResponse
-): React.ComponentProps<typeof C.NTagCell> => {
-  return {
-    label: getPluralizedMetadataLabel(METADATA_KEY.DATA_MODALITY),
-    values: getFileDataModalities(response),
   };
 };
 
@@ -1179,28 +1047,22 @@ export const buildFileDownloadWithTooltip = (
 };
 
 /**
- * Build props for file ID BasicCell component from the given files response.
+ * Build props for the file IdentityCell component from the given files response.
+ * The file name is the title, in plain text as files have no detail page. The file format and data modality values
+ * render as chips, and the subtitle is the dataset title, or the dataset count when there is more than one.
  * @param response - Response model return from index/files API endpoint.
- * @returns model to be used as props for the BasicCell component.
+ * @returns model to be used as props for the IdentityCell component.
  */
-export const buildFileName = (
-  response: FileEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
+export const buildFileIdentity = (
+  response: FilesResponse
+): React.ComponentProps<typeof C.IdentityCell> => {
   return {
-    value: getFileName(response),
-  };
-};
-
-/**
- * Build props for file format BasicCell component from the given files response.
- * @param response - Response model return from index/files API endpoint.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildFileFormat = (
-  response: FileEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getFileFormat(response),
+    chips: [
+      ...getIdentityChips("format", [getFileFormat(response)]),
+      ...getIdentityChips("data modality", getFileDataModalities(response)),
+    ],
+    subtitle: getIdentityDatasetsSubtitle(response),
+    title: { label: getFileName(response), url: "" },
   };
 };
 
@@ -1210,7 +1072,7 @@ export const buildFileFormat = (
  * @returns model to be used as props for the BasicCell component.
  */
 export const buildFileSize = (
-  response: FileEntityResponse
+  response: FilesResponse
 ): React.ComponentProps<typeof C.BasicCell> => {
   return {
     value: getFileSize(response),
@@ -1259,19 +1121,6 @@ export const buildManifestDownload = (
 };
 
 /**
- * Build props for organism type BasicCell component from the given donors response.
- * @param response - Response model return from index/donors API endpoint.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildOrganismType = (
-  response: DonorEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getOrganismType(response),
-  };
-};
-
-/**
  * Build props for organism type NTagCell component from the given entity response.
  * @param response - Response model return from Azul that includes aggregated donors.
  * @returns model to be used as props for the NTagCell component.
@@ -1282,19 +1131,6 @@ export const buildOrganismTypes = (
   return {
     label: getPluralizedMetadataLabel(METADATA_KEY.ORGANISM_TYPE),
     values: getAggregatedOrganismTypes(response),
-  };
-};
-
-/**
- * Build props for phenotypic sex BasicCell component from the given donors response.
- * @param response - Response model return from index/donors API endpoint.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildPhenotypicSex = (
-  response: DonorEntityResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getPhenotypicSex(response),
   };
 };
 
@@ -1322,19 +1158,6 @@ export const buildPrepMaterialName = (
 ): React.ComponentProps<typeof C.BasicCell> => {
   return {
     value: getPrepMaterialName(response),
-  };
-};
-
-/**
- * Build props for registered identifier BasicCell component from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BasicCell component.
- */
-export const buildRegisteredIdentifier = (
-  datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BasicCell> => {
-  return {
-    value: getDatasetRegisteredIdentifier(datasetsResponse),
   };
 };
 
@@ -1384,17 +1207,53 @@ function getAccessibleTransition(
 }
 
 /**
- * Returns dataset related breadcrumbs.
+ * Returns the biosample IdentityCell chips from the given biosamples response: biosample type, then anatomical site,
+ * then one chip per organism type. Unspecified values render no chip.
+ * @param response - Response model return from index/biosamples API endpoint.
+ * @returns IdentityCell chip props.
+ */
+function getBioSampleIdentityChips(
+  response: BioSamplesResponse
+): IdentityChipProps[] {
+  return [
+    ...getIdentityChips("biosample type", [getBioSampleType(response)]),
+    ...getIdentityChips("anatomical site", [getAnatomicalSite(response)]),
+    ...getIdentityChips("organism type", getAggregatedOrganismTypes(response)),
+  ];
+}
+
+/**
+ * Returns the dataset access chip color (success when access is granted, otherwise warning) from the given datasets
+ * response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns dataset access chip color.
+ */
+function getDatasetAccessColor(
+  datasetsResponse: DatasetsResponse
+): MChipProps["color"] {
+  return isDatasetAccessible(datasetsResponse)
+    ? CHIP_PROPS.COLOR.SUCCESS
+    : CHIP_PROPS.COLOR.WARNING;
+}
+
+/**
+ * Returns the dataset access status ("Granted" or "Required") from the given datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns dataset access status.
+ */
+function getDatasetAccessStatus(datasetsResponse: DatasetsResponse): string {
+  return isDatasetAccessible(datasetsResponse) ? "Granted" : "Required";
+}
+
+/**
+ * Returns dataset related breadcrumbs, following the "Explore" breadcrumb.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns dataset breadcrumbs.
  */
 export function getDatasetBreadcrumbs(
   datasetsResponse: DatasetsResponse
 ): Breadcrumb[] {
-  return [
-    { path: "/datasets", text: "Datasets" },
-    { path: "", text: getDatasetTitle(datasetsResponse) },
-  ];
+  return [{ path: "", text: getDatasetTitle(datasetsResponse) }];
 }
 
 /**
@@ -1420,17 +1279,21 @@ function getDatasetCallToAction(
 }
 
 /**
- * Returns dataset registered identifier from the given datasets response.
+ * Returns the unique dataset registered identifiers from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns registered identifier.
+ * @returns registered identifiers.
  */
-export function getDatasetRegisteredIdentifier(
+function getDatasetRegisteredIdentifiers(
   datasetsResponse: DatasetsResponse
-): string {
-  return takeArrayValueAt(
-    processEntityArrayValue(datasetsResponse.datasets, "registered_identifier"),
-    0
-  );
+): string[] {
+  return [
+    ...new Set(
+      processEntityArrayValue(
+        datasetsResponse.datasets,
+        "registered_identifier"
+      )
+    ),
+  ];
 }
 
 /**
@@ -1458,14 +1321,9 @@ function getDatasetRequestAccess(
 function getDatasetStatusBadge(
   datasetsResponse: DatasetsResponse
 ): Partial<MChipProps> {
-  const isAccessGranted = isDatasetAccessible(datasetsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Access Granted" : "Access Required";
   return {
-    color,
-    label,
+    color: getDatasetAccessColor(datasetsResponse),
+    label: `Access ${getDatasetAccessStatus(datasetsResponse)}`,
   };
 }
 
@@ -1483,12 +1341,51 @@ export function getDatasetId(datasetsResponse: DatasetsResponse): string {
 }
 
 /**
+ * Returns the dataset IdentityCell chips from the given datasets response: access, then one chip per specified
+ * registered identifier, then one chip per specified consent group.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns IdentityCell chip props.
+ */
+function getDatasetIdentityChips(
+  datasetsResponse: DatasetsResponse
+): IdentityChipProps[] {
+  return [
+    {
+      color: getDatasetAccessColor(datasetsResponse),
+      label: getIdentityChipLabel(
+        "access",
+        getDatasetAccessStatus(datasetsResponse)
+      ),
+    },
+    ...getIdentityChips(
+      "identifier",
+      getDatasetRegisteredIdentifiers(datasetsResponse)
+    ),
+    ...getIdentityChips("consent group", getConsentGroup(datasetsResponse)),
+  ];
+}
+
+/**
  * Returns dataset title from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns dataset title.
  */
 export function getDatasetTitle(datasetsResponse: DatasetsResponse): string {
   return processEntityValue(datasetsResponse.datasets, "title", LABEL.NONE);
+}
+
+/**
+ * Returns the donor IdentityCell chips from the given donors response: organism type, then phenotypic sex, then one
+ * chip per reported ethnicity. Unspecified values render no chip.
+ * @param response - Response model return from index/donors API endpoint.
+ * @returns IdentityCell chip props.
+ */
+function getDonorIdentityChips(response: DonorsResponse): IdentityChipProps[] {
+  return [
+    ...getIdentityChips("organism type", [getOrganismType(response)]),
+    ...getIdentityChips("phenotypic sex", [getPhenotypicSex(response)]),
+    ...getIdentityChips("reported ethnicity", getReportedEthnicities(response)),
+  ];
 }
 
 /**
@@ -1579,18 +1476,15 @@ function getExportMethodAccessibility(
 }
 
 /**
- * Returns breadcrumbs and title for export method Hero component.
- * @param explorePath - Explore path.
+ * Returns breadcrumbs and title for export method ExploreBackPageHero component.
  * @param title - Export method title.
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getExportMethodHero(
-  explorePath: string,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
-      { path: `/${explorePath}`, text: "Explore" },
       { path: "/export", text: "Export Selected Data" },
       { path: "", text: title },
     ],
@@ -1726,6 +1620,62 @@ function getFormFacets(fileManifestState: FileManifestState): FormFacet {
 }
 
 /**
+ * Returns an IdentityCell chip label: the field name in light ink, then its value.
+ * @param label - Field name, in lowercase.
+ * @param value - Field value.
+ * @returns chip label.
+ */
+function getIdentityChipLabel(label: string, value: string): ReactNode {
+  return (
+    <>
+      <Typography
+        color={TYPOGRAPHY_PROPS.COLOR.INK_LIGHT}
+        component="span"
+        variant={TYPOGRAPHY_PROPS.VARIANT.BODY_SMALL_400}
+      >
+        {label}
+      </Typography>{" "}
+      <Typography color={TYPOGRAPHY_PROPS.COLOR.INK_MAIN} component="span">
+        {value}
+      </Typography>
+    </>
+  );
+}
+
+/**
+ * Returns one IdentityCell chip per specified value, each labelled with the given field name.
+ * @param label - Field name, in lowercase.
+ * @param values - Field values.
+ * @returns IdentityCell chip props.
+ */
+function getIdentityChips(
+  label: string,
+  values: string[]
+): IdentityChipProps[] {
+  return values
+    .filter(isSpecifiedValue)
+    .map((value) => ({ label: getIdentityChipLabel(label, value) }));
+}
+
+/**
+ * Returns the IdentityCell subtitle from the given response's aggregated datasets: the dataset title, or the dataset
+ * count (by unique dataset ID) when there is more than one. The subtitle is plain text; aggregated datasets are
+ * identified by dataset ID only, and the dataset detail page is keyed by the dataset's entry ID.
+ * @param response - Response model return from Azul that includes aggregated datasets.
+ * @returns IdentityCell subtitle props, or undefined when there is no specified dataset.
+ */
+function getIdentityDatasetsSubtitle(
+  response: AggregatedDatasetResponse
+): IdentityLinkProps | undefined {
+  const datasetCount =
+    getAggregatedDatasetIds(response).filter(isSpecifiedValue).length;
+  if (datasetCount > 1) return { label: `${datasetCount} datasets`, url: "" };
+  const [title] = getAggregatedDatasetTitles(response).filter(isSpecifiedValue);
+  if (!title) return;
+  return { label: title, url: "" };
+}
+
+/**
  * Boolean to filter out any selected filters that have dataset ID as the category key.
  * @param filter - Selected filter.
  * @returns true if the filter category key is not dataset ID.
@@ -1821,6 +1771,16 @@ export function hasNRESConsentGroup(
 function isResponseReady(datasetsResponse: DatasetsResponse): boolean {
   const { isLoading } = datasetsResponse;
   return !isLoading;
+}
+
+/**
+ * Returns true if the given value is not the "Unspecified" placeholder that the response processors substitute for
+ * null or empty values.
+ * @param value - Value.
+ * @returns true if the value is specified.
+ */
+function isSpecifiedValue(value: string): boolean {
+  return value !== LABEL.UNSPECIFIED;
 }
 
 /**

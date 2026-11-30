@@ -1,44 +1,8 @@
 # Static Analytics Site Generator
 
-Generates static HTML dashboards from GA4 data for data-browser apps. Each app (AnVIL Explorer, AnVIL Catalog, HCA Data Explorer, LungMAP) has its own `generate_static_site.py` script that calls the shared `generate_site()` function with app-specific configuration.
+Generates static HTML dashboards from GA4 data for data-browser apps. Each app (e.g. AnVIL Explorer, AnVIL Catalog, HCA Data Explorer, LungMAP) has its own `generate_static_site.py` script that calls the shared `generate_site()` function with app-specific configuration.
 
-## Prerequisites
-
-1. **Python virtual environment**:
-   ```
-   cd analytics
-   source ./venv/bin/activate
-   pip install -e ./analytics_package/
-   ```
-
-2. **OAuth credentials**: Place the GA4 OAuth client secret JSON file in `.credentials/` at the repo root:
-   - `.credentials/anvil_ga4_credentials.json` — AnVIL Explorer and AnVIL Catalog
-   - `.credentials/hca_ga4_credentials.json` — HCA Data Explorer and LungMAP
-
-## Generating a site
-
-From the app's analytics directory, run:
-
-```
-cd analytics
-source ./venv/bin/activate
-cd anvil-explorer-sheets    # or anvil-catalog-sheets, hca-explorer-sheets, lungmap-analytics/sheets
-python generate_static_site.py
-```
-
-A browser window will open for Google OAuth. After authenticating, the script fetches data from GA4 and writes the site to `./site/`.
-
-To view locally:
-
-```
-cd site && python -m http.server 8080
-```
-
-Then open http://localhost:8080.
-
-## Updating the report month
-
-Each app has a `constants.py` file with `CURRENT_MONTH` (e.g., `"2026-03"`). Update this value before generating a new report.
+See the [repository's main analytics readme](../../../readme.md) for details on the generator implementations for the actual apps.
 
 ## Architecture
 
@@ -46,28 +10,26 @@ Each app has a `constants.py` file with `CURRENT_MONTH` (e.g., `"2026-03"`). Upd
 
 | File | Purpose |
 |------|---------|
-| `generator.py` | Orchestrates fetch, title resolution, template copy, and data export |
+| `generator.py` | Orchestrates fetch, title resolution, page rendering, and data export |
 | `fetch.py` | Fetches GA4 data: traffic, pageviews, outbound links, filter selections, sessions, engagement rate, custom events, file downloads, and access requests |
-| `export.py` | Exports DataFrames and dicts to JSON files in `site/data/` |
+| `export.py` | Exports DataFrames and dicts to JSON files in `<output folder>/data/` |
 | `resolve.py` | Resolves entity UUIDs to titles via catalog APIs (AnVIL, HCA/LungMAP Azul) |
 | `template/index.html` | Config-driven HTML template with Chart.js charts and data tables |
+| `template/analytics.css` | Copy of `static/analytics.css` from `@databiosphere/findable-ui` v60.0.0 (re-copy from `node_modules` on upgrade, and re-sync `index.html`'s tooltip Escape and toggletip scripts with its usage notes); copied next to each site's `index.html` |
 
 ### Per-app scripts
 
-| App | Script | Credentials | Catalog API |
-|-----|--------|-------------|-------------|
-| AnVIL Explorer | `anvil-explorer-sheets/generate_static_site.py` | `anvil_ga4_credentials.json` | `service.explore.anvilproject.org/index/datasets` |
-| AnVIL Catalog | `anvil-catalog-sheets/generate_static_site.py` | `anvil_ga4_credentials.json` | — |
-| HCA Data Explorer | `hca-explorer-sheets/generate_static_site.py` | `hca_ga4_credentials.json` | `service.azul.data.humancellatlas.org/index/projects` |
-| LungMAP | `lungmap-analytics/sheets/generate_static_site.py` | `hca_ga4_credentials.json` | `service.azul.data.humancellatlas.org/index/projects` (catalog=lm10) |
+Located in subfolders of the repository's `analytics` directory.
 
 ### Configuration
 
 Each script passes a `config` dict and additional `generate_site()` parameters:
 
 **Config dict** (controls branding and dashboard features):
-- `site_title` — page heading and browser title
+- `site_title` — page heading, browser title and logo alt text
 - `logo_url`, `logo_link`, `favicon_url` — header branding
+- `logo_width`, `logo_height` — optional logo size in px, as shown in the app's header. Written into the `<img>` and `--fui-header-logo-height` at build time, so the header keeps its space while the logo loads
+- `extra_css` — optional CSS added to the page's `<head>`, e.g. a larger logo from a breakpoint up: `@media (min-width: 1280px) { :root { --fui-header-logo-height: 44px; } }`
 - `primary_color`, `primary_color_dark` — theme colors
 - `entity_label`, `entity_path` — entity type label ("Dataset" or "Project") and URL path prefix
 - `summary_stats` — top-level stat cards aggregating multiple events
@@ -87,15 +49,16 @@ For apps with dataset/project detail tables, a `title_resolver` callback enriche
 ### Output structure
 
 ```
-site/
-├── index.html          # Dashboard (copied from template)
+<output folder>/
+├── index.html          # Dashboard (rendered from template)
+├── analytics.css       # Stylesheet (copied from template)
 └── data/
     ├── config.json
     ├── meta.json
     ├── monthly_traffic.json
-    ├── pageviews.json
-    ├── outbound_links.json
-    ├── filter_selected.json
+    ├── pageviews.json                # top 100 rows
+    ├── outbound_links.json           # top 100 rows
+    ├── filter_selected.json          # top 100 rows
     ├── file_downloads.json
     ├── custom_events.json
     ├── access_requests.json          # AnVIL only

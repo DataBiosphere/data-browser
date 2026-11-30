@@ -1,5 +1,129 @@
 # Changelog
 
+## [3.8.1](https://github.com/DataBiosphere/data-browser/compare/v3.8.0...v3.8.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* draw analytics charts in inter and fetch their data without waiting for chart.js ([#5033](https://github.com/DataBiosphere/data-browser/issues/5033)) ([#5035](https://github.com/DataBiosphere/data-browser/issues/5035)) ([e7ab773](https://github.com/DataBiosphere/data-browser/commit/e7ab7739c0ae3cda630e57e52e8af8398155df88))
+
+
+### Chores
+
+* update default catalog to anvil16 ([#5040](https://github.com/DataBiosphere/data-browser/issues/5040)) ([#5041](https://github.com/DataBiosphere/data-browser/issues/5041)) ([14e229e](https://github.com/DataBiosphere/data-browser/commit/14e229e853e2c45213d64e5b311ccd643104b1ef))
+
+## [3.8.0](https://github.com/DataBiosphere/data-browser/compare/v3.7.0...v3.8.0) (2026-11-11)
+
+
+### Features
+
+* [anvil dx] add nih ras ial2 account linking recertification banner ([#5012](https://github.com/DataBiosphere/data-browser/issues/5012)) ([#5013](https://github.com/DataBiosphere/data-browser/issues/5013)) ([6456e79](https://github.com/DataBiosphere/data-browser/commit/6456e79adea8b8e123e410192ce41a2b3893f576))
+* link the BDC-SB export page to Velsera behind a feature flag ([#5027](https://github.com/DataBiosphere/data-browser/issues/5027)) ([#5030](https://github.com/DataBiosphere/data-browser/issues/5030)) ([67c9b30](https://github.com/DataBiosphere/data-browser/commit/67c9b30dac7eff803e344f07361cf2fbd7317804))
+* move the floating support button under the help & documentation header menu ([#5018](https://github.com/DataBiosphere/data-browser/issues/5018)) ([#5019](https://github.com/DataBiosphere/data-browser/issues/5019)) ([164118c](https://github.com/DataBiosphere/data-browser/commit/164118c05ec3e2060091cbabfb2128276668a911))
+* retry azul apis only when retry-after value is specified ([#4561](https://github.com/DataBiosphere/data-browser/issues/4561)) ([#4993](https://github.com/DataBiosphere/data-browser/issues/4993)) ([de5424c](https://github.com/DataBiosphere/data-browser/commit/de5424cefcddcc479191896c61bc4fbf7ea9d8ff))
+
+
+### Bug Fixes
+
+* analytics pages: render header logo in html, fix anvil logo, load released css ([#5003](https://github.com/DataBiosphere/data-browser/issues/5003)) ([#5010](https://github.com/DataBiosphere/data-browser/issues/5010)) ([e584d3a](https://github.com/DataBiosphere/data-browser/commit/e584d3aa85cc75341cd8f2c82640a4f15c2b8f0b))
+* move analytics stat-card tooltips to findable-ui 60's tooltip and toggletip patterns ([#5020](https://github.com/DataBiosphere/data-browser/issues/5020)) ([#5024](https://github.com/DataBiosphere/data-browser/issues/5024)) ([67ddf1e](https://github.com/DataBiosphere/data-browser/commit/67ddf1ea8464b25d13993d3e512e2cfcf6352fd1))
+
+
+### Chores
+
+* playwright ci fails on ubuntu-latest (now ubuntu 26.04) ([#4996](https://github.com/DataBiosphere/data-browser/issues/4996)) ([#4997](https://github.com/DataBiosphere/data-browser/issues/4997)) ([905f040](https://github.com/DataBiosphere/data-browser/commit/905f0402fb29dbe7274b391a1133a09a2133db73))
+* remove the unused supportrequest re-export from app/components/index.tsx ([#5015](https://github.com/DataBiosphere/data-browser/issues/5015)) ([#5016](https://github.com/DataBiosphere/data-browser/issues/5016)) ([a7af4bc](https://github.com/DataBiosphere/data-browser/commit/a7af4bc7a513dc48d4f2b61237a0583834dfc2f5))
+* upgrade @databiosphere/findable-ui to v58.0.0 ([#5008](https://github.com/DataBiosphere/data-browser/issues/5008)) ([#5009](https://github.com/DataBiosphere/data-browser/issues/5009)) ([4c2cb7a](https://github.com/DataBiosphere/data-browser/commit/4c2cb7aa4baf79b725396f70c5347d50440f1c27))
+* upgrade @databiosphere/findable-ui to v60.0.0 and remove react-dropzone ([#5017](https://github.com/DataBiosphere/data-browser/issues/5017)) ([#5021](https://github.com/DataBiosphere/data-browser/issues/5021)) ([8ebc978](https://github.com/DataBiosphere/data-browser/commit/8ebc978ef95583c57d7894ef78639b157c0cbd08))
+* upgrade @databiosphere/findable-ui to v61.0.0 ([#5031](https://github.com/DataBiosphere/data-browser/issues/5031)) ([#5032](https://github.com/DataBiosphere/data-browser/issues/5032)) ([0dad587](https://github.com/DataBiosphere/data-browser/commit/0dad58713b0d1fa96e73f833cd775ad82c103ba7))
+* upgrade next.js and its packages to a release with the security fix ([#5002](https://github.com/DataBiosphere/data-browser/issues/5002)) ([#5007](https://github.com/DataBiosphere/data-browser/issues/5007)) ([31a0575](https://github.com/DataBiosphere/data-browser/commit/31a057570c81c7d0f00db3ca5ed23a4916067b23))
+
+
+### Code Refactoring
+
+* replace findable button wrappers with mui button ([#4994](https://github.com/DataBiosphere/data-browser/issues/4994)) ([#4995](https://github.com/DataBiosphere/data-browser/issues/4995)) ([3ce7c89](https://github.com/DataBiosphere/data-browser/commit/3ce7c896f888bfee9da1dac9e956377e1ba81434))
+
+
+### Performance Improvements
+
+* defer chart.js and load inter without blocking first paint on analytics pages ([#5025](https://github.com/DataBiosphere/data-browser/issues/5025)) ([#5026](https://github.com/DataBiosphere/data-browser/issues/5026)) ([764167a](https://github.com/DataBiosphere/data-browser/commit/764167a9f94282d9b64e3932324a410e2c23edd1))
+
+## [3.7.0](https://github.com/DataBiosphere/data-browser/compare/v3.6.0...v3.7.0) (2026-10-13)
+
+
+### Features
+
+* reorganize anvil activities index columns with consolidated identity column ([#4965](https://github.com/DataBiosphere/data-browser/issues/4965)) ([#4982](https://github.com/DataBiosphere/data-browser/issues/4982)) ([cc3ffd4](https://github.com/DataBiosphere/data-browser/commit/cc3ffd4a0b9d2bbe06aab5e36dc645ae441912f7))
+* reorganize anvil biosamples index columns with consolidated identity column ([#4964](https://github.com/DataBiosphere/data-browser/issues/4964)) ([#4981](https://github.com/DataBiosphere/data-browser/issues/4981)) ([bffac41](https://github.com/DataBiosphere/data-browser/commit/bffac418094d743b73831788b37a2bad0415b36f))
+* reorganize anvil datasets index columns with consolidated identity column ([#4962](https://github.com/DataBiosphere/data-browser/issues/4962)) ([#4976](https://github.com/DataBiosphere/data-browser/issues/4976)) ([de7439e](https://github.com/DataBiosphere/data-browser/commit/de7439ee3e19fcfea6a1416b40c9d8d11661a1b7))
+* reorganize anvil donors index columns with consolidated identity column ([#4963](https://github.com/DataBiosphere/data-browser/issues/4963)) ([#4980](https://github.com/DataBiosphere/data-browser/issues/4980)) ([d23a34e](https://github.com/DataBiosphere/data-browser/commit/d23a34ee029fee7d73b256a0713ca7cee369fb95))
+* reorganize anvil files index columns with consolidated identity column ([#4966](https://github.com/DataBiosphere/data-browser/issues/4966)) ([#4983](https://github.com/DataBiosphere/data-browser/issues/4983)) ([d80530d](https://github.com/DataBiosphere/data-browser/commit/d80530d824027289db2a0e53b2fc346b9793b6fd))
+* restore a sortable size column on the anvil files index ([#4986](https://github.com/DataBiosphere/data-browser/issues/4986)) ([#4989](https://github.com/DataBiosphere/data-browser/issues/4989)) ([8a18356](https://github.com/DataBiosphere/data-browser/commit/8a1835678608a6a1b570066a4b4891d1380f74df))
+
+
+### Bug Fixes
+
+* generalize access-request service classification and stat cards in analytics template ([#4922](https://github.com/DataBiosphere/data-browser/issues/4922)) ([#4930](https://github.com/DataBiosphere/data-browser/issues/4930)) ([8f16702](https://github.com/DataBiosphere/data-browser/commit/8f16702a2d38143271b279adaf744061253abe22))
+* list each value once in aggregated cells such as anvil data modality ([#4961](https://github.com/DataBiosphere/data-browser/issues/4961)) ([#4968](https://github.com/DataBiosphere/data-browser/issues/4968)) ([85b1078](https://github.com/DataBiosphere/data-browser/commit/85b107885a42e0d263816c7e53e84784559ebae1))
+* list each value once in hca aggregated donor organism age cells ([#4969](https://github.com/DataBiosphere/data-browser/issues/4969)) ([#4985](https://github.com/DataBiosphere/data-browser/issues/4985)) ([de29da4](https://github.com/DataBiosphere/data-browser/commit/de29da47e2282544c5dfbda938703aff02248e91))
+* point AnVIL dev and tempdev BROWSER_URL at the hosts that serve them ([#4937](https://github.com/DataBiosphere/data-browser/issues/4937)) ([#4938](https://github.com/DataBiosphere/data-browser/issues/4938)) ([2820f37](https://github.com/DataBiosphere/data-browser/commit/2820f37c6b0a3916f88ab10875e33c15ef9c6512))
+* refresh anvil diagnosis term names and name orphanet ids ([#4971](https://github.com/DataBiosphere/data-browser/issues/4971)) ([#4972](https://github.com/DataBiosphere/data-browser/issues/4972)) ([6bf5852](https://github.com/DataBiosphere/data-browser/commit/6bf5852591795bf3fa3ee0e4533fa6fd2df78f5a))
+* remove nih ras banner from the anvil data explorer ([#4940](https://github.com/DataBiosphere/data-browser/issues/4940)) ([#4941](https://github.com/DataBiosphere/data-browser/issues/4941)) ([4a3b783](https://github.com/DataBiosphere/data-browser/commit/4a3b783159ce38ccc12e0ba0d0d5426415633644))
+* request projects with size 50 to satisfy Azul's cap ([#4955](https://github.com/DataBiosphere/data-browser/issues/4955)) ([#4956](https://github.com/DataBiosphere/data-browser/issues/4956)) ([69a2d14](https://github.com/DataBiosphere/data-browser/commit/69a2d1452d96e21b2731a3369401e5a444527237))
+
+
+### Chores
+
+* cap static analytics detail exports at top-n rows ([#4924](https://github.com/DataBiosphere/data-browser/issues/4924)) ([#4932](https://github.com/DataBiosphere/data-browser/issues/4932)) ([96ae008](https://github.com/DataBiosphere/data-browser/commit/96ae008ae7c7be455376676708475c6b978b8447))
+* **deps-dev:** bump picomatch from 2.3.1 to 2.3.2 in /files ([#4730](https://github.com/DataBiosphere/data-browser/issues/4730)) ([3edc29b](https://github.com/DataBiosphere/data-browser/commit/3edc29b57ca2b4fd928d608a0cd89e30d3c2391d))
+* **deps:** bump urllib3 from 2.7.0 to 2.8.0 in /analytics ([#4957](https://github.com/DataBiosphere/data-browser/issues/4957)) ([b8051f3](https://github.com/DataBiosphere/data-browser/commit/b8051f3bdbeaa80c65ec9fecbadb9b7c07f90a7d))
+* **deps:** bump yaml from 2.2.2 to 2.8.3 in /.gitlab ([#4732](https://github.com/DataBiosphere/data-browser/issues/4732)) ([013532c](https://github.com/DataBiosphere/data-browser/commit/013532c99228131763cad50633b69c03cd454ce2))
+* extend ruff rule selection for the analytics package ([#4942](https://github.com/DataBiosphere/data-browser/issues/4942)) ([#4943](https://github.com/DataBiosphere/data-browser/issues/4943)) ([9c96747](https://github.com/DataBiosphere/data-browser/commit/9c96747f16f46159308891d643664009ac8b404f))
+* override eslint-plugin-sonarjs minimatch to clear high alert ([#4977](https://github.com/DataBiosphere/data-browser/issues/4977)) ([#4978](https://github.com/DataBiosphere/data-browser/issues/4978)) ([dac1883](https://github.com/DataBiosphere/data-browser/commit/dac1883638cc85a130b2e0003f93213b0051f1e8))
+* upgrade @databiosphere/findable-ui to v57.0.0 ([#4970](https://github.com/DataBiosphere/data-browser/issues/4970)) ([#4973](https://github.com/DataBiosphere/data-browser/issues/4973)) ([ef048dc](https://github.com/DataBiosphere/data-browser/commit/ef048dcb7ba65379ca40bd344ec2421f99da19d8))
+* use uv and ruff for analytics reporting ([#4934](https://github.com/DataBiosphere/data-browser/issues/4934)) ([#4936](https://github.com/DataBiosphere/data-browser/issues/4936)) ([e738381](https://github.com/DataBiosphere/data-browser/commit/e738381daa79d18f0eb34732bfde525abf6f90b9))
+
+
+### Code Refactoring
+
+* consolidate stat-card markup in static analytics template ([#4923](https://github.com/DataBiosphere/data-browser/issues/4923)) ([#4931](https://github.com/DataBiosphere/data-browser/issues/4931)) ([9caac18](https://github.com/DataBiosphere/data-browser/commit/9caac18b7b591e164e89fb38ed59e9cfb13fee2f))
+
+## [3.6.0](https://github.com/DataBiosphere/data-browser/compare/v3.5.0...v3.6.0) (2026-08-20)
+
+
+### Features
+
+* limit analytics package to static site reports and remove unnecessary requirements ([#4912](https://github.com/DataBiosphere/data-browser/issues/4912)) ([#4926](https://github.com/DataBiosphere/data-browser/issues/4926)) ([e49d6f6](https://github.com/DataBiosphere/data-browser/commit/e49d6f6b0e201fc5af29ae562dc83ab24f9f4bde))
+* support excluding anomalous dates from static analytics reports ([#4907](https://github.com/DataBiosphere/data-browser/issues/4907)) ([#4908](https://github.com/DataBiosphere/data-browser/issues/4908)) ([a8f1fb3](https://github.com/DataBiosphere/data-browser/commit/a8f1fb398205213aa661ae208ea86a1099c84d28))
+
+
+### Bug Fixes
+
+* drop stale samples id from schema.org project fixture ([#4928](https://github.com/DataBiosphere/data-browser/issues/4928)) ([4e3a131](https://github.com/DataBiosphere/data-browser/commit/4e3a1318ca57004143440c5c43d6fa5ca044159d))
+* remove references to sampleId field removed from Azul backend ([eff6b5a](https://github.com/DataBiosphere/data-browser/commit/eff6b5ab9ac36e2d915f4fef29b22a6decfd3280))
+* remove stale specimens id from aggregated response type ([#4928](https://github.com/DataBiosphere/data-browser/issues/4928)) ([9f2f3df](https://github.com/DataBiosphere/data-browser/commit/9f2f3dffc5a030fc083070761b41cbbf9cf80078))
+
+
+### Chores
+
+* retire legacy analytics generators ([#4910](https://github.com/DataBiosphere/data-browser/issues/4910), [#4911](https://github.com/DataBiosphere/data-browser/issues/4911)) ([#4925](https://github.com/DataBiosphere/data-browser/issues/4925)) ([37ef4e2](https://github.com/DataBiosphere/data-browser/commit/37ef4e26c2124e141754258e34b925a1026a7e49))
+* track .nvmrc in the repo (follow-up from [#4876](https://github.com/DataBiosphere/data-browser/issues/4876)) ([#4917](https://github.com/DataBiosphere/data-browser/issues/4917)) ([#4918](https://github.com/DataBiosphere/data-browser/issues/4918)) ([0eb97ee](https://github.com/DataBiosphere/data-browser/commit/0eb97ee1a657d149d22d6005879a1ddcc6a306e5))
+* update analytics to July 2026 ([#4905](https://github.com/DataBiosphere/data-browser/issues/4905)) ([#4906](https://github.com/DataBiosphere/data-browser/issues/4906)) ([f51b1f1](https://github.com/DataBiosphere/data-browser/commit/f51b1f12033802431bbd79945af534757cf40e01))
+* update default catalog to anvil15 ([#4902](https://github.com/DataBiosphere/data-browser/issues/4902)) ([#4935](https://github.com/DataBiosphere/data-browser/issues/4935)) ([f92dc58](https://github.com/DataBiosphere/data-browser/commit/f92dc586ed0a9f9fbd84518aeb4eb9b36c889368))
+
+
+### Code Refactoring
+
+* avoid star-imports in analytics package ([#4927](https://github.com/DataBiosphere/data-browser/issues/4927)) ([#4933](https://github.com/DataBiosphere/data-browser/issues/4933)) ([4909c28](https://github.com/DataBiosphere/data-browser/commit/4909c2879a42bd38dfb5ed163ad871bf6011aebe))
+
+
+### Continuous Integration
+
+* pin github actions by commit sha at current versions ([#4893](https://github.com/DataBiosphere/data-browser/issues/4893)) ([fe39abd](https://github.com/DataBiosphere/data-browser/commit/fe39abd1628742d9cda8d549b15883e8acf483b5))
+* pin github actions by commit sha at current versions ([#4894](https://github.com/DataBiosphere/data-browser/issues/4894)) ([fe39abd](https://github.com/DataBiosphere/data-browser/commit/fe39abd1628742d9cda8d549b15883e8acf483b5))
+* upgrade release-please-action from v4 to v5 ([#4890](https://github.com/DataBiosphere/data-browser/issues/4890)) ([c824f63](https://github.com/DataBiosphere/data-browser/commit/c824f6339c545be751499004c24e9eea1a510b69))
+* upgrade release-please-action from v4 to v5 ([#4891](https://github.com/DataBiosphere/data-browser/issues/4891)) ([c824f63](https://github.com/DataBiosphere/data-browser/commit/c824f6339c545be751499004c24e9eea1a510b69))
+
 ## [3.5.0](https://github.com/DataBiosphere/data-browser/compare/v3.4.1...v3.5.0) (2026-07-01)
 
 
