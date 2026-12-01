@@ -1,5 +1,12 @@
 echo '🏗️👷 Checking your project before committing'
 
+# Check secrets
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo '🔒 gitleaks is required to commit: brew install gitleaks'
+	exit 1
+fi
+gitleaks git --pre-commit --redact --staged --verbose
+
 # Check Prettier
 npm run check-format ||
 (
