@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-08-07 01:01:11",
-  "current_month": "2026-07",
-  "current_month_start": "2026-07-01",
-  "current_month_end": "2026-07-31",
-  "prior_month_start": "2026-06-01",
-  "prior_month_end": "2026-06-30",
+  "generated_at": "2026-12-01 16:47:02",
+  "current_month": "2026-11",
+  "current_month_start": "2026-11-01",
+  "current_month_end": "2026-11-30",
+  "prior_month_start": "2026-10-01",
+  "prior_month_end": "2026-10-31",
   "analytics_start": "2024-01-01",
   "sessions": {
-    "current": 568,
-    "prior": 744
+    "current": 705,
+    "prior": 1042
   },
   "engagement_rate": {
-    "current": 0.5369718309859155,
-    "prior": 0.5013440860215054
+    "current": 0.3375886524822695,
+    "prior": 0.33397312859884837
   }
 }

@@ -1,6 +1,6 @@
 # CHANGE THESE VALUES TO GENERATE NEW REPORTS
 # The date of the current month to report on (yyyy-mm)
-CURRENT_MONTH = "2026-07"
+CURRENT_MONTH = "2026-11"
 
 ANVIL_EXPLORER_ID = "383267328"
 # Dates of known synthetic/bot traffic (headless-browser burst, likely a load test)
