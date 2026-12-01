@@ -15,9 +15,7 @@ updates:
     # security updates are not delayed
     cooldown:
       default-days: 7
-    assignees:
-      - "NoopDog"
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
 
   # Enable version updates for the analytics Python package, one update per
   # pull request
@@ -31,9 +29,7 @@ updates:
     # security updates are not delayed
     cooldown:
       default-days: 7
-    assignees:
-      - "NoopDog"
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
 
   # Enable version updates for GitHub Actions, one update per pull request
   - package-ecosystem: "github-actions"
@@ -46,6 +42,4 @@ updates:
     # security updates are not delayed
     cooldown:
       default-days: 7
-    assignees:
-      - "NoopDog"
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 100
