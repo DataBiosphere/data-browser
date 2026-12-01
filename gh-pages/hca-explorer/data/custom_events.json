@@ -2,50 +2,50 @@
   {
     "event_name": "filter_selected",
     "label": "Filter Selections",
-    "current": 2090,
-    "prior": 2608,
-    "change": -0.19861963190184048
+    "current": 1191,
+    "prior": 1439,
+    "change": -0.1723419041000695
   },
   {
     "event_name": "index_bulk_download_requested",
     "label": "Cohort curl Download Requests",
-    "current": 10,
-    "prior": 20,
-    "change": -0.5
+    "current": 7,
+    "prior": 4,
+    "change": 0.75
   },
   {
     "event_name": "index_file_manifest_requested",
     "label": "Cohort File Manifest Requests",
-    "current": 6,
-    "prior": 14,
-    "change": -0.5714285714285714
+    "current": 5,
+    "prior": 4,
+    "change": 0.25
   },
   {
     "event_name": "index_analyze_in_terra_requested",
     "label": "Cohort Analyze in Terra Requests",
     "current": 0,
-    "prior": 2,
-    "change": -1.0
+    "prior": 0,
+    "change": null
   },
   {
     "event_name": "dataset_analyze_in_terra_requested",
     "label": "Project Analyze in Terra Requests",
-    "current": 36,
-    "prior": 30,
-    "change": 0.2
+    "current": 26,
+    "prior": 22,
+    "change": 0.18181818181818182
   },
   {
     "event_name": "dataset_bulk_download_requested",
     "label": "Project curl Download Requests",
-    "current": 436,
-    "prior": 434,
-    "change": 0.004608294930875576
+    "current": 208,
+    "prior": 291,
+    "change": -0.2852233676975945
   },
   {
     "event_name": "dataset_file_manifest_requested",
     "label": "Project File Manifest Requests",
-    "current": 325,
-    "prior": 199,
-    "change": 0.6331658291457286
+    "current": 78,
+    "prior": 129,
+    "change": -0.3953488372093023
   }
 ]

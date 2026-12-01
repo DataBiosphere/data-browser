@@ -1,842 +1,502 @@
 [
   {
     "page": "/datasets",
-    "views": 1031,
-    "change": -0.3579524224685515
+    "views": 932,
+    "change": -0.23200425305688466
   },
   {
     "page": "/login",
-    "views": 171,
-    "change": -0.12442396313364057
+    "views": 179,
+    "change": 0.19333333333333336
   },
   {
     "page": "/files",
-    "views": 42,
-    "change": -0.7360703812316716
+    "views": 62,
+    "change": -0.11018518518518516
   },
   {
-    "page": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293",
-    "views": 41,
-    "change": 0.16698292220113853
-  },
-  {
-    "page": "/donors",
-    "views": 33,
-    "change": -0.27419354838709675
-  },
-  {
-    "page": "/datasets/74472c21-cafa-4879-9745-aa94ebd9f77c",
-    "views": 30,
-    "change": 0.7077798861480076
-  },
-  {
-    "page": "/biosamples",
-    "views": 25,
-    "change": -0.3461203138622494
-  },
-  {
-    "page": "/",
-    "views": 24,
-    "change": -0.10669975186104219
-  },
-  {
-    "page": "/guides",
-    "views": 22,
-    "change": -0.11290322580645162
-  },
-  {
-    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826",
-    "views": 19,
-    "change": -0.16422287390029333
-  },
-  {
-    "page": "/datasets/db7caf73-bb61-4f40-bbf1-fa1489f71068",
-    "views": 14,
-    "change": 0.935483870967742
-  },
-  {
-    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826/export",
-    "views": 13,
-    "change": 0.14369501466275647
-  },
-  {
-    "page": "/guides/data-download-options",
-    "views": 11,
-    "change": 1.661290322580645
+    "page": "/datasets/d0d31737-11b3-518f-8e89-686d5399f52d",
+    "views": 32,
+    "change": 0.10222222222222221
   },
   {
     "page": "/export",
-    "views": 11,
-    "change": -0.7122929380993896
+    "views": 25,
+    "change": -0.35416666666666674
+  },
+  {
+    "page": "/guides",
+    "views": 23,
+    "change": -0.08589743589743581
+  },
+  {
+    "page": "/datasets/037a4f73-75b3-59ad-96e3-50be31b093af",
+    "views": 22,
+    "change": 2.2476190476190476
+  },
+  {
+    "page": "/donors",
+    "views": 17,
+    "change": -0.5817460317460318
+  },
+  {
+    "page": "/biosamples",
+    "views": 16,
+    "change": -0.6242424242424243
+  },
+  {
+    "page": "/",
+    "views": 15,
+    "change": 0.1071428571428572
+  },
+  {
+    "page": "/datasets/fc3907ff-8306-50d6-870b-15ef110aac19",
+    "views": 14,
+    "change": 3.822222222222222
   },
   {
     "page": "/activities",
-    "views": 10,
-    "change": -0.3548387096774194
+    "views": 13,
+    "change": -0.040476190476190554
   },
   {
-    "page": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293/export",
-    "views": 10,
-    "change": 2.225806451612903
+    "page": "/guides/data-download-options",
+    "views": 13,
+    "change": -0.44027777777777777
   },
   {
-    "page": "/datasets/b9ff5c04-4dd0-4764-b189-e9cfe49b3063",
-    "views": 10,
-    "change": -0.7695852534562212
+    "page": "/datasets/d0d31737-11b3-518f-8e89-686d5399f52d/export",
+    "views": 13,
+    "change": 0.9190476190476189
   },
   {
-    "page": "/datasets/b5d99670-c00c-48a5-bc1e-7a577be9d8d8",
+    "page": "/ga-announcement",
+    "views": 11,
+    "change": -0.2895833333333333
+  },
+  {
+    "page": "/terms-of-service",
+    "views": 11,
+    "change": 1.8416666666666668
+  },
+  {
+    "page": "/privacy",
     "views": 9,
-    "change": -0.032258064516129115
+    "change": 0.8599999999999999
+  },
+  {
+    "page": "/datasets/7970e445-ee35-5f43-938c-26f3543b800a",
+    "views": 9,
+    "change": 2.1
+  },
+  {
+    "page": "/datasets/7cbdc3b9-43d2-48ea-b799-36c2c18b36cf",
+    "views": 9,
+    "change": 3.6499999999999995
+  },
+  {
+    "page": "/datasets/6655eb99-35e2-4450-bbac-2ac72e660b7f",
+    "views": 8,
+    "change": null
   },
   {
     "page": "/datasets/84953d0f-f98b-43ed-97aa-362b4af5d9f6",
     "views": 8,
-    "change": 1.5806451612903225
+    "change": -0.17333333333333334
+  },
+  {
+    "page": "/datasets/50f07ae1-0895-5e2f-8a8c-11d2c0e45227",
+    "views": 8,
+    "change": 3.133333333333333
+  },
+  {
+    "page": "/datasets/92658d1b-c121-5d36-b1cc-4aa2b04b73da",
+    "views": 8,
+    "change": 3.133333333333333
+  },
+  {
+    "page": "/datasets/09029753-dc6d-5e07-983e-47005638a5b7",
+    "views": 8,
+    "change": 7.266666666666666
+  },
+  {
+    "page": "/datasets/57310ebe-3563-5e73-8829-bcaf2e2582d5/export",
+    "views": 8,
+    "change": null
+  },
+  {
+    "page": "/datasets/037a4f73-75b3-59ad-96e3-50be31b093af/export",
+    "views": 8,
+    "change": null
+  },
+  {
+    "page": "/datasets/bae98663-f314-507f-a996-52d80441ce2b",
+    "views": 7,
+    "change": 0.2055555555555555
   },
   {
     "page": "/guides/tsv-file-manifest-download",
-    "views": 8,
-    "change": 6.741935483870967
-  },
-  {
-    "page": "/datasets/264d01a7-5c08-4d8d-be6e-a5b41a4ee985",
     "views": 7,
-    "change": 1.258064516129032
+    "change": 0.2055555555555555
   },
   {
-    "page": "/datasets/c29e5bb3-f4bb-489d-9ea9-e753384859ef",
+    "page": "/datasets/b9bf4b26-a0a7-5569-94ab-44cd1a8a5832",
     "views": 7,
-    "change": 2.387096774193548
-  },
-  {
-    "page": "/datasets/6ea221e5-0f83-4b5f-ad8b-49a5dbdba837",
-    "views": 6,
-    "change": 0.4516129032258063
-  },
-  {
-    "page": "/datasets/0fd9ddea-b154-4710-bde6-9b7dbb5aa772",
-    "views": 6,
-    "change": 1.9032258064516125
-  },
-  {
-    "page": "/datasets/1426a206-fcb1-4a07-9b47-32f06ef8cf8d",
-    "views": 6,
-    "change": 1.9032258064516125
-  },
-  {
-    "page": "/export/download-manifest",
-    "views": 6,
-    "change": 0.9354838709677418
-  },
-  {
-    "page": "/datasets/2f3b8c95-7f3a-402f-a2a4-bb478bab4e56",
-    "views": 5,
-    "change": null
-  },
-  {
-    "page": "/guides/individual-file-download",
-    "views": 5,
-    "change": null
-  },
-  {
-    "page": "/datasets/74472c21-cafa-4879-9745-aa94ebd9f77c/export",
-    "views": 4,
-    "change": null
-  },
-  {
-    "page": "/datasets/c38552a2-ce6e-475a-af2f-619640052d87",
-    "views": 4,
     "change": null
   },
   {
     "page": "/datasets/e5aee011-bdb3-4caa-954c-a46678656270",
+    "views": 7,
+    "change": -0.8191666666666667
+  },
+  {
+    "page": "/datasets/558b820f-995c-535d-91f9-90daf8099529",
+    "views": 7,
+    "change": null
+  },
+  {
+    "page": "/beta-announcement",
+    "views": 6,
+    "change": 1.0666666666666664
+  },
+  {
+    "page": "/datasets/213ceff1-4e30-4f0e-b5c2-4f3f3745419b",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/datasets/74994604-ad29-44c4-a304-bf98293fe56e",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/datasets/83d602d8-6d5c-43a8-9b3c-986d57800398",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/datasets/8afc8e31-fd4c-5d48-9e83-39de6e7f46be",
+    "views": 6,
+    "change": 2.1
+  },
+  {
+    "page": "/datasets/b7c8c322-8380-4eab-9d64-7121b9f956af",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/datasets/c7b30764-f52f-4e8e-ba33-085fe70b1c79",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/guides/data-download-via-curl",
+    "views": 6,
+    "change": -0.3111111111111111
+  },
+  {
+    "page": "/datasets/57c19f3f-17cd-5b67-adf6-27ca9820394d",
+    "views": 6,
+    "change": -0.38
+  },
+  {
+    "page": "/datasets/d0d31737-11b3-518f-8e89-686d5399f52d/export/export-to-terra",
+    "views": 6,
+    "change": null
+  },
+  {
+    "page": "/export/export-to-terra",
+    "views": 6,
+    "change": -0.6125
+  },
+  {
+    "page": "/datasets/57c19f3f-17cd-5b67-adf6-27ca9820394d/export",
+    "views": 6,
+    "change": 2.1
+  },
+  {
+    "page": "/datasets/1b4e5936-723d-5270-b2b4-e7e3ee6476f9",
+    "views": 5,
+    "change": 0.2916666666666665
+  },
+  {
+    "page": "/datasets/6ec0c5bc-189a-5ac5-9fd6-4722fc7ceab1",
+    "views": 5,
+    "change": 0.7222222222222221
+  },
+  {
+    "page": "/datasets/e7b6c11a-66db-591a-9c17-31cc125865e6",
+    "views": 5,
+    "change": 0.033333333333333215
+  },
+  {
+    "page": "/datasets/57310ebe-3563-5e73-8829-bcaf2e2582d5",
+    "views": 5,
+    "change": null
+  },
+  {
+    "page": "/datasets/a05f794e-a35c-59da-b79f-87fdd8641dd3",
+    "views": 5,
+    "change": 1.583333333333333
+  },
+  {
+    "page": "/datasets/013d9b0e-827d-54e0-b250-4846ce2bf844",
     "views": 4,
-    "change": -0.032258064516129115
+    "change": 1.0666666666666664
   },
   {
-    "page": "/privacy",
+    "page": "/datasets/289805a2-7044-5884-b544-9eb9775f2b69",
     "views": 4,
-    "change": 0.9354838709677418
-  },
-  {
-    "page": "/datasets/56ca3afc-e1cd-441b-85f8-3fe0deb57ad6",
-    "views": 4,
-    "change": -0.815668202764977
-  },
-  {
-    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826/export/get-curl-command",
-    "views": 4,
-    "change": 2.8709677419354835
-  },
-  {
-    "page": "/datasets/1bb475e9-2422-4be4-9d98-b964be39c11d",
-    "views": 3,
-    "change": -0.27419354838709686
-  },
-  {
-    "page": "/datasets/329c1f46-c814-4c2d-b4b1-c01b724f76e1",
-    "views": 3,
-    "change": -0.7926267281105991
-  },
-  {
-    "page": "/terms-of-service",
-    "views": 3,
-    "change": -0.27419354838709686
-  },
-  {
-    "page": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293/export/export-to-terra",
-    "views": 3,
-    "change": 1.9032258064516125
-  },
-  {
-    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826/export/export-to-terra",
-    "views": 3,
-    "change": -0.7360703812316716
-  },
-  {
-    "page": "/datasets/a00842c8-12f8-4f92-a7b3-01bb73ffd4e4",
-    "views": 3,
-    "change": 0.4516129032258063
-  },
-  {
-    "page": "/datasets/a4e936d1-d81a-475d-95be-b5cd41de921d",
-    "views": 3,
-    "change": null
-  },
-  {
-    "page": "/datasets/e5aee011-bdb3-4caa-954c-a46678656270/export",
-    "views": 3,
-    "change": 0.4516129032258063
-  },
-  {
-    "page": "/datasets/fe7091a5-0784-471a-8e12-84aa686215db",
-    "views": 3,
-    "change": -0.5161290322580645
-  },
-  {
-    "page": "/datasets/0fd9ddea-b154-4710-bde6-9b7dbb5aa772/export/export-to-terra",
-    "views": 3,
-    "change": null
-  },
-  {
-    "page": "/datasets/264d01a7-5c08-4d8d-be6e-a5b41a4ee985/export",
-    "views": 3,
-    "change": null
-  },
-  {
-    "page": "/datasets/264d01a7-5c08-4d8d-be6e-a5b41a4ee985/export/export-to-terra",
-    "views": 3,
-    "change": null
-  },
-  {
-    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826/export/download-manifest",
-    "views": 3,
-    "change": null
-  },
-  {
-    "page": "/datasets/f576b21b-3dcc-4edd-bdfd-78272b7e764d",
-    "views": 3,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/0b740f36-28d6-4e02-8165-ad0e9674bbf6",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/2c943d85-9247-4a97-aeca-c96511df52f9",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/336b8487-36c8-407e-b862-41f05709e789",
-    "views": 2,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/76bacd29-f557-4666-b7fc-ae995f3d54d6",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/7c7a14e4-80e9-49d6-837a-669c63e88e64",
-    "views": 2,
-    "change": 0.9354838709677418
-  },
-  {
-    "page": "/datasets/d4079d07-421c-4233-afe3-f17c8f11503a",
-    "views": 2,
-    "change": -0.8064516129032258
-  },
-  {
-    "page": "/datasets/d67a2382-53cc-45b6-a9cf-026424dd7314",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/f6c49bdc-7230-4ed4-8d4e-a46f9a8fbce2",
-    "views": 2,
-    "change": 0.9354838709677418
-  },
-  {
-    "page": "/datasets/ffd425cc-038b-4fc5-a143-f054118b6905",
-    "views": 2,
-    "change": -0.3548387096774194
-  },
-  {
-    "page": "/datasets/0033fbf3-89e1-417a-8f07-9bb19b7af3a8",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/0fd9ddea-b154-4710-bde6-9b7dbb5aa772/export",
-    "views": 2,
-    "change": null
-  },
-  {
-    "page": "/datasets/1426a206-fcb1-4a07-9b47-32f06ef8cf8d/export",
-    "views": 2,
-    "change": 0.9354838709677418
-  },
-  {
-    "page": "/datasets/3db7b5ed-6593-4c02-8ccb-270b6a1a44c7",
-    "views": 2,
-    "change": -0.3548387096774194
-  },
-  {
-    "page": "/datasets/5aacd1a5-8963-4489-8352-9e425e92e5df",
-    "views": 2,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/6ec13205-2ab6-45c3-98ea-e7c97f07d187",
-    "views": 2,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/fdf85a48-027b-49fd-999c-41e01ceffac5",
-    "views": 2,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/data-dictionary/anvil-findability-subset",
-    "views": 1,
-    "change": -0.7580645161290323
-  },
-  {
-    "page": "/datasets/0a4d4406-8523-4a29-bf4e-784e9513e823",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/106c37e7-4a45-4d2b-85a1-098bcdfacd0f",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/10cef455-2945-4188-81e2-fc0f0c2b1d88",
-    "views": 1,
-    "change": -0.5161290322580645
-  },
-  {
-    "page": "/datasets/14",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/17dc21e9-6233-4424-b95a-72b2c8baffea",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/19e6aef1-bf95-40c8-92ff-7d06001864a8",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/1c78ae27-b409-4421-bffd-7ac270d90b52",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/207b4f08-41eb-42b1-9a6a-dac6a77541da",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/208bc588-212f-439e-96a9-60e24abb611e",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/2200ef22-a50f-4eea-8c0e-df0ef5285435",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/2864e9de-7a1a-4d4a-9ed2-03bd23cf7f5c/export",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293/export/download-manifest",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293/export/get-curl-command",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/376511aa-8cfb-4928-b5fc-55282fc8c939",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/4bd729fe-20b7-4891-8512-f044e2930a10",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/4d889e03-5b0f-40ea-94c5-f5ba532e4566",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/5c075780-ccaa-4fc6-8fb0-ca6a17dda57b",
-    "views": 1,
-    "change": -0.5161290322580645
-  },
-  {
-    "page": "/datasets/5f04bb1b-0ebf-44aa-847b-77f8adba7bf7",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/6477ade2-e660-4f76-96a2-5aef361c8c20",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/65b56ae5-4d7a-4f97-ab0d-5d4922fdfb1e",
-    "views": 1,
-    "change": -0.032258064516129115
+    "change": 0.37777777777777777
   },
   {
     "page": "/datasets/6cabf448-d8fa-4c09-aa1d-4d3b1e2c7bd1",
-    "views": 1,
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/6ec13205-2ab6-45c3-98ea-e7c97f07d187/export",
-    "views": 1,
-    "change": null
+    "page": "/datasets/95dd96b4-266c-510f-ad72-9c1613fd0694",
+    "views": 4,
+    "change": 0.37777777777777777
   },
   {
-    "page": "/datasets/6ec13205-2ab6-45c3-98ea-e7c97f07d187/export/export-to-terra",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/7361d67c-829d-49e9-8e59-c3c55bf554f3",
-    "views": 1,
-    "change": -0.5161290322580645
-  },
-  {
-    "page": "/datasets/74472c21-cafa-4879-9745-aa94ebd9f77c/export/get-curl-command",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/7658b452-7e09-478e-b49d-44611ce6b691",
-    "views": 1,
-    "change": -0.5161290322580645
-  },
-  {
-    "page": "/datasets/79c1b5cd-79cd-49c2-af03-a59f91afe36e",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/91ebd20b-2cbb-423e-b728-f7f6c813fd1c",
-    "views": 1,
-    "change": -0.6774193548387097
-  },
-  {
-    "page": "/datasets/92515112-df9c-4934-9b52-2d7567ce74ad",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/9d70632f-b590-4d38-886c-280f0084b1d4",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/9ed48cba-b1e6-4a3e-bb63-81b17eb11b4e",
-    "views": 1,
-    "change": -0.6774193548387097
-  },
-  {
-    "page": "/datasets/a046894e-672a-4721-80ed-12909075ecec",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/ab1692e8-da79-4830-a5ad-643b90aa392f",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/anv14",
-    "views": 1,
-    "change": null
-  },
-  {
-    "page": "/datasets/anvil14",
-    "views": 1,
+    "page": "/datasets/9bda3ba4-445a-48b8-a0cc-bf3dc2901be3",
+    "views": 4,
     "change": null
   },
   {
     "page": "/datasets/b8ac5a43-8682-407c-aa53-2dc7a1a58ca9",
-    "views": 1,
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/b91bd019-db7e-4bdd-9735-0226536acd6a",
-    "views": 1,
+    "page": "/datasets/dc4958d7-f4ca-570b-a9d1-7fa97adfb587",
+    "views": 4,
+    "change": 0.033333333333333215
+  },
+  {
+    "page": "/datasets/5007c71b-88ed-5b0f-8686-e0d59e20f3fd",
+    "views": 4,
+    "change": -0.4833333333333334
+  },
+  {
+    "page": "/datasets/a00842c8-12f8-4f92-a7b3-01bb73ffd4e4",
+    "views": 4,
+    "change": 0.033333333333333215
+  },
+  {
+    "page": "/datasets/1f0cf44d-fded-55d4-ae4b-588c1fd2426a",
+    "views": 4,
+    "change": 0.033333333333333215
+  },
+  {
+    "page": "/datasets/82753759-b8bc-599f-8abf-d05f8f74348e",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/c29e5bb3-f4bb-489d-9ea9-e753384859ef/export",
-    "views": 1,
+    "page": "/datasets/e3d87dbd-574a-52c6-8616-ec953c27b387",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/c29e5bb3-f4bb-489d-9ea9-e753384859ef/export/export-to-terra",
-    "views": 1,
+    "page": "/datasets/037a4f73-75b3-59ad-96e3-50be31b093af/export/download-manifest",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/c7ce216d-88ae-4880-813f-ebb9250f64fa",
-    "views": 1,
+    "page": "/datasets/037a4f73-75b3-59ad-96e3-50be31b093af/export/export-to-terra",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/catalog/anvil14",
-    "views": 1,
+    "page": "/datasets/558b820f-995c-535d-91f9-90daf8099529/export",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/cb707deb-aa9d-4783-84ce-ec700223f2bc",
-    "views": 1,
-    "change": -0.8387096774193549
-  },
-  {
-    "page": "/datasets/ce55322f-b665-49ef-98cc-d2d4a68cf0ab",
-    "views": 1,
+    "page": "/datasets/57310ebe-3563-5e73-8829-bcaf2e2582d5/export/export-to-terra",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/d5440ffb-2c48-4dc4-9721-a54dc9ed4042",
-    "views": 1,
-    "change": -0.032258064516129115
-  },
-  {
-    "page": "/datasets/d665a85b-cade-4d71-9cda-42a08b5fa7bd",
-    "views": 1,
+    "page": "/datasets/fc3907ff-8306-50d6-870b-15ef110aac19/export",
+    "views": 4,
     "change": null
   },
   {
-    "page": "/datasets/d976c0b2-712f-4c0b-a0cf-cd26bbdbc8a0",
-    "views": 1,
+    "page": "/datasets/30806a75-f0e8-5ca9-8765-8389a68f3ffa",
+    "views": 3,
+    "change": -0.22499999999999998
+  },
+  {
+    "page": "/datasets/34f5a57d-58f8-5a4c-8c67-fb99d400f516",
+    "views": 3,
     "change": null
   },
   {
-    "page": "/datasets/e247d8c2-27a3-4d33-9283-78b386d902f1",
-    "views": 1,
-    "change": -0.032258064516129115
+    "page": "/datasets/36808ca1-66cb-52db-a6e3-c94fccefe14c",
+    "views": 3,
+    "change": 0.55
   },
   {
-    "page": "/datasets/e91d30a6-8394-4249-b62b-822fab912b9b",
-    "views": 1,
-    "change": -0.8924731182795699
+    "page": "/datasets/6063fb77-935f-5211-8e28-0f93be13822c",
+    "views": 3,
+    "change": -0.22499999999999998
   },
   {
-    "page": "/export/export-to-terra",
-    "views": 1,
-    "change": -0.9666295884315906
+    "page": "/datasets/63d97e58-a825-4b93-a9a7-0d9d165dc826",
+    "views": 3,
+    "change": 0.55
   },
   {
-    "page": "/guides/data-download-via-curl",
-    "views": 1,
-    "change": -0.032258064516129115
+    "page": "/datasets/6da5a52b-acb6-5c2c-b5dc-f3c370b0c1e5",
+    "views": 3,
+    "change": 0.033333333333333215
   },
   {
-    "page": "/guides/tsv-file-manifest-downloadcqdg logo",
-    "views": 1,
+    "page": "/datasets/7fcb0462-4e99-51ea-90aa-40727134b4f2",
+    "views": 3,
+    "change": -0.4833333333333334
+  },
+  {
+    "page": "/datasets/a5a82b31-0164-5d95-96fb-e0c6f118395e",
+    "views": 3,
     "change": null
   },
   {
-    "page": "/datasets/019300d1-5106-4ec4-9cd5-1d543b5933cc",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/a78dfed0-6c03-5dd2-9d30-9a2d2913c8d1",
+    "views": 3,
+    "change": 0.55
   },
   {
-    "page": "/datasets/0644fafb-5d06-44f8-ba5b-d0dd14e7b605",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/cc1e0773-e220-51ea-b5f3-7321525e6fa9",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/094f3cac-3475-464f-8cea-eb9c09577848",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/e446f53a-fc91-52ae-9437-67973c780533",
+    "views": 3,
+    "change": 0.55
   },
   {
-    "page": "/datasets/0a8f4aef-7ab6-412b-b0ee-6c386af38176",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/f43f8662-f8c6-4028-af99-f286c918777e",
+    "views": 3,
+    "change": 2.1
   },
   {
-    "page": "/datasets/1426a206-fcb1-4a07-9b47-32f06ef8cf8d/export/export-to-terra",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/330936f4-96a9-56b4-b4f1-c7ace1b32c79",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/15ac2bed-cd9a-4893-9a0e-be1d07577153",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/4e309ce3-80b8-50f6-adce-a52f46c659e6",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/1bb475e9-2422-4be4-9d98-b964be39c11d/export",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/57c19f3f-17cd-5b67-adf6-27ca9820394d/export/export-to-terra",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/1bb475e9-2422-4be4-9d98-b964be39c11d/export/export-to-terra",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/b503ba5c-3c57-5f0a-b28c-c51f180a0649",
+    "views": 3,
+    "change": 0.033333333333333215
   },
   {
-    "page": "/datasets/1db1f50f-618f-49b1-995d-e3b630b542dc",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/b9ff5c04-4dd0-4764-b189-e9cfe49b3063",
+    "views": 3,
+    "change": -0.7785714285714286
   },
   {
-    "page": "/datasets/2864e9de-7a1a-4d4a-9ed2-03bd23cf7f5c",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/db7caf73-bb61-4f40-bbf1-fa1489f71068",
+    "views": 3,
+    "change": 0.55
   },
   {
-    "page": "/datasets/37bc5d05-2443-4a24-a115-b16b5b168e09",
-    "views": 0,
-    "change": -1.0
+    "page": "/guides/individual-file-download",
+    "views": 3,
+    "change": -0.38
   },
   {
-    "page": "/datasets/47924183-c38f-4a30-8a24-3dad9d7d4b84",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/1f0cf44d-fded-55d4-ae4b-588c1fd2426a/export",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/4af9fbfc-de22-4a6d-b481-5fe756a45b23",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/e3d87dbd-574a-52c6-8616-ec953c27b387/export",
+    "views": 3,
+    "change": null
   },
   {
-    "page": "/datasets/4af9fbfc-de22-4a6d-b481-5fe756a45b23/export",
-    "views": 0,
-    "change": -1.0
+    "page": "/_next/data",
+    "views": 2,
+    "change": 1.0666666666666664
   },
   {
-    "page": "/datasets/4af9fbfc-de22-4a6d-b481-5fe756a45b23/export/export-to-terra",
-    "views": 0,
-    "change": -1.0
+    "page": "/_next/static",
+    "views": 2,
+    "change": 1.0666666666666664
   },
   {
-    "page": "/datasets/56ca3afc-e1cd-441b-85f8-3fe0deb57ad6/export",
-    "views": 0,
-    "change": -1.0
+    "page": "/_next/static/chunks",
+    "views": 2,
+    "change": null
   },
   {
-    "page": "/datasets/56ca3afc-e1cd-441b-85f8-3fe0deb57ad6/export/download-manifest",
-    "views": 0,
-    "change": -1.0
+    "page": "/data-dictionary/anvil-findability-subset",
+    "views": 2,
+    "change": -0.7416666666666667
   },
   {
-    "page": "/datasets/5c25d772-bdcb-4ea9-989c-f92258634ad9",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/0fd9ddea-b154-4710-bde6-9b7dbb5aa772",
+    "views": 2,
+    "change": -0.6555555555555556
   },
   {
-    "page": "/datasets/5c25d772-bdcb-4ea9-989c-f92258634ad9/export",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/1b2baf77-a7a3-4822-ba9e-285678e7da8b",
+    "views": 2,
+    "change": null
   },
   {
-    "page": "/datasets/5c25d772-bdcb-4ea9-989c-f92258634ad9/export/export-to-terra",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/2012ce8c-a6a3-5e05-9d4b-ce696e864bfe",
+    "views": 2,
+    "change": 0.033333333333333215
   },
   {
-    "page": "/datasets/60aa61f1-ddb7-4592-b4ec-c54a2aad5fef",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/329c1f46-c814-4c2d-b4b1-c01b724f76e1",
+    "views": 2,
+    "change": null
+  },
+  {
+    "page": "/datasets/34a034bb-3651-49a6-bfee-643e77ebeb41",
+    "views": 2,
+    "change": 0.033333333333333215
   },
   {
     "page": "/datasets/61277e77-df5f-4f95-9d4a-249dc2744dc0",
-    "views": 0,
-    "change": -1.0
+    "views": 2,
+    "change": -0.3111111111111111
   },
   {
-    "page": "/datasets/64522734-9aaf-4112-ac14-2121642225b0",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/6e9a89d7-bdb6-4424-b102-9ef28001b38f",
+    "views": 2,
+    "change": 0.033333333333333215
   },
   {
-    "page": "/datasets/694a6920-9cb2-459a-96f9-0e0197b7e398",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/6ec13205-2ab6-45c3-98ea-e7c97f07d187",
+    "views": 2,
+    "change": -0.5866666666666667
   },
   {
-    "page": "/datasets/6b123ea6-0fcc-499c-b5b3-fa46ee035207",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/801555f8-9249-4762-a17c-0c0d785f9faa",
+    "views": 2,
+    "change": 0.033333333333333215
   },
   {
-    "page": "/datasets/6ea221e5-0f83-4b5f-ad8b-49a5dbdba837/export",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/6ea221e5-0f83-4b5f-ad8b-49a5dbdba837/export/download-manifest",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/87ce9eb9-d854-40e6-8267-c0bc6bfba03a",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/95649822-c0e3-42ae-b5c9-dee654706b06",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/a0a7f157-eaa5-4efc-90e7-fd160246f937",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/a0a7f157-eaa5-4efc-90e7-fd160246f937/export",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/a0e88a51-a72a-4b2c-810c-002035d8f0c0",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/a970fb7a-7a4e-4982-9d93-1bb611eebac9",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/b1d4ccfe-cec9-4551-bf2d-7d10b00e140a",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/b5d99670-c00c-48a5-bc1e-7a577be9d8d8/export",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/b5d99670-c00c-48a5-bc1e-7a577be9d8d8/export/download-manifest",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/b62db4f6-f1b9-468b-8bda-5a92504034fd",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/bbbcd305-77cc-4c88-94bc-55235c3da93d",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/c2c9940c-681b-48d9-a538-12f20d4c5029",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/d4079d07-421c-4233-afe3-f17c8f11503a/export",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/d4079d07-421c-4233-afe3-f17c8f11503a/export/download-manifest",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/edf3ded8-a4e5-43cf-9121-f1821315579a",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/f576b21b-3dcc-4edd-bdfd-78272b7e764d/export",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/f576b21b-3dcc-4edd-bdfd-78272b7e764d/export/download-manifest",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/datasets/fb72c298-c58e-4836-9653-a435d968ae2d",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/export/biodata-catalyst",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/export/cancer-genomics-cloud",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/export/cavatica",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/export/get-curl-command",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/fileshttps:/www.ncbi.nlm.nih.gov/sra",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/ga-announcement",
-    "views": 0,
-    "change": -1.0
-  },
-  {
-    "page": "/guides>",
-    "views": 0,
-    "change": -1.0
+    "page": "/datasets/a4e936d1-d81a-475d-95be-b5cd41de921d",
+    "views": 2,
+    "change": -0.7703703703703704
   }
 ]
