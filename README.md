@@ -8,7 +8,7 @@ The HCA Data Browser is built using [Next.js](https://nextjs.org/).
 
 The Node.js version pinned in `.nvmrc` is required to run the app.
 
-[gitleaks](https://github.com/gitleaks/gitleaks) is required to commit: the pre-commit hook scans staged changes for secrets. Install it with `brew install gitleaks`.
+Install gitleaks 8.20.0 or newer, which the pre-commit hook requires: `brew install gitleaks` (other platforms: see the [gitleaks install instructions](https://github.com/gitleaks/gitleaks#installing)).
 
 ### 1. Clone the Repo
 
