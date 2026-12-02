@@ -4,5 +4,5 @@ useDefault = true
 # Google Tag Manager environment auth values are public: they ship to the browser.
 [allowlist]
 description = "Public Google Tag Manager environment auth values"
-regexTarget = "line"
+regexTarget = "match"
 regexes = ['''(?i)gtm_?auth''']
