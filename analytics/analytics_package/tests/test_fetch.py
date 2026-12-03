@@ -33,10 +33,21 @@ QUERIES = [
     ("get_access_requests", "access requests"),
     ("get_file_download_events", "file download events"),
     ("get_search_queries", "search queries"),
-    ("get_custom_event_change", "Chats"),
-    ("get_event_detail_table", "Chats detail table"),
+    ("get_custom_event_change", "custom event Chats"),
+    ("get_event_detail_table", "custom event Chats detail table"),
     ("_fetch_event_monthly_df", "monthly counts for chat_submitted"),
 ]
+
+
+def _fetch(stubs, **kwargs):
+    with ExitStack() as stack:
+        for target, stub in stubs.items():
+            owner, _, attr = target.rpartition(".")
+            stack.enter_context(
+                mock.patch.object(fetch.elements if owner else fetch, attr, stub)
+            )
+        stack.enter_context(redirect_stdout(StringIO()))
+        return fetch.fetch_data(**ARGS, **kwargs)
 
 
 def _stubs():
@@ -55,17 +66,6 @@ def _stubs():
         "_fetch_event_monthly_df": mock.Mock(return_value=pd.DataFrame()),
         "_monthly_counts_from_df": mock.Mock(return_value=[]),
     }
-
-
-def _fetch(stubs, **kwargs):
-    with ExitStack() as stack:
-        for target, stub in stubs.items():
-            owner, _, attr = target.rpartition(".")
-            stack.enter_context(
-                mock.patch.object(fetch.elements if owner else fetch, attr, stub)
-            )
-        stack.enter_context(redirect_stdout(StringIO()))
-        return fetch.fetch_data(**ARGS, **kwargs)
 
 
 class TestFetchData(unittest.TestCase):

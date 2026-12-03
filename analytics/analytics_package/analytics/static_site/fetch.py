@@ -588,7 +588,7 @@ def fetch_data(
 
     for event in custom_events:
         key = event_key(event)
-        with _fetching(event["label"]):
+        with _fetching(f"custom event {event['label']}"):
             data[f"event_{key}"] = get_custom_event_change(
                 event["event_name"],
                 params,
@@ -597,7 +597,7 @@ def fetch_data(
                 click_url_regex=event.get("click_url_regex"),
             )
         if event.get("detail_table"):
-            with _fetching(f"{event['label']} detail table"):
+            with _fetching(f"custom event {event['label']} detail table"):
                 data[f"event_{key}_detail"] = get_event_detail_table(
                     event["event_name"],
                     params,
