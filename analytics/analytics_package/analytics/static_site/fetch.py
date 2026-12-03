@@ -1,6 +1,7 @@
 """Fetch analytics data from GA4 for the static site."""
 
 import re
+from contextlib import contextmanager
 from datetime import date
 from urllib.parse import parse_qs, urlparse
 
@@ -347,6 +348,17 @@ def _fetch_event_monthly_df(event_name, params, needs_page_path=False):
     )
 
 
+@contextmanager
+def _fetching(name):
+    """Print that name is being fetched; re-raise any error with a note naming it."""
+    print(f"Fetching {name}...")
+    try:
+        yield
+    except Exception as e:
+        e.add_note(f"While fetching {name}")
+        raise
+
+
 def fetch_data(
     ga_authentication,
     property_id,
@@ -360,6 +372,9 @@ def fetch_data(
     base_dimension_filter=None,
     search_path=None,
     exclude_dates=None,
+    filter_selections=True,
+    file_downloads=True,
+    file_download_events=True,
 ):
     """Fetch all analytics data for the static site.
 
@@ -376,9 +391,19 @@ def fetch_data(
         exclude_dates: Optional list of dates (YYYY-MM-DD) to exclude from all queries,
             e.g. days with known synthetic/bot traffic. Applies to GA4 queries only,
             not to data merged from historic_data_path.
+        filter_selections: Whether to query filter_selected events. When False,
+            "filter_selected" is None.
+        file_downloads: Whether to query file_downloaded events. When False,
+            "file_downloads" is None.
+        file_download_events: Whether to query GA4 file_download events. When
+            False, "file_download_events" is None.
 
     Returns:
         Dict containing DataFrames and stats for each data type.
+
+    Raises:
+        Exception: Any error from a query propagates, with a note naming the
+            section being fetched.
     """
     if custom_events is None:
         custom_events = []
@@ -427,7 +452,6 @@ def fetch_data(
         "end_date": end_date_prior,
     }
 
-    print("Fetching monthly traffic data...")
     historic_kwargs = (
         {
             "additional_data_path": historic_data_path,
@@ -436,18 +460,19 @@ def fetch_data(
         if historic_data_path
         else {}
     )
-    df_monthly_traffic = elements.get_page_views_over_time_df(
-        params_all_time, **historic_kwargs
-    )
+    with _fetching("monthly traffic"):
+        df_monthly_traffic = elements.get_page_views_over_time_df(
+            params_all_time, **historic_kwargs
+        )
 
-    print("Fetching pageviews data...")
-    df_pageviews = elements.get_page_views_change(
-        params,
-        start_date_current,
-        end_date_current,
-        start_date_prior,
-        end_date_prior,
-    )
+    with _fetching("pageviews"):
+        df_pageviews = elements.get_page_views_change(
+            params,
+            start_date_current,
+            end_date_current,
+            start_date_prior,
+            end_date_prior,
+        )
 
     if exclude_pages and df_pageviews is not None and len(df_pageviews) > 0:
         page_col = DIMENSION_PAGE_PATH["alias"]
@@ -464,39 +489,37 @@ def fetch_data(
             df_pageviews = df_pageviews[~suspicious_mask]
             print(f"  Filtered {n_suspicious} suspicious page path(s)")
 
-    print("Fetching outbound links data...")
-    df_outbound = elements.get_outbound_links_change(
-        params,
-        start_date_current,
-        end_date_current,
-        start_date_prior,
-        end_date_prior,
-    )
-
-    print("Fetching filter selections data...")
-    try:
-        df_filter_selected = elements.get_index_filter_selected_change(
+    with _fetching("outbound links"):
+        df_outbound = elements.get_outbound_links_change(
             params,
             start_date_current,
             end_date_current,
             start_date_prior,
             end_date_prior,
         )
-    except Exception as e:
-        print(f"  Skipped (not available for this property): {e}")
-        df_filter_selected = None
 
-    print("Fetching sessions and engagement data...")
-    df_sessions_current = get_data_df_from_fields(
-        [METRIC_SESSIONS, METRIC_ENGAGEMENT_RATE],
-        [],
-        **params,
-    )
-    df_sessions_prior = get_data_df_from_fields(
-        [METRIC_SESSIONS, METRIC_ENGAGEMENT_RATE],
-        [],
-        **params_prior,
-    )
+    df_filter_selected = None
+    if filter_selections:
+        with _fetching("filter selections"):
+            df_filter_selected = elements.get_index_filter_selected_change(
+                params,
+                start_date_current,
+                end_date_current,
+                start_date_prior,
+                end_date_prior,
+            )
+
+    with _fetching("sessions and engagement"):
+        df_sessions_current = get_data_df_from_fields(
+            [METRIC_SESSIONS, METRIC_ENGAGEMENT_RATE],
+            [],
+            **params,
+        )
+        df_sessions_prior = get_data_df_from_fields(
+            [METRIC_SESSIONS, METRIC_ENGAGEMENT_RATE],
+            [],
+            **params_prior,
+        )
     sessions_current = (
         int(df_sessions_current[METRIC_SESSIONS["alias"]].sum())
         if len(df_sessions_current) > 0
@@ -518,32 +541,25 @@ def fetch_data(
         else 0
     )
 
-    print("Fetching file downloads data...")
-    try:
-        file_downloads = get_file_downloads(params)
-    except Exception as e:
-        print(f"  Skipped (not available for this property): {e}")
-        file_downloads = 0
+    file_downloads_total = None
+    if file_downloads:
+        with _fetching("file downloads"):
+            file_downloads_total = get_file_downloads(params)
 
     access_requests = []
     if access_request_urls:
-        print("Fetching access requests data...")
-        access_requests = get_access_requests(params, access_request_urls)
+        with _fetching("access requests"):
+            access_requests = get_access_requests(params, access_request_urls)
 
-    print("Fetching file download events...")
-    try:
-        file_download_events = get_file_download_events(params)
-    except Exception as e:
-        print(f"  Skipped (not available for this property): {e}")
-        file_download_events = 0
+    file_download_events_total = None
+    if file_download_events:
+        with _fetching("file download events"):
+            file_download_events_total = get_file_download_events(params)
 
     search_queries = {"total": 0, "queries": []}
     if search_path:
-        print("Fetching search queries data...")
-        try:
+        with _fetching("search queries"):
             search_queries = get_search_queries(params, search_path)
-        except Exception as e:
-            print(f"  Skipped (not available for this property): {e}")
 
     data = {
         "sessions": {
@@ -558,10 +574,10 @@ def fetch_data(
         "pageviews": df_pageviews,
         "outbound": df_outbound,
         "filter_selected": df_filter_selected,
-        "file_downloads": file_downloads,
+        "file_downloads": file_downloads_total,
         "access_requests": access_requests,
         "search_queries": search_queries,
-        "file_download_events": file_download_events,
+        "file_download_events": file_download_events_total,
         "dates": {
             "start_current": start_date_current,
             "end_current": end_date_current,
@@ -572,22 +588,22 @@ def fetch_data(
 
     for event in custom_events:
         key = event_key(event)
-        print(f"Fetching {event['label']} data...")
-        data[f"event_{key}"] = get_custom_event_change(
-            event["event_name"],
-            params,
-            params_prior,
-            page_path_regex=event.get("page_path_regex"),
-            click_url_regex=event.get("click_url_regex"),
-        )
-        if event.get("detail_table"):
-            print(f"Fetching {event['label']} detail table...")
-            data[f"event_{key}_detail"] = get_event_detail_table(
+        with _fetching(f"custom event {event['label']}"):
+            data[f"event_{key}"] = get_custom_event_change(
                 event["event_name"],
                 params,
+                params_prior,
                 page_path_regex=event.get("page_path_regex"),
                 click_url_regex=event.get("click_url_regex"),
             )
+        if event.get("detail_table"):
+            with _fetching(f"custom event {event['label']} detail table"):
+                data[f"event_{key}_detail"] = get_event_detail_table(
+                    event["event_name"],
+                    params,
+                    page_path_regex=event.get("page_path_regex"),
+                    click_url_regex=event.get("click_url_regex"),
+                )
 
     if event_charts:
         chart_start = event_charts.get("chart_start", analytics_start)
@@ -607,8 +623,8 @@ def fetch_data(
 
         for event_name, series_list in series_by_event.items():
             needs_page_path = any(s.get("page_path_regex") for s in series_list)
-            print(f"Fetching monthly counts for {event_name}...")
-            df = _fetch_event_monthly_df(event_name, params_chart, needs_page_path)
+            with _fetching(f"monthly counts for {event_name}"):
+                df = _fetch_event_monthly_df(event_name, params_chart, needs_page_path)
             for series in series_list:
                 data[f"event_chart_{series['event_key']}"] = _monthly_counts_from_df(
                     df,
