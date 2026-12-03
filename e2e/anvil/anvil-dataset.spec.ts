@@ -2,6 +2,7 @@ import { expect, Locator, Page, Request, test } from "@playwright/test";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
 import { MUI_CLASSES } from "../features/common/constants";
+import { getCard, getHeadingWithText } from "../features/common/locators";
 import {
   BUTTON_TEXT_EXPORT,
   BUTTON_TEXT_REQUEST_ACCESS,
@@ -111,7 +112,7 @@ describe("Dataset", () => {
     // where the SPA navigation completes before the listener can register.
     await Promise.all([
       page.waitForURL((url) => url.pathname.endsWith(ROUTES.MANIFEST_DOWNLOAD)),
-      clickCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST),
+      getCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST).click(),
     ]);
 
     // Confirm the file manifest page is loaded: check there is one button to request the manifest.
@@ -137,7 +138,7 @@ describe("Dataset", () => {
       page.waitForRequest((request) =>
         request.url().includes(API_ENDPOINT_SUMMARY)
       ),
-      clickCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST),
+      getCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST).click(),
     ]);
 
     // Confirm summary request has dataset ID request param.
@@ -156,7 +157,7 @@ describe("Dataset", () => {
     // completes before the listener can register.
     await Promise.all([
       page.waitForURL((url) => url.pathname.endsWith(ROUTES.TERRA)),
-      clickCard(page, TITLE_TEXT_ANALYZE_IN_TERRA),
+      getCard(page, TITLE_TEXT_ANALYZE_IN_TERRA).click(),
     ]);
 
     // Confirm the analyze in Terra page is loaded: check for form elements.
@@ -174,7 +175,7 @@ describe("Dataset", () => {
       page.waitForRequest((request) =>
         request.url().includes(API_ENDPOINT_SUMMARY)
       ),
-      clickCard(page, TITLE_TEXT_ANALYZE_IN_TERRA),
+      getCard(page, TITLE_TEXT_ANALYZE_IN_TERRA).click(),
     ]);
 
     // Confirm summary request has dataset ID request param.
@@ -183,34 +184,12 @@ describe("Dataset", () => {
 });
 
 /**
- * Click the card with the given heading text.
- * @param page - Playwright page object.
- * @param headingText - Heading text.
- */
-async function clickCard(page: Page, headingText: string): Promise<void> {
-  await getHeadingWithText(page, headingText)
-    .locator("xpath=ancestor::*[contains(@class,'MuiPaper-root')]")
-    .locator(".MuiCardActionArea-root")
-    .click();
-}
-
-/**
  * Click the link with the given text.
  * @param page - Playwright page object.
  * @param buttonText - The text of the button to click.
  */
 async function clickLink(page: Page, buttonText: string): Promise<void> {
   await getLinkWithText(page, buttonText).click();
-}
-
-/**
- * Return the heading with the given text.
- * @param page - Playwright page object.
- * @param headingText - Heading text.
- * @returns - Playwright locator object for the dataset export method.
- */
-function getHeadingWithText(page: Page, headingText: string): Locator {
-  return page.locator(`h3:has-text("${headingText}")`);
 }
 
 /**

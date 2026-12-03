@@ -1,6 +1,7 @@
 import { expect, Locator, Page, test } from "@playwright/test";
 import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
 import { closeFilterPopover } from "../features/common/filters";
+import { getFirstRowCell } from "../features/common/locators";
 
 const DATASETS_URL = "/datasets";
 
@@ -21,7 +22,7 @@ test.describe("Filter navigation persistence", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(DATASETS_URL);
     filters = page.getByTestId(TEST_IDS.FILTERS);
-    await expect(firstTableCell(page)).toBeVisible();
+    await expect(getFirstRowCell(page, 0)).toBeVisible();
   });
 
   test("filters persist through detail page navigation and appear in export Current Query", async ({
@@ -47,7 +48,7 @@ test.describe("Filter navigation persistence", () => {
     await expectFilterTagCount(filters, 2);
 
     // Navigate to a dataset detail page.
-    await firstTableCell(page).locator("a").click();
+    await getFirstRowCell(page, 0).locator("a").click();
     // Wait for the detail page's replace that adds `?list=`; going back before it lands lets it overwrite the
     // Datasets history entry. See DataBiosphere/findable-ui#1271.
     await expect(page).toHaveURL(
@@ -60,7 +61,7 @@ test.describe("Filter navigation persistence", () => {
     await page.goBack();
 
     // Confirm filters persist after returning from the detail page.
-    await expect(firstTableCell(page)).toBeVisible();
+    await expect(getFirstRowCell(page, 0)).toBeVisible();
     await expect(page).toHaveURL(/filter=/);
     expectFilterParams(page, expectedCategoryKeys);
     await expectFilterTagCount(filters, 2);
@@ -141,21 +142,6 @@ async function expectFilterTagCount(
  */
 function filterRegex(filterName: string): RegExp {
   return new RegExp(escapeRegExp(filterName) + "\\s+\\(\\d+\\)\\s*");
-}
-
-/**
- * Return a locator for the first table cell in the first data row.
- * @param page - a Playwright page object.
- * @returns a locator for the first cell.
- */
-function firstTableCell(page: Page): Locator {
-  return page
-    .getByRole("rowgroup")
-    .nth(1)
-    .getByRole("row")
-    .first()
-    .getByRole("cell")
-    .first();
 }
 
 /**
