@@ -38,3 +38,4 @@ jobs:
           uv run --locked --only-group dev ruff format --check .
           uv sync --locked
           uv run --no-sync python -c "import analytics.static_site"
+          uv run --no-sync python -m unittest discover analytics_package/tests

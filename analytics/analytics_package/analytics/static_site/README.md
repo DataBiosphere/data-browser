@@ -41,6 +41,9 @@ Each script passes a `config` dict and additional `generate_site()` parameters:
 - `access_request_urls` — URL patterns for tracking outbound access requests (AnVIL only)
 - `title_resolver` — callback to enrich detail records with entity titles
 - `historic_data_path` — path to pre-GA4 data (optional)
+- `filter_selections`, `file_downloads`, `file_download_events` — default `True`. Set one to `False` when the property doesn't collect that event (`filter_selected`, `file_downloaded`, GA4's `file_download`), which would otherwise show as 0 or an empty table, or lacks the custom dimensions its query uses, which makes the query fail; the query is skipped and the page leaves the section out
+
+Any failed GA4 query stops the run with GA4's error and a note naming the section being fetched.
 
 ### Title resolution
 

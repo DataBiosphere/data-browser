@@ -28,6 +28,9 @@ def generate_site(
     base_dimension_filter=None,
     search_path=None,
     exclude_dates=None,
+    filter_selections=True,
+    file_downloads=True,
+    file_download_events=True,
 ):
     """Generate a static analytics site.
 
@@ -59,6 +62,11 @@ def generate_site(
         exclude_dates: Optional list of dates (YYYY-MM-DD) to exclude from all queries,
             e.g. days with known synthetic/bot traffic. Applies to GA4 queries only,
             not to data merged from historic_data_path.
+        filter_selections, file_downloads, file_download_events: False skips that
+            query (see fetch_data), and the page leaves its section out.
+
+    Raises:
+        Exception: Any GA4 query error propagates and stops the run.
     """
     if custom_events is None:
         custom_events = []
@@ -84,6 +92,9 @@ def generate_site(
         base_dimension_filter=base_dimension_filter,
         search_path=search_path,
         exclude_dates=exclude_dates,
+        filter_selections=filter_selections,
+        file_downloads=file_downloads,
+        file_download_events=file_download_events,
     )
 
     if title_resolver:
