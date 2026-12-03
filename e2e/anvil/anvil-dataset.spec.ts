@@ -233,6 +233,11 @@ async function goToDataset(page: Page, access: DatasetAccess): Promise<void> {
 
   // Wait for the dataset detail page to load (specifically the dataset title).
   await page.waitForSelector(`h1:has-text("${datasetTitle}")`);
+  // Wait for the detail page's replace that adds `?list=`; navigating on before it lands lets it overwrite the
+  // next navigation. See DataBiosphere/findable-ui#1271.
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get("list") === "datasets"
+  );
 }
 
 /**
