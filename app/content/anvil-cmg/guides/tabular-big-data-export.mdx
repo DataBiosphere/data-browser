@@ -1,0 +1,32 @@
+---
+pageTitle: "Working with tabular big data that can't be completely exported from the AnVIL Data Explorer to Terra"
+pageDescription: "What to expect when a dataset's tables are too large to export from the AnVIL Data Explorer to Terra, and how to work with the data instead."
+---
+
+<Breadcrumbs
+  breadcrumbs={[
+    { path: "/datasets", text: "AnVIL Data Explorer" },
+    { path: "/guides", text: "Guides" },
+    { path: "", text: "Tabular Big Data Export" },
+  ]}
+/>
+
+# Working with tabular big data that can't be completely exported from the AnVIL Data Explorer to Terra
+
+AnVIL continues to grow its data catalog which now includes datasets with tabular big data. These datasets, particularly with longitudinal clinical data, may contain a very large number of rows in certain tables (e.g., over 10 million rows). Similar to genomic big data, tabular big data of this size aren't exported by the AnVIL Data Explorer verbatim or imported by Terra workspace data tables. This article explains what you'll see when a dataset is too large to export as tables associated with the study and how to work with the data instead.
+
+## How will I know if I cannot export this dataset to Terra?
+
+When you select a dataset in the AnVIL Data Explorer and choose Export > Analyze in Terra, a warning message will be displayed for datasets whose tables exceed the size that the export process can reliably handle. The warning will list all affected tables. If the name of a listed table starts with `anvil_` it may still be exported, but it will only contain rows that are associated with a biosample. Any listed table whose name does not begin with `anvil_` will be excluded.
+
+The export restriction described above does not affect your access to the dataset. If you are authorized to access the data, you can still work with it using the approach below.
+
+## How to work with tabular data that can't be completely exported to Terra
+
+Some of the metadata excluded from the export may still be available in the resulting workspace in the form of a CSV data file, accessible via DRS URI resolution like any other data file. For example, the OMOP formatted CSVs included in the eMERGE datasets can be found by looking for `anvil_file` table rows with a `file_format` of `.csv`.
+
+Tabular big data can be approached similar to genomic big data. File references are included in the `anvil_file` table which can be used to access the files in your interactive analysis or workflow. If desired, filtered or summarized data that meets the overall size guidance can be loaded as Terra tables, as described in this article.
+
+## Need help?
+
+If you have questions, please refer to the [AnVIL help page]({portalURL}/help) for additional user support.
