@@ -32,4 +32,28 @@ test.describe("AnVIL guides", () => {
       page.locator("a.MuiListItemButton-root.Mui-selected")
     ).toHaveText(["Tabular Big Data Export"]);
   });
+
+  test("lists every guide in the mobile Help & Documentation > Guides menu", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: 844, width: 390 });
+    await page.goto("/guides");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page
+      .getByRole("dialog", { name: "Menu" })
+      .getByText("Guides", { exact: true })
+      .click();
+    // The Guides submenu opens in its own dialog, headed by a "Guides" back button.
+    const menu = page
+      .getByRole("dialog")
+      .filter({ has: page.getByRole("button", { name: "Guides" }) });
+    for (const { label, url } of GUIDES_NAVIGATION) {
+      await expect(
+        menu.getByRole("link", { exact: true, name: label })
+      ).toHaveAttribute("href", url);
+    }
+    await expect(
+      menu.getByRole("link", { exact: true, name: "Tabular Big Data Export" })
+    ).toBeVisible();
+  });
 });
