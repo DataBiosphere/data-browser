@@ -1,6 +1,5 @@
 import { APIEndpoints } from "@databiosphere/findable-ui/lib/apis/azul/common/entities";
 import { FILTER_SORT } from "@databiosphere/findable-ui/lib/common/filters/sort/config/types";
-import { SELECTED_MATCH } from "@databiosphere/findable-ui/lib/components/Layout/components/Header/common/entities";
 import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
 import { SystemStatusBindResponseFn } from "@databiosphere/findable-ui/lib/config/entities";
 import { CATALOG_DEFAULT } from "../../../app/apis/azul/anvil-cmg/common/constants";
@@ -13,7 +12,6 @@ import {
   AZUL_KY_OPTIONS,
   FLATTEN,
   GIT_HUB_REPO_URL,
-  VISIBLE,
 } from "../../common/constants";
 import { SiteConfig } from "../../common/entities";
 import { ANVIL_CMG_CATEGORY_KEY, ANVIL_CMG_CATEGORY_LABEL } from "../category";
@@ -28,6 +26,7 @@ import { datasetsEntityConfig } from "./index/datasetsEntityConfig";
 import { donorsEntityConfig } from "./index/donorsEntityConfig";
 import { filesEntityConfig } from "./index/filesEntityConfig";
 import { buildSummaries } from "./index/summaryViewModelBuilder";
+import { getGuidesMenuItems } from "./layout/utils";
 
 // Template constants
 const APP_TITLE = "AnVIL Data Explorer";
@@ -211,34 +210,7 @@ export function makeConfig(
                 },
                 {
                   label: "Guides",
-                  menuItems: [
-                    {
-                      label: "About AnVIL Explorer",
-                      selectedMatch: SELECTED_MATCH.EQUALS,
-                      url: "/guides",
-                      visible: VISIBLE.MD_DOWN,
-                    },
-                    {
-                      label: "Data Download Options",
-                      url: "/guides/data-download-options",
-                      visible: VISIBLE.MD_DOWN,
-                    },
-                    {
-                      label: "TSV File Manifest Download",
-                      url: "/guides/tsv-file-manifest-download",
-                      visible: VISIBLE.MD_DOWN,
-                    },
-                    {
-                      label: "Data Download via curl",
-                      url: "/guides/data-download-via-curl",
-                      visible: VISIBLE.MD_DOWN,
-                    },
-                    {
-                      label: "Individual File Download",
-                      url: "/guides/individual-file-download",
-                      visible: VISIBLE.MD_DOWN,
-                    },
-                  ],
+                  menuItems: getGuidesMenuItems(),
                   url: "/guides",
                 },
                 {
