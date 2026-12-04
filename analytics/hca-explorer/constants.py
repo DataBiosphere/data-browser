@@ -1,6 +1,6 @@
 # CHANGE THESE VALUES TO GENERATE NEW REPORTS
 # The date of the current month to report on (yyyy-mm)
-CURRENT_MONTH = "2026-07"
+CURRENT_MONTH = "2026-11"
 
 HCA_ID = "361323030"
 # Filter to exclude the Data Explorer

@@ -32,7 +32,7 @@ ga_authentication = ga.authenticate(
 
 def resolve_dataset_titles(data):
     title_map = fetch_entity_title_map(
-        ANVIL_DATASETS_API_URL, "datasets", "title", page_size=1000
+        ANVIL_DATASETS_API_URL, "datasets", "title", page_size=400
     )
     count = enrich_detail_records(data, title_map, r"/datasets/([0-9a-f-]+)")
     print(f"  Enriched {count} records with dataset titles")
