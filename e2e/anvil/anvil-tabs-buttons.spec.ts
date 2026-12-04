@@ -1,33 +1,47 @@
-import { test } from "@playwright/test";
-import { testTab } from "../testFunctions";
-import { ANVIL_TABS } from "./anvil-tabs";
+import { expect, test } from "@playwright/test";
+import { TEST_IDS } from "../features/common/constants";
+import { getFirstRowCell, getTab } from "../features/common/locators";
+import type { TabDescription } from "../testInterfaces";
+import { ANVIL_TAB_LIST, ANVIL_TABS } from "./anvil-tabs";
 
-test("Expect clicking the activities tab to go to the correct url and to show all of the relevant columns when selected", async ({
-  page,
-}) => {
-  await testTab(page, ANVIL_TABS.DATASETS, ANVIL_TABS.ACTIVITIES);
+test.describe("AnVIL tab navigation", () => {
+  for (const tab of ANVIL_TAB_LIST) {
+    test(`shows the ${tab.tabName} columns after clicking its tab`, async ({
+      page,
+    }) => {
+      await page.goto(getStartTab(tab).url);
+      await page.getByTestId(TEST_IDS.TABLE_FIRST_CELL).waitFor();
+      await expect(getFirstRowCell(page, 1)).toBeVisible();
+
+      await getTab(page, tab.tabName).click();
+      await expect(page).toHaveURL(tab.url);
+      await expect(getTab(page, tab.tabName)).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+
+      const columns = Object.values(tab.preselectedColumns);
+      for (const column of columns) {
+        await expect(
+          page.getByRole("columnheader").getByText(column.name, { exact: true })
+        ).toBeVisible();
+      }
+      // A tab with an empty first column has one header with no column description.
+      await expect(page.getByRole("columnheader")).toHaveCount(
+        columns.length + (tab.emptyFirstColumn ? 1 : 0)
+      );
+    });
+  }
 });
 
-test("Expect clicking the datasets tab to go to the correct url and to show all of the relevant columns when selected", async ({
-  page,
-}) => {
-  await testTab(page, ANVIL_TABS.ACTIVITIES, ANVIL_TABS.DATASETS);
-});
-
-test("Expect clicking the files tab to go to the correct url and to show all of the relevant columns when selected", async ({
-  page,
-}) => {
-  await testTab(page, ANVIL_TABS.DATASETS, ANVIL_TABS.FILES);
-});
-
-test("Expect clicking the donors tab to go to the correct url and to show all of the relevant columns when selected", async ({
-  page,
-}) => {
-  await testTab(page, ANVIL_TABS.DATASETS, ANVIL_TABS.DONORS);
-});
-
-test("Expect clicking the biosamples tab to go to the correct url and to show all of the relevant columns when selected", async ({
-  page,
-}) => {
-  await testTab(page, ANVIL_TABS.DATASETS, ANVIL_TABS.BIOSAMPLES);
-});
+/**
+ * Returns the tab to start on before clicking the given tab: Datasets, or
+ * Activities when the given tab is Datasets.
+ * @param tab - Tab to click.
+ * @returns The tab to start on.
+ */
+function getStartTab(tab: TabDescription): TabDescription {
+  return tab === ANVIL_TABS.DATASETS
+    ? ANVIL_TABS.ACTIVITIES
+    : ANVIL_TABS.DATASETS;
+}
