@@ -36,7 +36,7 @@ const HP_OBO_URL =
 const HPOA_URL =
   "https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype.hpoa";
 const ORPHADATA_URL = "https://www.orphadata.com/data/xml/en_product1.xml";
-// Resolved from this script's location (esrun sets __dirname), so the script
+// Resolved from this script's location (tsx sets __dirname), so the script
 // works from any directory.
 const OUTPUT_PATH = path.resolve(
   __dirname,
