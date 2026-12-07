@@ -22,6 +22,8 @@ import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/c
 import type { IdentityChipProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/components/Chips/components/Chip/types";
 import type { IdentityLinkProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/types";
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
+import type { StatusChipColor } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
   findFacet,
@@ -30,7 +32,6 @@ import {
 } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/utils";
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
 import { SIZE } from "@databiosphere/findable-ui/lib/styles/common/constants/size";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
 import { CategoryKeyLabel } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/entities";
 import {
@@ -38,8 +39,7 @@ import {
   sanitizeString,
 } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/utils";
 import {
-  ChipProps as MChipProps,
-  FadeProps as MFadeProps,
+  type FadeProps as MFadeProps,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -107,6 +107,7 @@ import {
 } from "../../../../apis/azul/common/utils";
 import * as C from "../../../../components";
 import * as MDX from "../../../../components/common/MDXContent/anvil-cmg";
+import type { AccessibilityBadgeProps } from "../../../../components/Detail/components/AccessibilityBadge/types";
 import { RequestAccess } from "../../../../components/Detail/components/AnVILCMG/components/RequestAccess/requestAccess";
 import { Description } from "../../../../components/Detail/components/MDX/components/Description/description";
 import { ExportEntity } from "../../../../components/Export/components/AnVILExplorer/components/ExportEntity/exportEntity";
@@ -304,7 +305,7 @@ export const buildCohortDownloadSectionProps = (
 export function buildDatasetAccessibilityBadge(
   datasetsResponse: DatasetsResponse
 ): React.ComponentProps<typeof C.AccessibilityBadge> {
-  const badgeProps = getDatasetStatusBadge(datasetsResponse);
+  const badgeProps = getDatasetAccessChipProps(datasetsResponse);
   const fadeProps = getAccessibleTransition(datasetsResponse);
   return { badgeProps, fadeProps };
 }
@@ -1251,6 +1252,21 @@ function getBioSampleIdentityChips(
 }
 
 /**
+ * Returns the dataset access status chip's color and label ("Access Granted" or "Access Required") from the given
+ * datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns dataset access status chip props.
+ */
+function getDatasetAccessChipProps(
+  datasetsResponse: DatasetsResponse
+): AccessibilityBadgeProps["badgeProps"] {
+  return {
+    color: getDatasetAccessColor(datasetsResponse),
+    label: `Access ${getDatasetAccessStatus(datasetsResponse)}`,
+  };
+}
+
+/**
  * Returns the dataset access chip color (success when access is granted, otherwise warning) from the given datasets
  * response.
  * @param datasetsResponse - Response model return from datasets API.
@@ -1258,10 +1274,10 @@ function getBioSampleIdentityChips(
  */
 function getDatasetAccessColor(
   datasetsResponse: DatasetsResponse
-): MChipProps["color"] {
+): StatusChipColor {
   return isDatasetAccessible(datasetsResponse)
-    ? CHIP_PROPS.COLOR.SUCCESS
-    : CHIP_PROPS.COLOR.WARNING;
+    ? STATUS_CHIP_PROPS.COLOR.SUCCESS
+    : STATUS_CHIP_PROPS.COLOR.WARNING;
 }
 
 /**
@@ -1380,20 +1396,6 @@ function getDatasetRequestAccess(
   if (isAccessGranted) return null;
   // Display request access button if user is not authorized to access the dataset.
   return RequestAccess({ datasetsResponse });
-}
-
-/**
- * Returns StatusBadge component props from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns StatusBadge component props.
- */
-function getDatasetStatusBadge(
-  datasetsResponse: DatasetsResponse
-): Partial<MChipProps> {
-  return {
-    color: getDatasetAccessColor(datasetsResponse),
-    label: `Access ${getDatasetAccessStatus(datasetsResponse)}`,
-  };
 }
 
 /**

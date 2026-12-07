@@ -10,9 +10,9 @@ export const top: ComponentConfig[] = [
       {
         children: [
           {
-            component: C.DXAccessibilityBadge,
+            component: C.AccessibilityBadge,
             viewBuilder: V.buildProjectAccessibilityBadge,
-          } as ComponentConfig<typeof C.DXAccessibilityBadge, ProjectsResponse>,
+          } as ComponentConfig<typeof C.AccessibilityBadge, ProjectsResponse>,
           {
             component: C.SubTitle,
             viewBuilder: V.buildAggregatedDateLastModifiedDate,

@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { TEST_IDS } from "./constants";
-import { escapeRegExp } from "./utils";
+import { columnHeaderName, escapeRegExp, stripSortText } from "./utils";
 
 /**
  * Returns the link of the export method card with the given title.
@@ -10,6 +10,28 @@ import { escapeRegExp } from "./utils";
  */
 export function getCard(page: Page, title: string): Locator {
   return page.getByRole("link", { exact: true, name: title });
+}
+
+/**
+ * Returns the column header with the given name, whether or not the column is sorted: the sorted column's accessible
+ * name ends with visually hidden sort text.
+ * @param page - Page.
+ * @param name - Column name.
+ * @returns The column header locator.
+ */
+export function getColumnHeader(page: Page, name: string): Locator {
+  return page.getByRole("columnheader", { name: columnHeaderName(name) });
+}
+
+/**
+ * Returns the column header names, in display order, without the sorted column's sort text.
+ * @param page - Page.
+ * @returns The column names.
+ */
+export async function getColumnHeaderNames(page: Page): Promise<string[]> {
+  return (await page.getByRole("columnheader").allInnerTexts()).map(
+    stripSortText
+  );
 }
 
 /**

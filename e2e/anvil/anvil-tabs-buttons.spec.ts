@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { TEST_IDS } from "../features/common/constants";
-import { getFirstRowCell, getTab } from "../features/common/locators";
+import {
+  getColumnHeader,
+  getFirstRowCell,
+  getTab,
+} from "../features/common/locators";
 import type { TabDescription } from "../testInterfaces";
 import { ANVIL_TAB_LIST, ANVIL_TABS } from "./anvil-tabs";
 
@@ -22,9 +26,7 @@ test.describe("AnVIL tab navigation", () => {
 
       const columns = Object.values(tab.preselectedColumns);
       for (const column of columns) {
-        await expect(
-          page.getByRole("columnheader").getByText(column.name, { exact: true })
-        ).toBeVisible();
+        await expect(getColumnHeader(page, column.name)).toBeVisible();
       }
       // A tab with an empty first column has one header with no column description.
       await expect(page.getByRole("columnheader")).toHaveCount(
