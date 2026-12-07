@@ -13,6 +13,7 @@ import {
   TITLE_TEXT_ANALYZE_IN_TERRA,
   TITLE_TEXT_REQUEST_FILE_MANIFEST,
 } from "./common/constants";
+import { expectExportSectionsAligned } from "./common/utils";
 
 const { describe } = test;
 
@@ -180,6 +181,15 @@ describe("Dataset", () => {
 
     // Confirm summary request has dataset ID request param.
     verifySummaryRequest(request);
+  });
+
+  test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
+    page,
+  }) => {
+    await goToDataset(page, CHIP_TEXT_ACCESS_GRANTED);
+    await goToDatasetSubpath(page, "/export");
+
+    await expectExportSectionsAligned(page);
   });
 });
 
