@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" /></noscript>
     <link rel="stylesheet" href="analytics.css" />
+    <script defer src="analytics.js"></script>
     <style>{{head_css}}</style>
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
     <style>
@@ -34,33 +35,6 @@
 
         .stat-label .fui-toggletip {
             margin-left: var(--fui-space-4);
-        }
-
-        /* Stat cards center their text; tooltips read better left-aligned. */
-        .stat-label :is(.fui-tooltip, .fui-toggletip-content) {
-            text-align: left;
-        }
-
-        /* Without anchor positioning, analytics.css centres a tooltip on its
-           trigger, so an edge card's tooltip can run off screen. Keep it no
-           wider than the card there. The condition matches analytics.css's.
-           container-type must stay inside this guard: its layout containment
-           would trap the fixed-position tooltip that anchor positioning uses. */
-        @supports not ((anchor-scope: all) and (position-try-fallbacks: flip-block)) {
-            .stat-label {
-                container-type: inline-size;
-                position: relative;
-            }
-
-            /* Centres the toggletip on the label, not on its off-centre info
-               button, so the card-width cap keeps it inside the card. */
-            .stat-label .fui-toggletip {
-                position: static;
-            }
-
-            .stat-label :is(.fui-tooltip, .fui-toggletip-content) {
-                max-width: min(400px, 100cqi);
-            }
         }
 
         .stat-change {
@@ -403,63 +377,6 @@
             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         }
 
-        // Escape closes an open tooltip (WCAG 1.4.13), which CSS can't do. It
-        // stays closed until the pointer and focus have both left its trigger.
-        document.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape') return;
-            document
-                .querySelectorAll('.fui-tooltip-wrapper:is(:hover, :focus-within)')
-                .forEach((el) => el.classList.add('fui-tooltip-dismissed'));
-        });
-        ['focusout', 'mouseout'].forEach((type) => {
-            document.addEventListener(type, (event) => {
-                const el = event.target.closest?.('.fui-tooltip-dismissed');
-                if (!el || el.contains(event.relatedTarget)) return;
-                if (el.matches(type === 'focusout' ? ':hover' : ':focus-within')) return;
-                el.classList.remove('fui-tooltip-dismissed');
-            });
-        });
-
-        // Opens and closes a toggletip on click, and closes it on Escape
-        // (returning focus to its button), on a press outside it, or when focus
-        // moves elsewhere on the page (see the analytics.css usage notes).
-        document.addEventListener('pointerdown', (event) => {
-            document
-                .querySelectorAll('.fui-toggletip-trigger[aria-expanded="true"]')
-                .forEach((trigger) => {
-                    if (!trigger.closest('.fui-toggletip').contains(event.target)) {
-                        trigger.setAttribute('aria-expanded', 'false');
-                    }
-                });
-        });
-        document.addEventListener('click', (event) => {
-            const trigger = event.target.closest('.fui-toggletip-trigger');
-            if (!trigger) return;
-            const expanded = trigger.getAttribute('aria-expanded') === 'true';
-            trigger.setAttribute('aria-expanded', String(!expanded));
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape') return;
-            document
-                .querySelectorAll('.fui-toggletip-trigger[aria-expanded="true"]')
-                .forEach((trigger) => {
-                    const toggletip = trigger.closest('.fui-toggletip');
-                    if (toggletip.contains(document.activeElement)) trigger.focus();
-                    trigger.setAttribute('aria-expanded', 'false');
-                });
-        });
-        document.addEventListener('focusout', (event) => {
-            const toggletip = event.target.closest('.fui-toggletip');
-            // No relatedTarget: a press on the page (left to the pointerdown
-            // handler, so a press on the content's text keeps it open) or focus
-            // leaving the page.
-            if (!toggletip || !event.relatedTarget) return;
-            if (toggletip.contains(event.relatedTarget)) return;
-            toggletip
-                .querySelector('.fui-toggletip-trigger')
-                .setAttribute('aria-expanded', 'false');
-        });
-
         let siteBase = '';
         let entityLabel = 'Dataset';
         let entityPath = '/datasets';
@@ -640,7 +557,7 @@
                 <div class="fui-card${gridClass ? ` ${gridClass}` : ''}" style="text-align: center;">
                     <div class="fui-card-content">
                         <div class="stat-value">${value}</div>
-                        <div class="stat-label">${labelContent}</div>
+                        <div class="stat-label fui-tooltip-boundary">${labelContent}</div>
                         ${changeHtml}
                     </div>
                 </div>
