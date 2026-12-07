@@ -6,7 +6,6 @@ import {
   Filters,
   SelectedFilter,
 } from "@databiosphere/findable-ui/lib/common/entities";
-import { stringifyValues } from "@databiosphere/findable-ui/lib/common/utils";
 import { ALERT_PROPS } from "@databiosphere/findable-ui/lib/components/common/Alert/constants";
 import { Breadcrumb } from "@databiosphere/findable-ui/lib/components/common/Breadcrumbs/breadcrumbs";
 import { CallToAction } from "@databiosphere/findable-ui/lib/components/common/Button/components/CallToActionButton/callToActionButton";
@@ -52,6 +51,7 @@ import {
 } from "../../../../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../../../../site-config/anvil-cmg/dev/export/routes";
 import { mapDiagnosisValue } from "../../../../../site-config/anvil-cmg/dev/index/common/utils";
+import { TABULAR_BIG_DATA_EXPORT } from "../../../../../site-config/anvil-cmg/dev/layout/navigationItem";
 import {
   AggregatedBioSampleResponse,
   AggregatedDatasetResponse,
@@ -114,7 +114,7 @@ import { ExportIcon } from "../../../../components/Export/components/AnVILExplor
 import { METADATA_KEY } from "../../../../components/Index/common/entities";
 import { getPluralizedMetadataLabel } from "../../../../components/Index/common/indexTransformer";
 import { isProductionEnvironment } from "../../../../config/utils";
-import { IGNORED_NON_VERBATIM_TABLES } from "./constants";
+import { ANVIL_TABLE_PREFIX, IGNORED_NON_VERBATIM_TABLES } from "./constants";
 import { SUMMARY_DISPLAY_TEXT } from "./summaryMapper/constants";
 import { mapExportSummary } from "./summaryMapper/summaryMapper";
 
@@ -151,7 +151,7 @@ export const buildAggregatedDataModality = (
 
 /**
  * Build props for the dataset export omitted tables warning Alert component, listing the tables that exports using the
- * verbatim PFB manifest omit or reduce.
+ * verbatim PFB manifest reduce or leave out, and linking the tabular big data export guide.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns model to be used as props for the Alert component.
  */
@@ -162,7 +162,16 @@ export const buildAlertDatasetExportOmittedTablesWarning = (
   return {
     ...ALERT_PROPS.STANDARD_WARNING,
     component: C.FluidPaper,
-    content: `Some of this dataset's tables are too large to export in full and will be omitted or reduced: ${stringifyValues(tables)}.`,
+    content: (
+      <span>
+        {getDatasetExportOmittedTablesMessage(tables)}{" "}
+        <C.Link
+          label="Learn how to work with this data"
+          url={TABULAR_BIG_DATA_EXPORT.url}
+        />
+        .
+      </span>
+    ),
   };
 };
 
@@ -1308,6 +1317,34 @@ export function getDatasetExportOmittedTables(
   return datasetsResponse.datasets[0]._non_verbatim_tables.filter(
     (table) => !IGNORED_NON_VERBATIM_TABLES.includes(table)
   );
+}
+
+/**
+ * Returns the export omitted tables warning text: tables prefixed `anvil_` are exported with only the rows associated
+ * with a biosample, and the other tables are left out. Each of those sentences is included only when it lists a table.
+ * @param tables - Tables that are too large to export in full.
+ * @returns the warning text.
+ */
+export function getDatasetExportOmittedTablesMessage(tables: string[]): string {
+  const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
+  const reducedTables = tables.filter((table) =>
+    table.startsWith(ANVIL_TABLE_PREFIX)
+  );
+  const excludedTables = tables.filter(
+    (table) => !table.startsWith(ANVIL_TABLE_PREFIX)
+  );
+  const sentences = [
+    "Some of this dataset's tables are too large to export in full.",
+  ];
+  if (reducedTables.length > 0) {
+    sentences.push(
+      `${listFormat.format(reducedTables)} will contain only rows associated with a biosample.`
+    );
+  }
+  if (excludedTables.length > 0) {
+    sentences.push(`${listFormat.format(excludedTables)} will be left out.`);
+  }
+  return sentences.join(" ");
 }
 
 /**

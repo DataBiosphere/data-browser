@@ -1,6 +1,11 @@
-import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import type {
+  ComponentConfig,
+  ViewContext,
+} from "@databiosphere/findable-ui/lib/config/entities";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
+import { render, screen } from "@testing-library/react";
+import { isValidElement } from "react";
 import { DatasetsResponse } from "../../app/apis/azul/anvil-cmg/common/responses";
 import {
   buildAlertDatasetExportOmittedTablesWarning,
@@ -13,13 +18,16 @@ import {
   buildDatasetExportToPlatformMethod,
   getDatasetBreadcrumbs,
   getDatasetExportOmittedTables,
+  getDatasetExportOmittedTablesMessage,
   renderDatasetExportOmittedTablesWarning,
 } from "../../app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
+import { exportConfig } from "../../site-config/anvil-cmg/dev/detail/dataset/export/export";
 import {
   EXPORTS,
   EXPORT_METHODS,
 } from "../../site-config/anvil-cmg/dev/export/constants";
+import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
 
 /**
  * Creates a mock FileManifestState for testing.
@@ -508,15 +516,90 @@ describe("renderDatasetExportOmittedTablesWarning", () => {
 });
 
 describe("buildAlertDatasetExportOmittedTablesWarning", () => {
-  it("lists the omitted or reduced tables in the warning", () => {
+  it("renders the warning text and links the tabular big data export guide", () => {
     const response = createMockDatasetsResponseWithNonVerbatimTables([
       "anvil_diagnosis",
       "condition_occurrence",
       "datarepo_row_ids",
       "file_inventory",
     ]);
-    expect(buildAlertDatasetExportOmittedTablesWarning(response).content).toBe(
-      "Some of this dataset's tables are too large to export in full and will be omitted or reduced: anvil_diagnosis, condition_occurrence."
+    const { content } = buildAlertDatasetExportOmittedTablesWarning(response);
+    if (!isValidElement(content))
+      throw new Error("Expected the warning content to be an element");
+    const { container } = render(content);
+    expect(container.textContent).toBe(
+      "Some of this dataset's tables are too large to export in full. anvil_diagnosis will contain only rows associated with a biosample. condition_occurrence will be left out. Learn how to work with this data."
     );
+    expect(
+      screen
+        .getByRole("link", { name: "Learn how to work with this data" })
+        .getAttribute("href")
+    ).toBe("/guides/tabular-big-data-export");
   });
 });
+
+describe("getDatasetExportOmittedTablesMessage", () => {
+  it.each([
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. anvil_diagnosis will contain only rows associated with a biosample. condition_occurrence, measurement, and observation will be left out.",
+      tables: [
+        "anvil_diagnosis",
+        "condition_occurrence",
+        "measurement",
+        "observation",
+      ],
+    },
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. anvil_diagnosis and anvil_variantcall will contain only rows associated with a biosample.",
+      tables: ["anvil_diagnosis", "anvil_variantcall"],
+    },
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. measurement will be left out.",
+      tables: ["measurement"],
+    },
+  ])("describes the tables $tables", ({ expected, tables }) => {
+    expect(getDatasetExportOmittedTablesMessage(tables)).toBe(expected);
+  });
+});
+
+describe("dataset export routes", () => {
+  it.each([
+    { expected: true, route: ROUTES.BIO_DATA_CATALYST },
+    { expected: true, route: ROUTES.CANCER_GENOMICS_CLOUD },
+    { expected: true, route: ROUTES.CAVATICA },
+    { expected: true, route: ROUTES.TERRA },
+    { expected: false, route: ROUTES.CURL_DOWNLOAD },
+    { expected: false, route: ROUTES.MANIFEST_DOWNLOAD },
+  ])(
+    "renders the omitted tables warning on $route: $expected",
+    ({ expected, route }) => {
+      const exportMethod = exportConfig.exportMethods.find(
+        (method) => method.route === route
+      );
+      if (!exportMethod) throw new Error(`No export method for ${route}`);
+      const { mainColumn } = exportMethod;
+      if (typeof mainColumn === "function")
+        throw new Error(`Main column of ${route} is not a list`);
+      expect(
+        getViewBuilders(mainColumn).includes(
+          renderDatasetExportOmittedTablesWarning
+        )
+      ).toBe(expected);
+    }
+  );
+});
+
+/**
+ * Returns the view builders of the given component configs and all their descendants.
+ * @param configs - Component configs.
+ * @returns the view builders.
+ */
+function getViewBuilders(configs: ComponentConfig[]): unknown[] {
+  return configs.flatMap((config) => [
+    config.viewBuilder,
+    ...getViewBuilders(config.children ?? []),
+  ]);
+}
