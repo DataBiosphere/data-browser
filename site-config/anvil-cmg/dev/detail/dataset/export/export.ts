@@ -22,6 +22,20 @@ const DATASET_ACCESSIBILITY_BADGE = {
 } as ComponentConfig<typeof C.AccessibilityBadge>;
 
 /**
+ * Warning listing the tables that exports using the verbatim PFB manifest omit or reduce; rendered when there are any.
+ */
+const DATASET_EXPORT_OMITTED_TABLES_WARNING = {
+  children: [
+    {
+      component: MDX.Alert,
+      viewBuilder: V.buildAlertDatasetExportOmittedTablesWarning,
+    } as ComponentConfig<typeof MDX.Alert, DatasetsResponse>,
+  ],
+  component: C.ConditionalComponent,
+  viewBuilder: V.renderDatasetExportOmittedTablesWarning,
+} as ComponentConfig<typeof C.ConditionalComponent, DatasetsResponse>;
+
+/**
  * Dataset export configuration.
  */
 export const exportConfig: ExportConfig = {
@@ -106,6 +120,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: C.ExportToTerra,
                   viewBuilder: V.buildDatasetTerraExport,
@@ -156,6 +171,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(
@@ -210,6 +226,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(EXPORTS.CAVATICA),
@@ -262,6 +279,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(

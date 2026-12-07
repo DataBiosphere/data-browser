@@ -6,6 +6,7 @@ import {
   Filters,
   SelectedFilter,
 } from "@databiosphere/findable-ui/lib/common/entities";
+import { stringifyValues } from "@databiosphere/findable-ui/lib/common/utils";
 import { ALERT_PROPS } from "@databiosphere/findable-ui/lib/components/common/Alert/constants";
 import { Breadcrumb } from "@databiosphere/findable-ui/lib/components/common/Breadcrumbs/breadcrumbs";
 import { CallToAction } from "@databiosphere/findable-ui/lib/components/common/Button/components/CallToActionButton/callToActionButton";
@@ -113,6 +114,7 @@ import { ExportIcon } from "../../../../components/Export/components/AnVILExplor
 import { METADATA_KEY } from "../../../../components/Index/common/entities";
 import { getPluralizedMetadataLabel } from "../../../../components/Index/common/indexTransformer";
 import { isProductionEnvironment } from "../../../../config/utils";
+import { IGNORED_NON_VERBATIM_TABLES } from "./constants";
 import { SUMMARY_DISPLAY_TEXT } from "./summaryMapper/constants";
 import { mapExportSummary } from "./summaryMapper/summaryMapper";
 
@@ -144,6 +146,23 @@ export const buildAggregatedDataModality = (
   return {
     label: getPluralizedMetadataLabel(METADATA_KEY.DATA_MODALITY),
     values: processAggregatedOrArrayValue(response.files, "data_modality"),
+  };
+};
+
+/**
+ * Build props for the dataset export omitted tables warning Alert component, listing the tables that exports using the
+ * verbatim PFB manifest omit or reduce.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the Alert component.
+ */
+export const buildAlertDatasetExportOmittedTablesWarning = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof MDX.Alert> => {
+  const tables = getDatasetExportOmittedTables(datasetsResponse);
+  return {
+    ...ALERT_PROPS.STANDARD_WARNING,
+    component: C.FluidPaper,
+    content: `Some of this dataset's tables are too large to export in full and will be omitted or reduced: ${stringifyValues(tables)}.`,
   };
 };
 
@@ -1279,6 +1298,19 @@ function getDatasetCallToAction(
 }
 
 /**
+ * Returns the tables that Azul omits from, or reduces in, the dataset's verbatim PFB manifest.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns the dataset's non-verbatim tables, excluding the tables Azul reports for every dataset.
+ */
+export function getDatasetExportOmittedTables(
+  datasetsResponse: DatasetsResponse
+): string[] {
+  return datasetsResponse.datasets[0]._non_verbatim_tables.filter(
+    (table) => !IGNORED_NON_VERBATIM_TABLES.includes(table)
+  );
+}
+
+/**
  * Returns the unique dataset registered identifiers from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns registered identifiers.
@@ -1886,6 +1918,20 @@ export const renderDatasetExport = (
 ): React.ComponentProps<typeof C.ConditionalComponent> => {
   return {
     isIn: isDatasetAccessible(datasetsResponse),
+  };
+};
+
+/**
+ * Renders the dataset export omitted tables warning component when the dataset's verbatim PFB manifest omits or
+ * reduces any tables.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the ConditionalComponent component.
+ */
+export const renderDatasetExportOmittedTablesWarning = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.ConditionalComponent> => {
+  return {
+    isIn: getDatasetExportOmittedTables(datasetsResponse).length > 0,
   };
 };
 

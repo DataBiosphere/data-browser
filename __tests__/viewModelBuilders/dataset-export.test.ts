@@ -3,6 +3,7 @@ import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
 import { DatasetsResponse } from "../../app/apis/azul/anvil-cmg/common/responses";
 import {
+  buildAlertDatasetExportOmittedTablesWarning,
   buildDatasetExportHero,
   buildDatasetExportMethodHeroCurlCommand,
   buildDatasetExportMethodHeroManifestDownload,
@@ -11,6 +12,8 @@ import {
   buildDatasetExportToPlatformHero,
   buildDatasetExportToPlatformMethod,
   getDatasetBreadcrumbs,
+  getDatasetExportOmittedTables,
+  renderDatasetExportOmittedTablesWarning,
 } from "../../app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
 import {
@@ -443,5 +446,77 @@ describe("getDatasetBreadcrumbs", () => {
     expect(getDatasetBreadcrumbs(response)).toEqual([
       { path: "", text: "Test Dataset Title" },
     ]);
+  });
+});
+
+/**
+ * Creates a mock DatasetsResponse with the given non-verbatim tables.
+ * @param nonVerbatimTables - Non-verbatim tables reported by Azul for the dataset.
+ * @returns Mock DatasetsResponse.
+ */
+const createMockDatasetsResponseWithNonVerbatimTables = (
+  nonVerbatimTables: string[]
+): DatasetsResponse => {
+  const [dataset] = createMockDatasetsResponse().datasets;
+  return createMockDatasetsResponse({
+    datasets: [{ ...dataset, _non_verbatim_tables: nonVerbatimTables }],
+  });
+};
+
+describe("getDatasetExportOmittedTables", () => {
+  it("returns an empty list when the dataset reports no non-verbatim tables", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([]);
+  });
+
+  it("returns an empty list when the dataset reports only the ignored tables", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "datarepo_row_ids",
+      "file_inventory",
+    ]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([]);
+  });
+
+  it("returns the non-verbatim tables other than the ignored tables, in the order Azul reports them", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "measurement",
+      "datarepo_row_ids",
+      "anvil_diagnosis",
+      "file_inventory",
+    ]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([
+      "measurement",
+      "anvil_diagnosis",
+    ]);
+  });
+});
+
+describe("renderDatasetExportOmittedTablesWarning", () => {
+  it.each([
+    { expected: true, nonVerbatimTables: ["file_inventory", "observation"] },
+    { expected: false, nonVerbatimTables: ["file_inventory"] },
+  ])(
+    "returns isIn $expected for non-verbatim tables $nonVerbatimTables",
+    ({ expected, nonVerbatimTables }) => {
+      const response =
+        createMockDatasetsResponseWithNonVerbatimTables(nonVerbatimTables);
+      expect(renderDatasetExportOmittedTablesWarning(response).isIn).toBe(
+        expected
+      );
+    }
+  );
+});
+
+describe("buildAlertDatasetExportOmittedTablesWarning", () => {
+  it("lists the omitted or reduced tables in the warning", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "anvil_diagnosis",
+      "condition_occurrence",
+      "datarepo_row_ids",
+      "file_inventory",
+    ]);
+    expect(buildAlertDatasetExportOmittedTablesWarning(response).content).toBe(
+      "Some of this dataset's tables are too large to export in full and will be omitted or reduced: anvil_diagnosis, condition_occurrence."
+    );
   });
 });
