@@ -9,7 +9,8 @@ from .export import export_data
 from .fetch import fetch_data
 
 TEMPLATE_DIR = Path(__file__).parent / "template"
-STYLESHEET = "analytics.css"
+# findable-ui's static/analytics.css and static/analytics.js, copied next to each page.
+ASSETS = ("analytics.css", "analytics.js")
 
 
 def generate_site(
@@ -161,7 +162,7 @@ def render_page(config):
 
 
 def write_page(config, output_dir):
-    """Write the rendered index.html and its stylesheet to output_dir.
+    """Write the rendered index.html, analytics.css and analytics.js to output_dir.
 
     Args:
         config: Site config dict, as passed to generate_site.
@@ -171,5 +172,6 @@ def write_page(config, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     output_html = output_dir / "index.html"
     output_html.write_text(render_page(config), encoding="utf-8")
-    shutil.copy2(TEMPLATE_DIR / STYLESHEET, output_dir / STYLESHEET)
-    print(f"Wrote {output_html} and {STYLESHEET}")
+    for asset in ASSETS:
+        shutil.copy2(TEMPLATE_DIR / asset, output_dir / asset)
+    print(f"Wrote {output_html}, {', '.join(ASSETS)}")

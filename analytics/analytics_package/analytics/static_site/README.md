@@ -15,7 +15,8 @@ See the [repository's main analytics readme](../../../readme.md) for details on 
 | `export.py` | Exports DataFrames and dicts to JSON files in `<output folder>/data/` |
 | `resolve.py` | Resolves entity UUIDs to titles via catalog APIs (AnVIL, HCA/LungMAP Azul) |
 | `template/index.html` | Config-driven HTML template with Chart.js charts and data tables |
-| `template/analytics.css` | Copy of `static/analytics.css` from `@databiosphere/findable-ui` v60.0.0 (re-copy from `node_modules` on upgrade, and re-sync `index.html`'s tooltip Escape and toggletip scripts with its usage notes); copied next to each site's `index.html` |
+| `template/analytics.css` | Copy of `static/analytics.css` from `@databiosphere/findable-ui` v64.0.0 (re-copy from `node_modules` on upgrade, and re-sync `index.html` with its usage notes); copied next to each site's `index.html` |
+| `template/analytics.js` | Copy of `static/analytics.js` from `@databiosphere/findable-ui` v64.0.0, which runs the tooltips and toggletips (re-copy with `analytics.css`); copied next to each site's `index.html` |
 
 ### Per-app scripts
 
@@ -55,6 +56,7 @@ For apps with dataset/project detail tables, a `title_resolver` callback enriche
 <output folder>/
 ├── index.html          # Dashboard (rendered from template)
 ├── analytics.css       # Stylesheet (copied from template)
+├── analytics.js        # Tooltip and toggletip scripts (copied from template)
 └── data/
     ├── config.json
     ├── meta.json
