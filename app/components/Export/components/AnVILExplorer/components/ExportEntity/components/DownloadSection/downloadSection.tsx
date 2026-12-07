@@ -1,7 +1,8 @@
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
-import { Stack, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { isDatasetNRESConsentGroup } from "app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
 import type { JSX } from "react";
+import { StyledStack } from "../../../common/stack.styles";
 import type { Props } from "./types";
 
 /**
@@ -13,7 +14,7 @@ import type { Props } from "./types";
 export const DownloadSection = ({ dataset }: Props): JSX.Element => {
   const isNRES = isDatasetNRESConsentGroup(dataset);
   return (
-    <Stack gap={1}>
+    <StyledStack gap={1}>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}
@@ -36,6 +37,6 @@ export const DownloadSection = ({ dataset }: Props): JSX.Element => {
           </span>
         )}
       </Typography>
-    </Stack>
+    </StyledStack>
   );
 };

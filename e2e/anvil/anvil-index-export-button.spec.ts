@@ -4,6 +4,7 @@ import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
 import { getCard } from "../features/common/locators";
 import { ANVIL_TABS } from "./anvil-tabs";
 import { TITLE_TEXT_REQUEST_FILE_MANIFEST_SELECTED_DATA } from "./common/constants";
+import { expectExportSectionsAligned } from "./common/utils";
 
 const TIMEOUT_DOWNLOAD = 10000;
 const TIMEOUT_EXPORT_REQUEST = 60000;
@@ -99,6 +100,14 @@ test.describe("AnVIL Data Explorer Export", () => {
       await expect(summaryItem).toBeVisible();
       await expect(summaryItem).toContainText(count, { timeout: 5000 });
     }
+  });
+
+  test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
+    page,
+  }) => {
+    await page.goto("/export");
+
+    await expectExportSectionsAligned(page);
   });
 });
 
