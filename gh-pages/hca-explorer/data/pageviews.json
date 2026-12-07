@@ -1,33 +1,33 @@
 [
   {
     "page": "/projects",
-    "views": 4441,
-    "change": 0.17848827255606903
+    "views": 4506,
+    "change": 0.19573703133025155
   },
   {
     "page": "/samples",
-    "views": 561,
-    "change": 0.5458666666666667
+    "views": 564,
+    "change": 0.5541333333333334
   },
   {
     "page": "/",
-    "views": 376,
-    "change": -0.12492492492492491
+    "views": 378,
+    "change": -0.12027027027027026
   },
   {
     "page": "/files",
-    "views": 241,
-    "change": 0.2903281519861831
+    "views": 247,
+    "change": 0.32245250431778927
   },
   {
     "page": "/login",
-    "views": 238,
-    "change": -0.23859649122807014
+    "views": 240,
+    "change": -0.2321981424148606
   },
   {
     "page": "/projects/cc95ff89-2e68-4a08-a234-480eca21ce79",
-    "views": 178,
-    "change": -0.27869281045751637
+    "views": 183,
+    "change": -0.2584313725490196
   },
   {
     "page": "/projects/4ac27412-cc62-4b23-8df2-0ee142762a60",
@@ -41,8 +41,8 @@
   },
   {
     "page": "/projects/e9f36305-d857-44a3-93f0-df4e6007dc97",
-    "views": 74,
-    "change": -0.37322404371584694
+    "views": 76,
+    "change": -0.35628415300546445
   },
   {
     "page": "/projects/10201832-7c73-4033-9b65-3ef13d81656a",
@@ -56,13 +56,13 @@
   },
   {
     "page": "/projects/ad98d3cd-26fb-4ee3-99c9-8a2ab085e737",
-    "views": 65,
-    "change": 0.033333333333333215
+    "views": 66,
+    "change": 0.04923076923076919
   },
   {
     "page": "/projects/c0518445-3b3b-49c6-b8fc-c41daa4eacba",
-    "views": 62,
-    "change": 0.20880503144654083
+    "views": 63,
+    "change": 0.2283018867924529
   },
   {
     "page": "/datasets",
@@ -73,6 +73,11 @@
     "page": "/projects/e255b1c6-1143-4fa6-83a8-528f15b41038",
     "views": 62,
     "change": 0.08587570621468932
+  },
+  {
+    "page": "/projects/e925633f-abd9-486a-81c6-1a6a66891d23",
+    "views": 60,
+    "change": 0.8235294117647056
   },
   {
     "page": "/projects/73769e0a-5fcd-41f4-9083-41ae08bfa4c1",
@@ -91,18 +96,13 @@
   },
   {
     "page": "/projects/85c0d6fa-f117-4d76-b01a-5d5e8f5f9188",
-    "views": 58,
-    "change": -0.09191919191919184
+    "views": 59,
+    "change": -0.07626262626262625
   },
   {
     "page": "/projects/923d3231-7295-4184-b3f6-c3082766a8c7",
-    "views": 58,
-    "change": -0.017486338797814138
-  },
-  {
-    "page": "/projects/e925633f-abd9-486a-81c6-1a6a66891d23",
-    "views": 57,
-    "change": 0.7323529411764704
+    "views": 59,
+    "change": -0.0005464480874316502
   },
   {
     "page": "/projects/50db6ba4-3986-4d55-86b7-e1a5a888a17b",
@@ -110,19 +110,24 @@
     "change": -0.4095238095238095
   },
   {
-    "page": "/projects/16cd6791-2adb-4d0f-8222-0184dada6456",
-    "views": 55,
-    "change": -0.38888888888888884
+    "page": "/projects/cfece4d2-f18d-44ad-a46a-42bbcb5cb3b7",
+    "views": 56,
+    "change": 0.2859259259259259
   },
   {
     "page": "/projects/f2078d5f-2e7d-4844-8552-f7c41a231e52",
-    "views": 55,
-    "change": 0.29166666666666674
+    "views": 56,
+    "change": 0.3151515151515152
   },
   {
     "page": "/projects/35d5b057-3daf-4ccd-8112-196194598893",
+    "views": 56,
+    "change": 0.07160493827160486
+  },
+  {
+    "page": "/projects/16cd6791-2adb-4d0f-8222-0184dada6456",
     "views": 55,
-    "change": 0.05246913580246915
+    "change": -0.38888888888888884
   },
   {
     "page": "/projects/a80a63f2-e223-4890-81b0-415855b89abc",
@@ -130,29 +135,24 @@
     "change": -0.22499999999999998
   },
   {
-    "page": "/projects/cfece4d2-f18d-44ad-a46a-42bbcb5cb3b7",
-    "views": 54,
-    "change": 0.24
-  },
-  {
     "page": "/projects/cd61771b-661a-4e19-b269-6e5d95350de6",
-    "views": 53,
-    "change": 0.40427350427350417
+    "views": 54,
+    "change": 0.4307692307692308
   },
   {
     "page": "/projects/cc95ff89-2e68-4a08-a234-480eca21ce79/get-curl-command",
-    "views": 51,
-    "change": -0.43333333333333335
+    "views": 52,
+    "change": -0.4222222222222223
+  },
+  {
+    "page": "/projects/7f980afc-4e01-4b9c-a9a1-f50e17fce8c2",
+    "views": 48,
+    "change": -0.0461538461538461
   },
   {
     "page": "/projects/f83165c5-e2ea-4d15-a5cf-33f3550bffde",
     "views": 47,
     "change": 0.07925925925925936
-  },
-  {
-    "page": "/projects/7f980afc-4e01-4b9c-a9a1-f50e17fce8c2",
-    "views": 47,
-    "change": -0.06602564102564101
   },
   {
     "page": "/projects/fc2a0b4e-1e4a-447b-a097-47b398402f37",
@@ -170,6 +170,11 @@
     "change": 0.6976190476190476
   },
   {
+    "page": "/projects/64809a52-f703-4aec-b3a5-eca808a971d0",
+    "views": 45,
+    "change": -0.10576923076923073
+  },
+  {
     "page": "/projects/7f9766ff-bb12-4279-b340-78d140bdd7ba",
     "views": 45,
     "change": -0.07000000000000006
@@ -178,11 +183,6 @@
     "page": "/projects/4627f43e-a43f-44dd-8c4b-7efddb3f296d",
     "views": 45,
     "change": -0.010638297872340385
-  },
-  {
-    "page": "/projects/64809a52-f703-4aec-b3a5-eca808a971d0",
-    "views": 44,
-    "change": -0.12564102564102564
   },
   {
     "page": "/projects/2b81ecc4-6ee0-438f-8c5b-c10b2464069e",
@@ -200,44 +200,64 @@
     "change": 0.4208333333333334
   },
   {
+    "page": "/projects/8a666b76-daaf-4b1f-9414-e4807a1d1e8b",
+    "views": 43,
+    "change": 0.2695238095238097
+  },
+  {
     "page": "/projects/a39728aa-70a0-4201-b0a2-81b7badf3e71",
     "views": 43,
     "change": -0.07430555555555562
   },
   {
-    "page": "/projects/8a666b76-daaf-4b1f-9414-e4807a1d1e8b",
+    "page": "/projects/c6ef0270-eafc-43bd-8097-c10020a03cfc",
     "views": 42,
-    "change": 0.2400000000000002
+    "change": 1.17
   },
   {
     "page": "/projects/9c20a245-f2c0-43ae-82c9-2232ec6b594f",
-    "views": 41,
-    "change": -0.16928104575163394
+    "views": 42,
+    "change": -0.14901960784313717
   },
   {
     "page": "/projects/1fac187b-1c3f-41c4-b6b6-6a9a8c0489d1",
-    "views": 40,
-    "change": 0.008130081300812941
-  },
-  {
-    "page": "/projects/7c599029-7a3c-4b5c-8e79-e72c9a9a65fe",
-    "views": 40,
-    "change": 0.11711711711711725
-  },
-  {
-    "page": "/projects/660fc8b5-8fb8-4050-8c57-e6313195bc81",
-    "views": 39,
-    "change": -0.16041666666666665
-  },
-  {
-    "page": "/projects/087efc3c-2601-4de6-bbe9-0114593050d1",
-    "views": 39,
-    "change": 1.5187499999999998
+    "views": 41,
+    "change": 0.033333333333333215
   },
   {
     "page": "/projects/455b46e6-d8ea-4611-861e-de720a562ada",
+    "views": 41,
+    "change": 1.1183333333333332
+  },
+  {
+    "page": "/projects/7c599029-7a3c-4b5c-8e79-e72c9a9a65fe",
+    "views": 41,
+    "change": 0.14504504504504512
+  },
+  {
+    "page": "/projects/660fc8b5-8fb8-4050-8c57-e6313195bc81",
+    "views": 40,
+    "change": -0.13888888888888895
+  },
+  {
+    "page": "/projects/087efc3c-2601-4de6-bbe9-0114593050d1",
+    "views": 40,
+    "change": 1.583333333333333
+  },
+  {
+    "page": "/projects/cc95ff89-2e68-4a08-a234-480eca21ce79/project-metadata",
+    "views": 40,
+    "change": -0.3921568627450981
+  },
+  {
+    "page": "/projects/94023a08-611d-4f22-a8c9-90956e091b2e",
+    "views": 40,
+    "change": 0.47619047619047605
+  },
+  {
+    "page": "/projects/4d6f6c96-2a83-43d8-8fe1-0f53bffd4674",
     "views": 39,
-    "change": 1.0150000000000001
+    "change": -0.17755102040816328
   },
   {
     "page": "/projects/d012d476-8f8c-4ff3-89d6-ebbe22c1b5c1",
@@ -250,24 +270,14 @@
     "change": -0.28035714285714286
   },
   {
-    "page": "/projects/c6ef0270-eafc-43bd-8097-c10020a03cfc",
-    "views": 39,
-    "change": 1.0150000000000001
-  },
-  {
-    "page": "/projects/cc95ff89-2e68-4a08-a234-480eca21ce79/project-metadata",
-    "views": 39,
-    "change": -0.4073529411764706
-  },
-  {
     "page": "/export",
     "views": 39,
     "change": -0.33934426229508197
   },
   {
-    "page": "/projects/4d6f6c96-2a83-43d8-8fe1-0f53bffd4674",
-    "views": 38,
-    "change": -0.198639455782313
+    "page": "/projects/ef1e3497-515e-4bbe-8d4c-10161854b699",
+    "views": 39,
+    "change": 0.007500000000000062
   },
   {
     "page": "/projects/c16a754f-5da3-46ed-8c1e-6426af2ef625",
@@ -280,19 +290,29 @@
     "change": -0.32298850574712645
   },
   {
+    "page": "/projects/135f7f5c-4a85-4bcf-9f7c-4f035ff1e428",
+    "views": 38,
+    "change": -0.018333333333333313
+  },
+  {
+    "page": "/projects/e925633f-abd9-486a-81c6-1a6a66891d23/project-matrices",
+    "views": 38,
+    "change": 18.633333333333333
+  },
+  {
+    "page": "/projects/1ffa2223-28a6-4133-a5a4-badd00faf4bc",
+    "views": 38,
+    "change": 0.2666666666666666
+  },
+  {
     "page": "/projects/7f351a4c-d24c-4fcd-9040-f79071b097d0",
     "views": 38,
     "change": 1.617777777777778
   },
   {
-    "page": "/projects/94023a08-611d-4f22-a8c9-90956e091b2e",
+    "page": "/projects/e9f36305-d857-44a3-93f0-df4e6007dc97/get-curl-command",
     "views": 38,
-    "change": 0.4023809523809523
-  },
-  {
-    "page": "/projects/ef1e3497-515e-4bbe-8d4c-10161854b699",
-    "views": 38,
-    "change": -0.018333333333333313
+    "change": -0.1463768115942029
   },
   {
     "page": "/projects/ef1d9888-fa86-47a4-bb72-0ab0f20f7004",
@@ -315,9 +335,14 @@
     "change": 0.8206349206349206
   },
   {
-    "page": "/projects/1ffa2223-28a6-4133-a5a4-badd00faf4bc",
+    "page": "/projects/453d7ee2-319f-496c-9862-99d397870b63",
     "views": 37,
-    "change": 0.2333333333333334
+    "change": 1.1240740740740742
+  },
+  {
+    "page": "/projects/efea6426-510a-4b60-9a19-277e52bfa815",
+    "views": 37,
+    "change": 0.12450980392156863
   },
   {
     "page": "/projects/c41dffbf-ad83-447c-a0e1-13e689d9b258",
@@ -325,34 +350,19 @@
     "change": -0.29811320754716975
   },
   {
+    "page": "/projects/f598aee0-d269-4036-90e9-d6d5b1c84429",
+    "views": 36,
+    "change": -0.15454545454545454
+  },
+  {
     "page": "/projects/091cf39b-01bc-42e5-9437-f419a66c8a45",
     "views": 36,
     "change": 0.03333333333333344
   },
   {
-    "page": "/projects/135f7f5c-4a85-4bcf-9f7c-4f035ff1e428",
-    "views": 36,
-    "change": -0.07000000000000006
-  },
-  {
     "page": "/projects/c7a342eb-777e-4479-95ce-468f5bbcd893",
     "views": 36,
     "change": 0.7714285714285714
-  },
-  {
-    "page": "/projects/e925633f-abd9-486a-81c6-1a6a66891d23/project-matrices",
-    "views": 36,
-    "change": 17.599999999999998
-  },
-  {
-    "page": "/projects/e9f36305-d857-44a3-93f0-df4e6007dc97/get-curl-command",
-    "views": 36,
-    "change": -0.19130434782608696
-  },
-  {
-    "page": "/projects/f598aee0-d269-4036-90e9-d6d5b1c84429",
-    "views": 35,
-    "change": -0.17803030303030298
   },
   {
     "page": "/projects/cc95ff89-2e68-4a08-a234-480eca21ce79/project-matrices",
@@ -370,27 +380,27 @@
     "change": 0.21149425287356305
   },
   {
+    "page": "/projects/3d49e5e5-976f-44cb-b6b9-079016c31c56",
+    "views": 34,
+    "change": 0.09791666666666665
+  },
+  {
     "page": "/projects/50151324-f3ed-4358-98af-ec352a940a61",
     "views": 33,
     "change": -0.1880952380952382
   },
   {
-    "page": "/projects/453d7ee2-319f-496c-9862-99d397870b63",
+    "page": "/projects/c1810dbc-16d2-45c3-b45e-3e675f88d87b",
     "views": 33,
-    "change": 0.8944444444444446
+    "change": -0.2895833333333333
   },
   {
-    "page": "/projects/3d49e5e5-976f-44cb-b6b9-079016c31c56",
+    "page": "/projects/7be05025-9972-493a-856f-3342a8d1b183",
     "views": 33,
-    "change": 0.06562500000000004
+    "change": 0.26296296296296306
   },
   {
     "page": "/projects/87f519b4-8862-41f9-acff-75e823e0e430",
-    "views": 33,
-    "change": 0.002941176470588225
-  },
-  {
-    "page": "/projects/efea6426-510a-4b60-9a19-277e52bfa815",
     "views": 33,
     "change": 0.002941176470588225
   },
@@ -405,9 +415,9 @@
     "change": 0.37777777777777777
   },
   {
-    "page": "/projects/c1810dbc-16d2-45c3-b45e-3e675f88d87b",
+    "page": "/projects/896f377c-8e88-463e-82b0-b2a5409d6fe4",
     "views": 32,
-    "change": -0.3111111111111111
+    "change": -0.21269841269841272
   },
   {
     "page": "/projects/425c2759-db66-4c93-a358-a562c069b1f1",
@@ -420,17 +430,7 @@
     "change": 0.14022988505747125
   },
   {
-    "page": "/projects/7be05025-9972-493a-856f-3342a8d1b183",
-    "views": 32,
-    "change": 0.22469135802469142
-  },
-  {
     "page": "/projects/0777b9ef-91f3-468b-9dea-db477437aa1a",
-    "views": 31,
-    "change": -0.23730158730158735
-  },
-  {
-    "page": "/projects/896f377c-8e88-463e-82b0-b2a5409d6fe4",
     "views": 31,
     "change": -0.23730158730158735
   },
@@ -438,6 +438,11 @@
     "page": "/projects/c412be53-cf95-47c7-980c-c0a0caa2d3a0",
     "views": 31,
     "change": 0.6859649122807019
+  },
+  {
+    "page": "/projects/1cd1f41f-f81a-486b-a05b-66ec60f81dcf",
+    "views": 31,
+    "change": -0.02929292929292926
   },
   {
     "page": "/projects/2245bca0-6563-4e88-ab26-f2b8f60383a7",
@@ -453,11 +458,6 @@
     "page": "/projects/8c4e43fb-f7f3-4446-8367-a3fe9e0b8fd7",
     "views": 30,
     "change": -0.3673469387755103
-  },
-  {
-    "page": "/projects/1cd1f41f-f81a-486b-a05b-66ec60f81dcf",
-    "views": 30,
-    "change": -0.06060606060606055
   },
   {
     "page": "/projects/f86f1ab4-1fbb-4510-ae35-3ffd752d4dfc",
@@ -485,18 +485,18 @@
     "change": -0.0011111111111110628
   },
   {
-    "page": "/projects/8185730f-4113-40d3-9cc3-929271784c2b",
+    "page": "/projects/577c946d-6de5-4b55-a854-cd3fde40bff2",
     "views": 28,
-    "change": -0.06666666666666665
+    "change": -0.09583333333333333
   },
   {
-    "page": "/projects/7b393e4d-65bc-4c03-b402-aae769299329",
+    "page": "/projects/c281ab63-7b7d-4bdf-b761-9b1baaa18f82",
     "views": 28,
-    "change": 0.033333333333333215
+    "change": -0.2943089430894309
   },
   {
-    "page": "/projects/85a9263b-0887-48ed-ab1a-ddfa773727b6",
+    "page": "/projects/c0fecf0b-af86-41b8-ba82-d5fd81b7542a",
     "views": 28,
-    "change": 0.033333333333333215
+    "change": 0.5228070175438597
   }
 ]

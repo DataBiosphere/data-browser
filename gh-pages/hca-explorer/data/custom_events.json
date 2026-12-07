@@ -2,9 +2,9 @@
   {
     "event_name": "filter_selected",
     "label": "Filter Selections",
-    "current": 1191,
+    "current": 1219,
     "prior": 1439,
-    "change": -0.1723419041000695
+    "change": -0.15288394718554552
   },
   {
     "event_name": "index_bulk_download_requested",
@@ -37,9 +37,9 @@
   {
     "event_name": "dataset_bulk_download_requested",
     "label": "Project curl Download Requests",
-    "current": 208,
+    "current": 210,
     "prior": 291,
-    "change": -0.2852233676975945
+    "change": -0.27835051546391754
   },
   {
     "event_name": "dataset_file_manifest_requested",

@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from contextlib import ExitStack, redirect_stdout
 from io import StringIO
+from pathlib import Path
 from unittest import mock
 
 from analytics.static_site import generator
@@ -34,6 +35,20 @@ class GenerateSiteFlagsTest(unittest.TestCase):
             with self.subTest(flag):
                 expected = {name: name != flag for name in FLAGS}
                 self.assertEqual(_fetch_flags(**{flag: False}), expected)
+
+
+class WritePageTest(unittest.TestCase):
+    def test_writes_the_page_with_its_stylesheet_and_script(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            generator.write_page({"site_title": "Test"}, tmp)
+            output = Path(tmp)
+            self.assertIn("<title>Test</title>", (output / "index.html").read_text())
+            for asset in ["analytics.css", "analytics.js"]:
+                with self.subTest(asset):
+                    self.assertEqual(
+                        (output / asset).read_bytes(),
+                        (generator.TEMPLATE_DIR / asset).read_bytes(),
+                    )
 
 
 if __name__ == "__main__":

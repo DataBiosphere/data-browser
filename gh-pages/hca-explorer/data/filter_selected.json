@@ -2,14 +2,14 @@
   {
     "filterName": "genusSpecies",
     "filterValue": "Homo sapiens",
-    "count": 41,
-    "change": -0.07898550724637676
+    "count": 42,
+    "change": -0.05652173913043479
   },
   {
     "filterName": "donorDisease",
     "filterValue": "normal",
-    "count": 29,
-    "change": -0.11862745098039218
+    "count": 30,
+    "change": -0.08823529411764719
   },
   {
     "filterName": "sampleEntityType",
@@ -18,28 +18,34 @@
     "change": 2.7199999999999998
   },
   {
+    "filterName": "accessible",
+    "filterValue": "true",
+    "count": 13,
+    "change": 0.4925925925925927
+  },
+  {
     "filterName": "specimenOrgan",
     "filterValue": "liver",
     "count": 13,
     "change": 0.11944444444444446
   },
   {
-    "filterName": "accessible",
-    "filterValue": "true",
-    "count": 12,
-    "change": 0.37777777777777777
-  },
-  {
     "filterName": "specimenDisease",
     "filterValue": "normal",
-    "count": 11,
-    "change": 0.13666666666666671
+    "count": 12,
+    "change": 0.24
   },
   {
     "filterName": "specimenOrgan",
     "filterValue": "lung",
     "count": 11,
     "change": 1.8416666666666668
+  },
+  {
+    "filterName": "bionetworkName",
+    "filterValue": "Heart",
+    "count": 10,
+    "change": 0.2916666666666665
   },
   {
     "filterName": "specimenOrgan",
@@ -52,6 +58,12 @@
     "filterValue": "COVID-19",
     "count": 9,
     "change": 0.8599999999999999
+  },
+  {
+    "filterName": "specimenOrgan",
+    "filterValue": "blood",
+    "count": 9,
+    "change": -0.22499999999999998
   },
   {
     "filterName": "organPart",
@@ -78,12 +90,6 @@
     "change": 1.7555555555555555
   },
   {
-    "filterName": "specimenOrgan",
-    "filterValue": "blood",
-    "count": 8,
-    "change": -0.3111111111111111
-  },
-  {
     "filterName": "donorDisease",
     "filterValue": "type 2 diabetes mellitus",
     "count": 8,
@@ -108,16 +114,16 @@
     "change": -0.44358974358974357
   },
   {
-    "filterName": "bionetworkName",
-    "filterValue": "Heart",
-    "count": 7,
-    "change": -0.09583333333333333
-  },
-  {
     "filterName": "biologicalSex",
     "filterValue": "female",
     "count": 6,
     "change": -0.4363636363636363
+  },
+  {
+    "filterName": "modelOrgan",
+    "filterValue": "kidney",
+    "count": 6,
+    "change": 1.0666666666666664
   },
   {
     "filterName": "donorDisease",
@@ -139,9 +145,15 @@
   },
   {
     "filterName": "modelOrgan",
-    "filterValue": "kidney",
+    "filterValue": "lung",
     "count": 5,
     "change": 0.7222222222222221
+  },
+  {
+    "filterName": "bionetworkName",
+    "filterValue": "Pancreas",
+    "count": 5,
+    "change": 0.033333333333333215
   },
   {
     "filterName": "donorDisease",
@@ -228,16 +240,16 @@
     "change": 1.0666666666666664
   },
   {
-    "filterName": "modelOrgan",
-    "filterValue": "lung",
-    "count": 4,
-    "change": 0.37777777777777777
-  },
-  {
     "filterName": "organPart",
     "filterValue": "blood",
     "count": 4,
     "change": 0.033333333333333215
+  },
+  {
+    "filterName": "organPart",
+    "filterValue": "kidney",
+    "count": 4,
+    "change": 3.133333333333333
   },
   {
     "filterName": "organPart",
@@ -302,6 +314,12 @@
   {
     "filterName": "projectTitle",
     "filterValue": "A cellular census of human lungs identifies novel cell states in health and in asthma",
+    "count": 4,
+    "change": null
+  },
+  {
+    "filterName": "projectTitle",
+    "filterValue": "Single-cell RNA sequencing demonstrates the molecular and cellular reprogramming of metastatic lung ",
     "count": 4,
     "change": null
   },
@@ -391,15 +409,15 @@
   },
   {
     "filterName": "bionetworkName",
-    "filterValue": "Pancreas",
-    "count": 3,
-    "change": -0.38
-  },
-  {
-    "filterName": "bionetworkName",
     "filterValue": "Reproduction",
     "count": 3,
     "change": -0.22499999999999998
+  },
+  {
+    "filterName": "bionetworkName",
+    "filterValue": "null",
+    "count": 3,
+    "change": 0.55
   },
   {
     "filterName": "donorDisease",
@@ -466,12 +484,6 @@
     "filterValue": "hindlimb skin",
     "count": 3,
     "change": 0.55
-  },
-  {
-    "filterName": "organPart",
-    "filterValue": "kidney",
-    "count": 3,
-    "change": 2.1
   },
   {
     "filterName": "organPart",
@@ -564,12 +576,6 @@
     "change": 0.033333333333333215
   },
   {
-    "filterName": "projectTitle",
-    "filterValue": "Single-cell RNA sequencing demonstrates the molecular and cellular reprogramming of metastatic lung ",
-    "count": 3,
-    "change": null
-  },
-  {
     "filterName": "selectedCellType",
     "filterValue": "B cell",
     "count": 3,
@@ -592,11 +598,5 @@
     "filterValue": "breast",
     "count": 3,
     "change": 2.1
-  },
-  {
-    "filterName": "specimenOrgan",
-    "filterValue": "kidney",
-    "count": 3,
-    "change": 0.55
   }
 ]
