@@ -1,7 +1,11 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
-import { getFirstRowCell } from "../features/common/locators";
+import {
+  getColumnHeader,
+  getColumnHeaderNames,
+  getFirstRowCell,
+} from "../features/common/locators";
 import type { TabDescription } from "../testInterfaces";
 import { ANVIL_TAB_LIST } from "./anvil-tabs";
 
@@ -81,9 +85,9 @@ function getSortableColumns(
  * @returns The sort label locator.
  */
 function getSortLabel(page: Page, columnName: string): Locator {
-  return page
-    .getByRole("columnheader", { exact: true, name: columnName })
-    .locator(MUI_CLASSES.TABLE_SORT_LABEL);
+  return getColumnHeader(page, columnName).locator(
+    MUI_CLASSES.TABLE_SORT_LABEL
+  );
 }
 
 /**
@@ -97,8 +101,6 @@ async function getVisibleColumnNames(
   page: Page,
   tab: TabDescription
 ): Promise<string[]> {
-  const names = (await page.getByRole("columnheader").allInnerTexts()).map(
-    (name) => name.trim()
-  );
+  const names = await getColumnHeaderNames(page);
   return names.slice(tab.emptyFirstColumn ? 1 : 0);
 }

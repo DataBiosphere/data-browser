@@ -14,7 +14,6 @@ import {
   KeyValueFn,
   Value,
 } from "@databiosphere/findable-ui/lib/components/common/KeyValuePairs/keyValuePairs";
-import { STATUS_BADGE_COLOR } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 import {
   FileSummaryFacet,
   FileSummaryTerm,
@@ -28,6 +27,8 @@ import {
 } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
 import { getConfig } from "@databiosphere/findable-ui/lib/config/config";
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
+import type { StatusChipColor } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
   findFacet,
@@ -43,10 +44,7 @@ import {
   mapCategoryKeyLabel,
   sanitizeString,
 } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/utils";
-import {
-  ChipProps as MChipProps,
-  FadeProps as MFadeProps,
-} from "@mui/material";
+import type { FadeProps as MFadeProps } from "@mui/material";
 import { ColumnDef } from "@tanstack/react-table";
 import { NETWORK_KEYS } from "app/components/Index/common/constants";
 import React, { ElementType, Fragment, ReactElement } from "react";
@@ -75,6 +73,7 @@ import {
 } from "../../../../apis/azul/hca-dcp/common/responses";
 import * as C from "../../../../components";
 import * as MDX from "../../../../components/common/MDXContent/hca-dcp";
+import type { AccessibilityBadgeProps } from "../../../../components/Detail/components/AccessibilityBadge/types";
 import {
   METADATA_KEY,
   NetworkKey,
@@ -1271,21 +1270,16 @@ export const buildManifestDownloadEntity = (
 };
 
 /**
- * Build dataset StatusBadge component from the given entity response.
+ * Build props for the project access StatusChip component ("Granted" or "Required") from the given entity response.
  * @param projectsResponse - Response model return from the entity response API.
- * @returns model to be used as props for the StatusBadge component.
+ * @returns model to be used as props for the StatusChip component.
  */
 export const buildProjectAccess = (
   projectsResponse: ProjectsResponse
-): React.ComponentProps<typeof C.StatusBadge> => {
-  const isAccessGranted = isProjectAccessible(projectsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Granted" : "Required";
+): React.ComponentProps<typeof C.StatusChip> => {
   return {
-    color,
-    label,
+    color: getProjectAccessColor(projectsResponse),
+    label: getProjectAccessStatus(projectsResponse),
   };
 };
 
@@ -1297,7 +1291,7 @@ export const buildProjectAccess = (
 export function buildProjectAccessibilityBadge(
   projectResponse: ProjectsResponse
 ): React.ComponentProps<typeof C.AccessibilityBadge> {
-  const badgeProps = getProjectStatusBadge(projectResponse);
+  const badgeProps = getProjectAccessChipProps(projectResponse);
   const fadeProps = getAccessibleTransition(projectResponse);
   return {
     badgeProps,
@@ -2056,6 +2050,44 @@ function getNTagCellProps(
 }
 
 /**
+ * Returns the project access status chip's color and label ("Access Granted" or "Access Required") from the given
+ * projects response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access status chip props.
+ */
+function getProjectAccessChipProps(
+  projectsResponse: ProjectsResponse
+): AccessibilityBadgeProps["badgeProps"] {
+  return {
+    color: getProjectAccessColor(projectsResponse),
+    label: `Access ${getProjectAccessStatus(projectsResponse)}`,
+  };
+}
+
+/**
+ * Returns the project access chip color (success when access is granted, otherwise warning) from the given projects
+ * response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access chip color.
+ */
+function getProjectAccessColor(
+  projectsResponse: ProjectsResponse
+): StatusChipColor {
+  return isProjectAccessible(projectsResponse)
+    ? STATUS_CHIP_PROPS.COLOR.SUCCESS
+    : STATUS_CHIP_PROPS.COLOR.WARNING;
+}
+
+/**
+ * Returns the project access status ("Granted" or "Required") from the given projects response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access status.
+ */
+function getProjectAccessStatus(projectsResponse: ProjectsResponse): string {
+  return isProjectAccessible(projectsResponse) ? "Granted" : "Required";
+}
+
+/**
  * Returns project last modified date from the projects API response.
  * @param projectsResponse - Response model return from projects API.
  * @returns project last modified date.
@@ -2160,25 +2192,6 @@ export function getProjectResponse(
   projectsResponse: ProjectsResponse
 ): ProjectResponse {
   return projectsResponse.projects[0];
-}
-
-/**
- * Returns StatusBadge component props from the given projects response.
- * @param projectsResponse - Response model return from the entity response API.
- * @returns StatusBadge component props.
- */
-function getProjectStatusBadge(
-  projectsResponse: ProjectsResponse
-): Partial<MChipProps> {
-  const isAccessGranted = isProjectAccessible(projectsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Access Granted" : "Access Required";
-  return {
-    color,
-    label,
-  };
 }
 
 /**

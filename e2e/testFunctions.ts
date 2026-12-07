@@ -1,7 +1,13 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 import { TEST_IDS } from "./features/common/constants";
-import { getFirstRowCell, getTab } from "./features/common/locators";
+import {
+  getColumnHeader,
+  getColumnHeaderNames,
+  getFirstRowCell,
+  getTab,
+} from "./features/common/locators";
+import { escapeRegExp } from "./features/common/utils";
 import type { ColumnDescription, TabDescription } from "./testInterfaces";
 
 /**
@@ -77,9 +83,7 @@ export async function testTab(
   );
   const columnArray = Array.from(Object.values(endTab.preselectedColumns));
   for (const column of columnArray) {
-    await expect(
-      page.getByRole("columnheader").getByText(column.name, { exact: true })
-    ).toBeVisible();
+    await expect(getColumnHeader(page, column.name)).toBeVisible();
   }
   if (endTab.emptyFirstColumn) {
     await expect(page.getByRole("columnheader")).toHaveCount(
@@ -110,9 +114,7 @@ export async function testSortCatalog(
   // Get the current tab, and go to it's URL
   await page.goto(tab.url);
   await expect(getFirstRowCell(page, 0)).toBeVisible();
-  const columnNameArray = (
-    await page.getByRole("columnheader").allInnerTexts()
-  ).map((entry) => entry.trim());
+  const columnNameArray = await getColumnHeaderNames(page);
   const columnObjectArray = Array.from(Object.values(tab.preselectedColumns));
   for (
     let columnPosition = 0;
@@ -132,12 +134,9 @@ export async function testSortCatalog(
       // Locators for the first cell in a particular column position on the page
       const firstElementTextLocator = getFirstRowCell(page, columnPosition);
       // Locator for the sort button
-      const columnSortLocator = page
-        .getByRole("columnheader", {
-          exact: true,
-          name: columnName,
-        })
-        .getByRole("button");
+      const columnSortLocator = getColumnHeader(page, columnName).getByRole(
+        "button"
+      );
       await expect(firstElementTextLocator).toBeVisible();
       // Click to sort
       await columnSortLocator.click();
@@ -292,13 +291,3 @@ const hoverAndGetText = async (
   }
   return cellText.trim();
 };
-
-/**
- * Escape a string so it can safely be used in a regexp
- * @param string - the string to escape
- * @returns - A string that has all Regexp special characters escaped
- */
-function escapeRegExp(string: string): string {
-  // Searches for regex special characters and adds backslashes in front of them to escape
-  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}

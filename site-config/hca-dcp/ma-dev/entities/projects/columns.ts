@@ -13,9 +13,9 @@ import {
 
 const ACCESSIBLE: ColumnConfig<ProjectsResponse> = {
   componentConfig: {
-    component: C.StatusBadge,
+    component: C.StatusChip,
     viewBuilder: V.buildProjectAccess,
-  } as ComponentConfig<typeof C.StatusBadge, ProjectsResponse>,
+  } as ComponentConfig<typeof C.StatusChip, ProjectsResponse>,
   enableSorting: false,
   header: HCA_DCP_CATEGORY_LABEL.ACCESSIBLE,
   id: HCA_DCP_CATEGORY_KEY.ACCESSIBLE,

@@ -12,14 +12,7 @@ import * as V from "../../../../../../app/viewModelBuilders/azul/anvil-cmg/commo
 import { EXPORT_METHODS, EXPORTS } from "../../../export/constants";
 import { sideColumn as exportSideColumn } from "../../../export/exportSideColumn";
 import { ROUTES } from "../../../export/routes";
-
-/**
- * Badge indicating dataset accessibility.
- */
-const DATASET_ACCESSIBILITY_BADGE = {
-  component: C.AccessibilityBadge,
-  viewBuilder: V.buildDatasetAccessibilityBadge,
-} as ComponentConfig<typeof C.AccessibilityBadge>;
+import { DATASET_ACCESSIBILITY_BADGE } from "../top";
 
 /**
  * Warning listing the tables that exports using the verbatim PFB manifest omit or reduce; rendered when there are any.
