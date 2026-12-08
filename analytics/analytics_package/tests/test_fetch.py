@@ -194,5 +194,34 @@ class TestFetchDataEventCharts(unittest.TestCase):
         self.assertEqual(counts.call_args.kwargs["click_url_regex"], CLICK_REGEX)
 
 
+class TestEventDetailTable(unittest.TestCase):
+    def test_keeps_only_rows_matching_both_regexes(self):
+        df = _event_rows(
+            [
+                ("202611", "/atlases/a", "https://x.org/integrated-object/1", 3),
+                ("202611", "/atlases/a", "https://x.org/other/1", 50),
+                ("202611", "/projects/p", "https://x.org/integrated-object/2", 70),
+            ]
+        ).assign(**{fetch.DIMENSION_ENTITY_NAME["alias"]: "Atlas A"})
+        with mock.patch.object(fetch, "get_data_df_from_fields", return_value=df):
+            rows = fetch.get_event_detail_table(
+                "download",
+                {},
+                page_path_regex=PAGE_REGEX,
+                click_url_regex=CLICK_REGEX,
+            )
+        self.assertEqual(
+            rows,
+            [
+                {
+                    "page_path": "/atlases/a",
+                    "entity_name": "Atlas A",
+                    "click_url": "https://x.org/integrated-object/1",
+                    "count": 3,
+                }
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
