@@ -68,15 +68,23 @@ def _count_events(event_name, params, page_path_regex=None, click_url_regex=None
     if len(df) == 0:
         return 0
 
+    df = _filter_event_rows(df, page_path_regex, click_url_regex)
+
+    return int(df[METRIC_EVENT_COUNT["alias"]].sum())
+
+
+def _filter_event_rows(df, page_path_regex, click_url_regex):
+    """Keep rows whose page path matches and whose click URL contains the regexes.
+
+    A regex that is None or empty skips its filter.
+    """
     if page_path_regex:
         df = df[df[DIMENSION_PAGE_PATH["alias"]].str.match(page_path_regex, na=False)]
-
     if click_url_regex:
         df = df[
             df[DIMENSION_CUSTOM_URL["alias"]].str.contains(click_url_regex, na=False)
         ]
-
-    return int(df[METRIC_EVENT_COUNT["alias"]].sum())
+    return df
 
 
 def get_custom_event_change(
@@ -137,13 +145,7 @@ def get_event_detail_table(
     if len(df) == 0:
         return []
 
-    if page_path_regex:
-        df = df[df[DIMENSION_PAGE_PATH["alias"]].str.match(page_path_regex, na=False)]
-
-    if click_url_regex:
-        df = df[
-            df[DIMENSION_CUSTOM_URL["alias"]].str.contains(click_url_regex, na=False)
-        ]
+    df = _filter_event_rows(df, page_path_regex, click_url_regex)
 
     if len(df) == 0:
         return []
@@ -294,14 +296,20 @@ def _generate_month_range(start_date, end_date):
     return months
 
 
-def _monthly_counts_from_df(df, start_date, end_date, page_path_regex=None):
+def _monthly_counts_from_df(
+    df, start_date, end_date, page_path_regex=None, click_url_regex=None
+):
     """Aggregate a DataFrame of event counts into monthly totals.
 
     Args:
-        df: DataFrame with DIMENSION_YEAR_MONTH and METRIC_EVENT_COUNT columns.
+        df: DataFrame with DIMENSION_YEAR_MONTH and METRIC_EVENT_COUNT columns,
+            plus DIMENSION_PAGE_PATH when page_path_regex is set and
+            DIMENSION_CUSTOM_URL when click_url_regex is set.
         start_date: Start date string (YYYY-MM-DD) for filling missing months.
         end_date: End date string (YYYY-MM-DD) for filling missing months.
         page_path_regex: Optional regex to filter by page path before aggregating.
+        click_url_regex: Optional regex searched for in the click URL before
+            aggregating.
 
     Returns:
         List of dicts with "month" (YYYY-MM) and "count" keys, sorted by month.
@@ -311,9 +319,7 @@ def _monthly_counts_from_df(df, start_date, end_date, page_path_regex=None):
     if len(df) == 0:
         return [{"month": m, "count": 0} for m in all_months]
 
-    if page_path_regex:
-        pattern = re.compile(page_path_regex)
-        df = df[df[DIMENSION_PAGE_PATH["alias"]].str.match(pattern, na=False)]
+    df = _filter_event_rows(df, page_path_regex, click_url_regex)
 
     month_col = DIMENSION_YEAR_MONTH["alias"]
     count_col = METRIC_EVENT_COUNT["alias"]
@@ -325,20 +331,26 @@ def _monthly_counts_from_df(df, start_date, end_date, page_path_regex=None):
     return [{"month": m, "count": counts_by_month.get(m, 0)} for m in all_months]
 
 
-def _fetch_event_monthly_df(event_name, params, needs_page_path=False):
+def _fetch_event_monthly_df(
+    event_name, params, needs_page_path=False, needs_click_url=False
+):
     """Fetch raw monthly event data from GA4.
 
     Args:
         event_name: GA4 event name.
         params: Analytics params including start_date and end_date.
         needs_page_path: Whether to include DIMENSION_PAGE_PATH for regex filtering.
+        needs_click_url: Whether to include DIMENSION_CUSTOM_URL for regex filtering.
 
     Returns:
-        DataFrame with year-month and event count columns.
+        DataFrame with event name, year-month and event count columns, plus the
+        page path and click URL columns when requested.
     """
     dimensions = [DIMENSION_EVENT_NAME, DIMENSION_YEAR_MONTH]
     if needs_page_path:
         dimensions.append(DIMENSION_PAGE_PATH)
+    if needs_click_url:
+        dimensions.append(DIMENSION_CUSTOM_URL)
 
     return get_data_df_from_fields(
         [METRIC_EVENT_COUNT],
@@ -623,14 +635,21 @@ def fetch_data(
 
         for event_name, series_list in series_by_event.items():
             needs_page_path = any(s.get("page_path_regex") for s in series_list)
+            needs_click_url = any(s.get("click_url_regex") for s in series_list)
             with _fetching(f"monthly counts for {event_name}"):
-                df = _fetch_event_monthly_df(event_name, params_chart, needs_page_path)
+                df = _fetch_event_monthly_df(
+                    event_name,
+                    params_chart,
+                    needs_page_path=needs_page_path,
+                    needs_click_url=needs_click_url,
+                )
             for series in series_list:
                 data[f"event_chart_{series['event_key']}"] = _monthly_counts_from_df(
                     df,
                     chart_start,
                     end_date_current,
                     page_path_regex=series.get("page_path_regex"),
+                    click_url_regex=series.get("click_url_regex"),
                 )
 
     print("Data fetching complete!")
