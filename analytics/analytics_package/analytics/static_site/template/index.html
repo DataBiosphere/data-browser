@@ -37,6 +37,14 @@
             margin-left: var(--fui-space-4);
         }
 
+        .stat-label-nowrap {
+            white-space: nowrap;
+        }
+
+        .stat-label-nowrap .fui-toggletip-content {
+            white-space: normal;
+        }
+
         .stat-change {
             font: var(--fui-font-body-small-400);
             margin-top: var(--fui-space-8);
@@ -515,6 +523,9 @@
         //              link in it couldn't be used. Use toggletip for that.
         //   toggletip: HTML, which may include links, shown by an info button
         //              after the label. Use instead of tooltip, not with it.
+        //              It is inserted unescaped, so write it as fixed markup
+        //              here, and pass any text read from data/*.json through
+        //              escapeHtml first.
         // Multi-line labels ('\n') render as line breaks.
         function statCard(value, label, { change, gridClass, toggletip, tooltip } = {}) {
             // escapeHtml leaves newlines alone, so they become <br> after escaping.
@@ -522,15 +533,15 @@
             let labelContent = labelHtml;
             if (toggletip) {
                 const toggletipId = `stat-toggletip-${++helpCount}`;
-                // escapeHtml leaves quotes alone; this goes in an attribute.
-                const buttonLabel = escapeHtml(`About ${label.replace(/\n/g, ' ')}`).replace(/"/g, '&quot;');
-                labelContent = `
-                    ${labelHtml}
-                    <span class="fui-toggletip">
+                const buttonLabel = escapeHtml(`About ${label.replace(/\n/g, ' ')}`);
+                // No whitespace before the button, so the gap is only its margin.
+                // The label's last word shares a nowrap span with the button,
+                // so the button stays on the same line as that word.
+                const lastSpace = labelHtml.lastIndexOf(' ');
+                labelContent = `${labelHtml.slice(0, lastSpace + 1)}<span class="stat-label-nowrap">${labelHtml.slice(lastSpace + 1)}<span class="fui-toggletip">
                         <button type="button" class="fui-toggletip-trigger" aria-controls="${toggletipId}" aria-expanded="false" aria-label="${buttonLabel}">&#9432;</button>
                         <span class="fui-toggletip-content" id="${toggletipId}">${toggletip}</span>
-                    </span>
-                `;
+                    </span></span>`;
             } else if (tooltip) {
                 const tooltipId = `stat-tooltip-${++helpCount}`;
                 labelContent = `
@@ -1056,10 +1067,11 @@
             return num.toLocaleString();
         }
 
+        // Escapes text for HTML content and for double-quoted attributes.
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;
-            return div.innerHTML;
+            return div.innerHTML.replace(/"/g, '&quot;');
         }
 
         function safeHref(url) {
