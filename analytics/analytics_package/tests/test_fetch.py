@@ -22,6 +22,13 @@ OPTIONAL_SECTIONS = {
 }
 SESSIONS_DF = pd.DataFrame({"Sessions": [3], "Engagement Rate": [0.5]})
 
+MONTH = fetch.DIMENSION_YEAR_MONTH["alias"]
+PAGE = fetch.DIMENSION_PAGE_PATH["alias"]
+URL = fetch.DIMENSION_CUSTOM_URL["alias"]
+COUNT = fetch.METRIC_EVENT_COUNT["alias"]
+PAGE_REGEX = r"^/atlases/"
+CLICK_REGEX = r"integrated-object"
+
 # (patch target on fetch, note name) for every query fetch_data wraps.
 QUERIES = [
     ("elements.get_page_views_over_time_df", "monthly traffic"),
@@ -37,6 +44,11 @@ QUERIES = [
     ("get_event_detail_table", "custom event Chats detail table"),
     ("_fetch_event_monthly_df", "monthly counts for chat_submitted"),
 ]
+
+
+def _event_rows(rows):
+    """Build an event-count DataFrame from (month, page, url, count) tuples."""
+    return pd.DataFrame(rows, columns=[MONTH, PAGE, URL, COUNT])
 
 
 def _fetch(stubs, **kwargs):
@@ -105,6 +117,81 @@ class TestFetchData(unittest.TestCase):
         self.assertEqual(data["filter_selected"], "FILTERS")
         self.assertEqual(data["file_downloads"], 5)
         self.assertEqual(data["file_download_events"], 7)
+
+
+class TestMonthlyCountsClickUrl(unittest.TestCase):
+    def test_counts_only_rows_whose_click_url_matches(self):
+        df = _event_rows(
+            [
+                ("202610", "/atlases/a", "https://x.org/integrated-object/1", 2),
+                ("202610", "/atlases/a", "https://x.org/other/1", 30),
+                ("202611", "/atlases/b", "https://x.org/integrated-object/2", 5),
+                ("202611", "/atlases/b", "(not set)", 40),
+            ]
+        )
+        counts = fetch._monthly_counts_from_df(
+            df, "2026-10-01", "2026-11-30", click_url_regex=CLICK_REGEX
+        )
+        self.assertEqual(
+            counts,
+            [{"month": "2026-10", "count": 2}, {"month": "2026-11", "count": 5}],
+        )
+
+    def test_chart_count_equals_card_count_for_the_same_filters(self):
+        df = _event_rows(
+            [
+                ("202611", "/atlases/a", "https://x.org/integrated-object/1", 3),
+                ("202611", "/atlases/a", "https://x.org/other/1", 50),
+                ("202611", "/projects/p", "https://x.org/integrated-object/2", 70),
+                ("202611", "/atlases/b", "https://x.org/integrated-object/3", 4),
+            ]
+        )
+        with mock.patch.object(fetch, "get_data_df_from_fields", return_value=df):
+            card = fetch._count_events(
+                "download",
+                {},
+                page_path_regex=PAGE_REGEX,
+                click_url_regex=CLICK_REGEX,
+            )
+        chart = fetch._monthly_counts_from_df(
+            df,
+            "2026-11-01",
+            "2026-11-30",
+            page_path_regex=PAGE_REGEX,
+            click_url_regex=CLICK_REGEX,
+        )
+        self.assertEqual(card, 7)
+        self.assertEqual(chart, [{"month": "2026-11", "count": card}])
+
+
+class TestFetchEventMonthlyDf(unittest.TestCase):
+    def _dimensions(self, **kwargs):
+        with mock.patch.object(fetch, "get_data_df_from_fields") as query:
+            fetch._fetch_event_monthly_df("download", {}, **kwargs)
+        return query.call_args.args[1]
+
+    def test_requests_click_url_only_when_needed(self):
+        self.assertIn(
+            fetch.DIMENSION_CUSTOM_URL, self._dimensions(needs_click_url=True)
+        )
+        self.assertNotIn(fetch.DIMENSION_CUSTOM_URL, self._dimensions())
+
+
+class TestFetchDataEventCharts(unittest.TestCase):
+    def test_series_click_url_regex_reaches_query_and_counts(self):
+        series = {
+            "event_key": "downloads",
+            "event_name": "download",
+            "page_path_regex": PAGE_REGEX,
+            "click_url_regex": CLICK_REGEX,
+        }
+        stubs = _stubs()
+        _fetch(stubs, event_charts={"charts": [{"series": [series]}]})
+        query = stubs["_fetch_event_monthly_df"]
+        query.assert_called_once()
+        self.assertIs(query.call_args.kwargs["needs_click_url"], True)
+        counts = stubs["_monthly_counts_from_df"]
+        self.assertEqual(counts.call_args.kwargs["click_url_regex"], CLICK_REGEX)
 
 
 if __name__ == "__main__":
