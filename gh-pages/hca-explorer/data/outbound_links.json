@@ -1,28 +1,58 @@
 [
   {
     "link": "https://data.humancellatlas.org/guides",
-    "clicks": 14,
-    "change": 1.893333333333333
+    "clicks": 31,
+    "change": 0.18641975308641978
   },
   {
-    "link": "https://data.humancellatlas.org/about",
-    "clicks": 8,
-    "change": null
+    "link": "https://data.humancellatlas.org/guides/consumer-vignettes/matrices",
+    "clicks": 29,
+    "change": -0.14380952380952372
   },
   {
-    "link": "https://data.humancellatlas.org/help",
-    "clicks": 8,
-    "change": null
-  },
-  {
-    "link": "https://data.humancellatlas.org/help",
-    "clicks": 8,
-    "change": -0.4833333333333334
+    "link": "https://app.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-platf",
+    "clicks": 24,
+    "change": 0.37777777777777777
   },
   {
     "link": "https://creativecommons.org/licenses/by/4.0/",
-    "clicks": 8,
+    "clicks": 23,
+    "change": 1.6407407407407408
+  },
+  {
+    "link": "https://data.humancellatlas.org/about",
+    "clicks": 19,
     "change": null
+  },
+  {
+    "link": "https://data.humancellatlas.org/help",
+    "clicks": 19,
+    "change": 0.09074074074074079
+  },
+  {
+    "link": "https://www.humancellatlas.org/data-release-policy/",
+    "clicks": 16,
+    "change": -0.21269841269841272
+  },
+  {
+    "link": "https://data.humancellatlas.org/contact",
+    "clicks": 15,
+    "change": 0.2916666666666665
+  },
+  {
+    "link": "https://data.humancellatlas.org/privacy",
+    "clicks": 15,
+    "change": -0.42592592592592593
+  },
+  {
+    "link": "https://data.humancellatlas.org/",
+    "clicks": 14,
+    "change": -0.14901960784313728
+  },
+  {
+    "link": "https://data.humancellatlas.org/about/data-use-agreement",
+    "clicks": 10,
+    "change": 0.47619047619047605
   },
   {
     "link": "https://identifiers.org/geo:GSE171891",
@@ -30,14 +60,9 @@
     "change": null
   },
   {
-    "link": "https://creativecommons.org/licenses/by/4.0/",
-    "clicks": 8,
-    "change": null
-  },
-  {
-    "link": "https://www.nature.com/articles/s41598-019-57110-6",
+    "link": "https://doi.org/10.1038/s41593-022-01061-1",
     "clicks": 7,
-    "change": 6.233333333333333
+    "change": null
   },
   {
     "link": "https://identifiers.org/ena.embl:ERP123138",
@@ -45,24 +70,14 @@
     "change": 1.411111111111111
   },
   {
-    "link": "https://doi.org/10.1038/s41593-022-01061-1",
+    "link": "https://www.nature.com/articles/s41598-019-57110-6",
     "clicks": 7,
-    "change": null
-  },
-  {
-    "link": "https://identifiers.org/biostudies:S-SUBS12",
-    "clicks": 6,
-    "change": 1.0666666666666664
+    "change": 6.233333333333333
   },
   {
     "link": "https://doi.org/10.1016/j.cell.2020.12.016",
     "clicks": 6,
     "change": 0.55
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/fee3a48bd1c833f4a9a2f97843e0e35ee476971e0c72eba96cc0f0d",
-    "clicks": 6,
-    "change": 2.1
   },
   {
     "link": "https://doi.org/10.1038/s41556-023-01108-w",
@@ -75,24 +90,14 @@
     "change": null
   },
   {
-    "link": "https://www.nature.com/articles/s41586-020-2157-4",
-    "clicks": 5,
-    "change": 4.166666666666666
+    "link": "https://humancellatlas.s3.amazonaws.com/file/fee3a48bd1c833f4a9a2f97843e0e35ee476971e0c72eba96cc0f0d",
+    "clicks": 6,
+    "change": 2.1
   },
   {
-    "link": "https://duos.org/dataset/DUOS-000258",
-    "clicks": 5,
-    "change": null
-  },
-  {
-    "link": "https://doi.org/10.1126/sciadv.abf1444",
-    "clicks": 5,
-    "change": 0.2916666666666665
-  },
-  {
-    "link": "https://identifiers.org/geo:GSE134355",
-    "clicks": 5,
-    "change": 0.033333333333333215
+    "link": "https://identifiers.org/biostudies:S-SUBS12",
+    "clicks": 6,
+    "change": 1.0666666666666664
   },
   {
     "link": "https://doi.org/10.1016/j.celrep.2022.110467",
@@ -100,24 +105,14 @@
     "change": 1.583333333333333
   },
   {
-    "link": "https://www.nature.com/articles/s41467-019-10291-0.pdf?origin=ppub",
+    "link": "https://doi.org/10.1126/sciadv.abf1444",
     "clicks": 5,
-    "change": null
+    "change": 0.2916666666666665
   },
   {
-    "link": "https://www.sciencedirect.com/science/article/pii/S1534580720308777?via%3Dihub#!",
+    "link": "https://duos.org/dataset/DUOS-000258",
     "clicks": 5,
     "change": 0.7222222222222221
-  },
-  {
-    "link": "https://identifiers.org/geo:GSE226108",
-    "clicks": 5,
-    "change": 4.166666666666666
-  },
-  {
-    "link": "https://identifiers.org/ena.embl:ERP122984",
-    "clicks": 5,
-    "change": 1.583333333333333
   },
   {
     "link": "https://humancellatlas.s3.amazonaws.com/file/6c129a12ef258b08aaf791b3be181a61564e650b52383d2cf1178eb",
@@ -125,24 +120,39 @@
     "change": null
   },
   {
+    "link": "https://identifiers.org/ena.embl:ERP122984",
+    "clicks": 5,
+    "change": 1.583333333333333
+  },
+  {
     "link": "https://identifiers.org/geo:GSE117498",
     "clicks": 5,
     "change": null
   },
   {
-    "link": "https://data.humancellatlas.org/",
-    "clicks": 4,
+    "link": "https://identifiers.org/geo:GSE134355",
+    "clicks": 5,
     "change": 0.033333333333333215
   },
   {
-    "link": "https://doi.org/10.1186/s13073-021-00933-8",
-    "clicks": 4,
+    "link": "https://identifiers.org/geo:GSE226108",
+    "clicks": 5,
+    "change": 4.166666666666666
+  },
+  {
+    "link": "https://www.nature.com/articles/s41467-019-10291-0.pdf?origin=ppub",
+    "clicks": 5,
     "change": null
   },
   {
-    "link": "https://doi.org/10.1038/s41588-024-01873-w",
-    "clicks": 4,
-    "change": -0.3111111111111111
+    "link": "https://www.nature.com/articles/s41586-020-2157-4",
+    "clicks": 5,
+    "change": 4.166666666666666
+  },
+  {
+    "link": "https://www.sciencedirect.com/science/article/pii/S1534580720308777?via%3Dihub#!",
+    "clicks": 5,
+    "change": 0.7222222222222221
   },
   {
     "link": "https://doi.org/10.1038/s41586-020-2922-4",
@@ -150,29 +160,9 @@
     "change": 1.0666666666666664
   },
   {
-    "link": "https://www.nature.com/articles/s41586-020-2797-4",
+    "link": "https://doi.org/10.1038/s41588-024-01873-w",
     "clicks": 4,
-    "change": 0.37777777777777777
-  },
-  {
-    "link": "https://www.science.org/doi/10.1126/science.aay3224",
-    "clicks": 4,
-    "change": -0.17333333333333334
-  },
-  {
-    "link": "https://data.humancellatlas.org/guides",
-    "clicks": 4,
-    "change": 3.133333333333333
-  },
-  {
-    "link": "https://identifiers.org/arrayexpress:E-MTAB-11536",
-    "clicks": 4,
-    "change": null
-  },
-  {
-    "link": "https://www.biorxiv.org/content/10.1101/2022.03.25.485846v2",
-    "clicks": 4,
-    "change": -0.5407407407407407
+    "change": -0.3111111111111111
   },
   {
     "link": "https://doi.org/10.1101/2020.01.26.919753",
@@ -180,12 +170,12 @@
     "change": 1.0666666666666664
   },
   {
-    "link": "https://www.cell.com/cell/fulltext/S0092-8674(22)01258-2",
+    "link": "https://doi.org/10.1186/s13073-021-00933-8",
     "clicks": 4,
-    "change": 0.37777777777777777
+    "change": null
   },
   {
-    "link": "https://www.covid19cellatlas.org/index.healthy.html#vieira19-nasal",
+    "link": "https://europepmc.org/abstract/MED/28279351",
     "clicks": 4,
     "change": null
   },
@@ -195,17 +185,22 @@
     "change": null
   },
   {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/ac09198b7acf05c28ca9baa4fc20cd8c6e39fd797e6d321b42b4fdf",
-    "clicks": 4,
-    "change": 0.37777777777777777
-  },
-  {
     "link": "https://humancellatlas.s3.amazonaws.com/file/a7497a4b3d254c69629493784e7b69cd3db79dc80d99ba49b879c43",
     "clicks": 4,
     "change": null
   },
   {
-    "link": "https://europepmc.org/abstract/MED/28279351",
+    "link": "https://humancellatlas.s3.amazonaws.com/file/ac09198b7acf05c28ca9baa4fc20cd8c6e39fd797e6d321b42b4fdf",
+    "clicks": 4,
+    "change": 0.37777777777777777
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/fa17188b755a5dc2ab750e0f18119932744950f190c02137939d1fa",
+    "clicks": 4,
+    "change": null
+  },
+  {
+    "link": "https://identifiers.org/arrayexpress:E-MTAB-11536",
     "clicks": 4,
     "change": null
   },
@@ -220,92 +215,37 @@
     "change": 3.133333333333333
   },
   {
-    "link": "https://data.humancellatlas.org/about",
+    "link": "https://www.biorxiv.org/content/10.1101/2022.03.25.485846v2",
+    "clicks": 4,
+    "change": -0.5407407407407407
+  },
+  {
+    "link": "https://www.cell.com/cell/fulltext/S0092-8674(22)01258-2",
+    "clicks": 4,
+    "change": 0.37777777777777777
+  },
+  {
+    "link": "https://www.covid19cellatlas.org/index.healthy.html#vieira19-nasal",
     "clicks": 4,
     "change": null
   },
   {
-    "link": "https://creativecommons.org/licenses/by/4.0/",
+    "link": "https://www.humancellatlas.org/",
     "clicks": 4,
-    "change": null
+    "change": 1.0666666666666664
   },
   {
-    "link": "https://data.humancellatlas.org/privacy",
+    "link": "https://www.nature.com/articles/s41586-020-2797-4",
     "clicks": 4,
-    "change": null
+    "change": 0.37777777777777777
   },
   {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/fa17188b755a5dc2ab750e0f18119932744950f190c02137939d1fa",
+    "link": "https://www.science.org/doi/10.1126/science.aay3224",
     "clicks": 4,
-    "change": null
+    "change": -0.17333333333333334
   },
   {
-    "link": "https://data.humancellatlas.org/guides",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://data.humancellatlas.org/privacy",
-    "clicks": 3,
-    "change": -0.6125
-  },
-  {
-    "link": "https://doi.org/10.1038/s41586-023-05915-x",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://doi.org/10.1038/s41556-022-00961-5",
-    "clicks": 3,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://identifiers.org/geo:GSE179640",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/0518361d0bfd5ea50bff9f3f5334b9db3385cbe9eb25bea90472c4d",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/7c6664ce2ba11ce14727880642fbc24fc04be0835335f8b97a0daff",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/997a41fb72dd0bfbfce825c78ac564ca42da6d25a5a854eed267394",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://identifiers.org/ena.embl:SRP103040",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://storage.googleapis.com/datarepo-8bc26dee-bucket/ab63a270-6fe1-48c8-a340-391e343f0e42/d589145",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/35176508/",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9925748/",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://doi.org/10.1038/s41422-020-00455-9",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/35617956/",
+    "link": "https://adrenal.kitz-heidelberg.de/developmental_programs_NB_viz/",
     "clicks": 3,
     "change": null
   },
@@ -315,82 +255,17 @@
     "change": -0.4833333333333334
   },
   {
-    "link": "https://doi.org/10.1126/science.abf1970",
+    "link": "https://cellxgene.cziscience.com/collections/ced320a1-29f3-47c1-a735-513c7084d508",
     "clicks": 3,
-    "change": 0.55
+    "change": -0.38
   },
   {
-    "link": "https://doi.org/10.1371/journal.pbio.3002124",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://www.heartcellatlas.org/",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://identifiers.org/ega.study:EGAS00001004653",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/f484d820986c9bafec68558e6d05c3ff228c64fb843979715ab3dcb",
+    "link": "https://doi.org/10.1038/s41422-020-00455-9",
     "clicks": 3,
     "change": 2.1
   },
   {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/32832599/",
-    "clicks": 3,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://identifiers.org/geo:GSE213796",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://www.cell.com/cell-reports/fulltext/S2211-1247(23)01248-2",
-    "clicks": 3,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/9ab3840dc15ca5837d603d0142244b8139e4d8717ba08fa22f01157",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/33915568/",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://doi.org/10.1101/2021.11.30.470583",
-    "clicks": 3,
-    "change": -0.22499999999999998
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/0d761d4ee140b7ab035d948e9fb599a075c4609b66d825a96c534ed",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/6664d1cc8c0eb5f382b0179fd9b443cd6cb1a82bdf335d61883fb32",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://doi.org/10.1038/s41593-020-00794-1",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://doi.org/10.1164/rccm.201911-2199oc",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://doi.org/10.1126/sciadv.adm7506",
+    "link": "https://doi.org/10.1038/s41556-022-00961-5",
     "clicks": 3,
     "change": 0.033333333333333215
   },
@@ -400,44 +275,9 @@
     "change": -0.22499999999999998
   },
   {
-    "link": "https://identifiers.org/ena.embl:ERP136281",
+    "link": "https://doi.org/10.1038/s41586-023-05915-x",
     "clicks": 3,
     "change": null
-  },
-  {
-    "link": "https://www.covid19cellatlas.org/challenge_nasal/",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://insight.jci.org/articles/view/133267",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://app.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-platf",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/0a4962a783b3df17ad72bb10564c16067b7614b6932eee67f5f13ea",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://www.reproductivecellatlas.org/endometrium_reference.html",
-    "clicks": 3,
-    "change": -0.4833333333333334
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/fb8efb9b265e751aecda082b9bb22be4e062cac938753d3f4ae2392",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/31712411/",
-    "clicks": 3,
-    "change": 2.1
   },
   {
     "link": "https://doi.org/10.1038/s41586-023-06311-1",
@@ -445,9 +285,74 @@
     "change": 2.1
   },
   {
+    "link": "https://doi.org/10.1038/s41588-024-02048-3",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://doi.org/10.1038/s41593-020-00794-1",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://doi.org/10.1101/2021.11.30.470583",
+    "clicks": 3,
+    "change": -0.22499999999999998
+  },
+  {
+    "link": "https://doi.org/10.1126/sciadv.adm7506",
+    "clicks": 3,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://doi.org/10.1126/science.abf1970",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://doi.org/10.1164/rccm.201911-2199oc",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://doi.org/10.1371/journal.pbio.3002124",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/0428b7bab040213bf827d27c7821ff35dd7df4fb4465ba33f859d76",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/0518361d0bfd5ea50bff9f3f5334b9db3385cbe9eb25bea90472c4d",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/0a4962a783b3df17ad72bb10564c16067b7614b6932eee67f5f13ea",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/0d761d4ee140b7ab035d948e9fb599a075c4609b66d825a96c534ed",
+    "clicks": 3,
+    "change": null
+  },
+  {
     "link": "https://humancellatlas.s3.amazonaws.com/file/16aaf68c66c86aed9993b76231f2f268c9f5b1ae4ee21706d713d30",
     "clicks": 3,
     "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/5d609f89a385039407fb8793bfab175e5f3f5a6c5231e72e70781b9",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/6664d1cc8c0eb5f382b0179fd9b443cd6cb1a82bdf335d61883fb32",
+    "clicks": 3,
+    "change": null
   },
   {
     "link": "https://humancellatlas.s3.amazonaws.com/file/7a7b9efb875e4c4f68ad34a6b48bdfcbe18d34dee4642af02584024",
@@ -455,7 +360,22 @@
     "change": null
   },
   {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/7c6664ce2ba11ce14727880642fbc24fc04be0835335f8b97a0daff",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
     "link": "https://humancellatlas.s3.amazonaws.com/file/84414cb13169f7701faeb483cc3fa5fb6ff72c4578577379d4fc63a",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/997a41fb72dd0bfbfce825c78ac564ca42da6d25a5a854eed267394",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/9ab3840dc15ca5837d603d0142244b8139e4d8717ba08fa22f01157",
     "clicks": 3,
     "change": 2.1
   },
@@ -465,27 +385,52 @@
     "change": 2.1
   },
   {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/ca032d02412176807d0bcd08199d7793130aec5b2bb80cae5ccedb5",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/deff856c7fe1d2c845af5b31e1c65a1dd95ea29541772a66c89bda3",
+    "clicks": 3,
+    "change": null
+  },
+  {
     "link": "https://humancellatlas.s3.amazonaws.com/file/e9f0407a8f663103efb0598da4f2189c95f2095f7536f2e77436c39",
     "clicks": 3,
     "change": 0.033333333333333215
   },
   {
-    "link": "https://pubmed.ncbi.nlm.nih.gov/31316211/",
-    "clicks": 3,
-    "change": -0.5571428571428572
-  },
-  {
-    "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8099483/",
-    "clicks": 3,
-    "change": -0.22499999999999998
-  },
-  {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/0428b7bab040213bf827d27c7821ff35dd7df4fb4465ba33f859d76",
+    "link": "https://humancellatlas.s3.amazonaws.com/file/f07e13af9c878f7eed9f41e4ffec91eea9eabe74b5d22eee10cbd45",
     "clicks": 3,
     "change": null
   },
   {
-    "link": "https://humancellatlas.s3.amazonaws.com/file/ca032d02412176807d0bcd08199d7793130aec5b2bb80cae5ccedb5",
+    "link": "https://humancellatlas.s3.amazonaws.com/file/f484d820986c9bafec68558e6d05c3ff228c64fb843979715ab3dcb",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://humancellatlas.s3.amazonaws.com/file/fb8efb9b265e751aecda082b9bb22be4e062cac938753d3f4ae2392",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://identifiers.org/ega.study:EGAS00001004653",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://identifiers.org/ena.embl:ERP136281",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://identifiers.org/ena.embl:SRP103040",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://identifiers.org/geo:GSE179640",
     "clicks": 3,
     "change": null
   },
@@ -495,7 +440,62 @@
     "change": 2.1
   },
   {
-    "link": "https://data.humancellatlas.org/privacy",
+    "link": "https://identifiers.org/geo:GSE213796",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://insight.jci.org/articles/view/133267",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/31316211/",
+    "clicks": 3,
+    "change": -0.5571428571428572
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/31712411/",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/32832599/",
+    "clicks": 3,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/33915568/",
+    "clicks": 3,
+    "change": 2.1
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/35176508/",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://pubmed.ncbi.nlm.nih.gov/35617956/",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://singlecell.broadinstitute.org/single_cell/study/SCP1769/single-cell-genomic-profiling-of-hum",
+    "clicks": 3,
+    "change": null
+  },
+  {
+    "link": "https://storage.googleapis.com/datarepo-8bc26dee-bucket/ab63a270-6fe1-48c8-a340-391e343f0e42/d589145",
+    "clicks": 3,
+    "change": 0.55
+  },
+  {
+    "link": "https://www.cell.com/cell-reports/fulltext/S2211-1247(23)01248-2",
+    "clicks": 3,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://www.covid19cellatlas.org/challenge_nasal/",
     "clicks": 3,
     "change": null
   }

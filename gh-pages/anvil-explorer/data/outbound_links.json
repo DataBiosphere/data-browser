@@ -1,5 +1,20 @@
 [
   {
+    "link": "https://www.genome.gov/",
+    "clicks": 14,
+    "change": 1.0666666666666664
+  },
+  {
+    "link": "https://www.nih.gov/",
+    "clicks": 9,
+    "change": 0.55
+  },
+  {
+    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
+    "clicks": 7,
+    "change": 0.033333333333333215
+  },
+  {
     "link": "https://anvilproject.org/learn",
     "clicks": 7,
     "change": 0.44666666666666655
@@ -11,16 +26,31 @@
   },
   {
     "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000424",
-    "clicks": 5,
-    "change": 0.033333333333333215
+    "clicks": 6,
+    "change": -0.4833333333333334
   },
   {
     "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002018",
-    "clicks": 5,
-    "change": null
+    "clicks": 6,
+    "change": 2.1
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003047",
+    "clicks": 6,
+    "change": 5.2
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003444",
+    "clicks": 6,
+    "change": 5.2
   },
   {
     "link": "https://console.cloud.google.com/storage/browser/terra-featured-workspaces/GWAS/1kg-genotypes/vcf",
+    "clicks": 4,
+    "change": null
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000979",
     "clicks": 4,
     "change": null
   },
@@ -30,47 +60,17 @@
     "change": 3.133333333333333
   },
   {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000979",
-    "clicks": 4,
-    "change": null
-  },
-  {
     "link": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/2022042",
     "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://www.nih.gov/",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://www.nih.gov/",
-    "clicks": 3,
-    "change": 0.55
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 3,
     "change": 2.1
   },
   {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003047",
-    "clicks": 3,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003444",
-    "clicks": 3,
-    "change": 2.1
-  },
-  {
-    "link": "https://www.genome.gov/",
+    "link": "https://anvilproject.org/help",
     "clicks": 2,
-    "change": null
+    "change": 0.033333333333333215
   },
   {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003444",
+    "link": "https://anvilproject.s3.amazonaws.com/file/9b047ac7ffb14a5e2be2ee7a68a95f8a.md5?response-content-dis",
     "clicks": 2,
     "change": null
   },
@@ -80,224 +80,14 @@
     "change": null
   },
   {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 2,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://www.nih.gov/",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003047",
-    "clicks": 2,
-    "change": 1.0666666666666664
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://anvilproject.s3.amazonaws.com/file/9b047ac7ffb14a5e2be2ee7a68a95f8a.md5?response-content-dis",
-    "clicks": 2,
-    "change": null
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://www.nih.gov/",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://anvilproject.org/help",
-    "clicks": 1,
-    "change": -0.4833333333333334
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/30517",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_additi",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_analys",
-    "clicks": 1,
-    "change": -0.6555555555555556
-  },
-  {
-    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_extern",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://gtexportal.org/home/datasets",
-    "clicks": 1,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/c0071",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000693",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003472",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/941a2",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/7bc37",
-    "clicks": 1,
-    "change": null
-  },
-  {
     "link": "https://platform.sb.biodatacatalyst.nhlbi.nih.gov/import/pfb?URL=https%3A%2F%2Fs3.amazonaws.com%2Fed",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs001487",
-    "clicks": 1,
+    "clicks": 2,
     "change": null
   },
   {
     "link": "http://epi-25.org/epi25-eligibility-criteria.",
     "clicks": 1,
     "change": null
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003047",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000424",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://clinicaltrials.gov/ct2/show/NCT00001260",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://github.com/human-pangenomics/hpp_pangenome_resources",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://github.com/lh3/minigraph",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=submissions/",
-    "clicks": 1,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://www.internationalgenome.org/data-portal/data-collection/30x-grch38",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://www.hudsonalpha.org/",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003821",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://github.com/UW-GAC/primed_data_models/",
-    "clicks": 1,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://primedconsortium.org/",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://www.internationalgenome.org/",
-    "clicks": 1,
-    "change": -0.6555555555555556
-  },
-  {
-    "link": "https://platform.sb.biodatacatalyst.nhlbi.nih.gov/import/pfb?URL=https%3A%2F%2Fs3.amazonaws.com%2Fed",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003444",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/b1003",
-    "clicks": 1,
-    "change": null
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002018",
-    "clicks": 1,
-    "change": 0.033333333333333215
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 1,
-    "change": -0.6555555555555556
   },
   {
     "link": "https://anvilproject.s3.amazonaws.com/file/2748043a63c28fc0f1eef4abe3b337e6.md5?response-content-dis",
@@ -320,7 +110,97 @@
     "change": null
   },
   {
-    "link": "https://anvilproject.org/help",
+    "link": "https://clinicaltrials.gov/ct2/show/NCT00001260",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_additi",
+    "clicks": 1,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_analys",
+    "clicks": 1,
+    "change": -0.8851851851851852
+  },
+  {
+    "link": "https://console.cloud.google.com/storage/browser/fc-ed391d18-3c0a-4499-a292-35ca51ebf381/gtex_extern",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000693",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs001487",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003472",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003821",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://github.com/UW-GAC/primed_data_models/",
+    "clicks": 1,
+    "change": -0.4833333333333334
+  },
+  {
+    "link": "https://github.com/human-pangenomics/hpp_pangenome_resources",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://github.com/lh3/minigraph",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://gtexportal.org/home/datasets",
+    "clicks": 1,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://primedconsortium.org/",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=submissions/",
+    "clicks": 1,
+    "change": 0.033333333333333215
+  },
+  {
+    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/30517",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/7bc37",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/941a2",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/b1003",
+    "clicks": 1,
+    "change": null
+  },
+  {
+    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/c0071",
     "clicks": 1,
     "change": null
   },
@@ -330,173 +210,18 @@
     "change": -0.4833333333333334
   },
   {
-    "link": "https://www.genome.gov/",
+    "link": "https://www.hudsonalpha.org/",
     "clicks": 1,
     "change": null
   },
   {
-    "link": "https://www.genome.gov/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://www.nih.gov/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://anvilproject.org/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://login.gov/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://support.terra.bio/hc/en-us/articles/32634034451099-RAS-Integration-for-AnVIL-Data",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://www.genome.gov/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/d3132",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://depmap.org/portal/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003838",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002018",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000424",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://console.cloud.google.com/storage/browser/genomics-publicdata/resources/broad/hg38/v0/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/2022042",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://github.com/UW-GAC/primed_data_models/",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
     "link": "https://www.internationalgenome.org/",
-    "clicks": 0,
-    "change": -1.0
+    "clicks": 1,
+    "change": -0.7933333333333333
   },
   {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000424",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/cc9e4",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://anvil.terra.bio/#workspaces/anvil-datastorage/AnVIL_T2T",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://sites.google.com/ucsc.edu/t2tworkinggroup",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://anvil.terra.bio/#import-data?format=PFB&url=https%3A%2F%2Fs3.amazonaws.com%2Fedu-ucsc-gi-pla",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs001642",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002041",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002032",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/e2bc0",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs003181",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs000424",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://s3.amazonaws.com/edu-ucsc-gi-platform-anvil-prod-storage-anvilprod.us-east-1/manifests/c71f1",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://github.com/human-pangenomics/HPP_Year1_Assemblies",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://github.com/human-pangenomics/HPP_Year1_Assemblies/blob/main/genbank_changes/y1_genbank_assem",
-    "clicks": 0,
-    "change": -1.0
-  },
-  {
-    "link": "https://dbgap.ncbi.nlm.nih.gov/aa/wga.cgi?adddataset=phs002032",
-    "clicks": 0,
-    "change": -1.0
+    "link": "https://www.internationalgenome.org/data-portal/data-collection/30x-grch38",
+    "clicks": 1,
+    "change": null
   }
 ]
