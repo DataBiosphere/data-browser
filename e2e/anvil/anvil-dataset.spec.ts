@@ -2,6 +2,7 @@ import { expect, Locator, Page, Request, test } from "@playwright/test";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
 import { MUI_CLASSES } from "../features/common/constants";
+import { getCard, getHeadingWithText } from "../features/common/locators";
 import {
   BUTTON_TEXT_EXPORT,
   BUTTON_TEXT_REQUEST_ACCESS,
@@ -12,6 +13,7 @@ import {
   TITLE_TEXT_ANALYZE_IN_TERRA,
   TITLE_TEXT_REQUEST_FILE_MANIFEST,
 } from "./common/constants";
+import { expectExportSectionsAligned } from "./common/utils";
 
 const { describe } = test;
 
@@ -46,8 +48,7 @@ describe("Dataset", () => {
     await goToDataset(page, CHIP_TEXT_ACCESS_REQUIRED);
 
     // Navigate to the choose export method page.
-    const currentUrl = page.url();
-    await page.goto(`${currentUrl}/export`);
+    await goToDatasetSubpath(page, "/export");
 
     // Confirm the login alert is displayed.
     await expect(
@@ -91,8 +92,7 @@ describe("Dataset", () => {
     await goToDataset(page, CHIP_TEXT_ACCESS_REQUIRED);
 
     // Navigate to the export file manifest page.
-    const currentUrl = page.url();
-    await page.goto(`${currentUrl}${ROUTES.MANIFEST_DOWNLOAD}`);
+    await goToDatasetSubpath(page, ROUTES.MANIFEST_DOWNLOAD);
 
     // Confirm the login alert is displayed.
     await expect(
@@ -113,7 +113,7 @@ describe("Dataset", () => {
     // where the SPA navigation completes before the listener can register.
     await Promise.all([
       page.waitForURL((url) => url.pathname.endsWith(ROUTES.MANIFEST_DOWNLOAD)),
-      clickCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST),
+      getCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST).click(),
     ]);
 
     // Confirm the file manifest page is loaded: check there is one button to request the manifest.
@@ -139,7 +139,7 @@ describe("Dataset", () => {
       page.waitForRequest((request) =>
         request.url().includes(API_ENDPOINT_SUMMARY)
       ),
-      clickCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST),
+      getCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST).click(),
     ]);
 
     // Confirm summary request has dataset ID request param.
@@ -158,7 +158,7 @@ describe("Dataset", () => {
     // completes before the listener can register.
     await Promise.all([
       page.waitForURL((url) => url.pathname.endsWith(ROUTES.TERRA)),
-      clickCard(page, TITLE_TEXT_ANALYZE_IN_TERRA),
+      getCard(page, TITLE_TEXT_ANALYZE_IN_TERRA).click(),
     ]);
 
     // Confirm the analyze in Terra page is loaded: check for form elements.
@@ -176,25 +176,22 @@ describe("Dataset", () => {
       page.waitForRequest((request) =>
         request.url().includes(API_ENDPOINT_SUMMARY)
       ),
-      clickCard(page, TITLE_TEXT_ANALYZE_IN_TERRA),
+      getCard(page, TITLE_TEXT_ANALYZE_IN_TERRA).click(),
     ]);
 
     // Confirm summary request has dataset ID request param.
     verifySummaryRequest(request);
   });
-});
 
-/**
- * Click the card with the given heading text.
- * @param page - Playwright page object.
- * @param headingText - Heading text.
- */
-async function clickCard(page: Page, headingText: string): Promise<void> {
-  await getHeadingWithText(page, headingText)
-    .locator("xpath=ancestor::*[contains(@class,'MuiPaper-root')]")
-    .locator(".MuiCardActionArea-root")
-    .click();
-}
+  test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
+    page,
+  }) => {
+    await goToDataset(page, CHIP_TEXT_ACCESS_GRANTED);
+    await goToDatasetSubpath(page, "/export");
+
+    await expectExportSectionsAligned(page);
+  });
+});
 
 /**
  * Click the link with the given text.
@@ -203,16 +200,6 @@ async function clickCard(page: Page, headingText: string): Promise<void> {
  */
 async function clickLink(page: Page, buttonText: string): Promise<void> {
   await getLinkWithText(page, buttonText).click();
-}
-
-/**
- * Return the heading with the given text.
- * @param page - Playwright page object.
- * @param headingText - Heading text.
- * @returns - Playwright locator object for the dataset export method.
- */
-function getHeadingWithText(page: Page, headingText: string): Locator {
-  return page.locator(`h3:has-text("${headingText}")`);
 }
 
 /**
@@ -256,6 +243,22 @@ async function goToDataset(page: Page, access: DatasetAccess): Promise<void> {
 
   // Wait for the dataset detail page to load (specifically the dataset title).
   await page.waitForSelector(`h1:has-text("${datasetTitle}")`);
+  // Wait for the detail page's replace that adds `?list=`; navigating on before it lands lets it overwrite the
+  // next navigation. See DataBiosphere/findable-ui#1271.
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get("list") === "datasets"
+  );
+}
+
+/**
+ * Navigate from the current dataset page to one of its subpages, keeping the URL's query (e.g. `?list=`).
+ * @param page - Playwright page object.
+ * @param subpath - Subpath to append to the dataset path, e.g. "/export".
+ */
+async function goToDatasetSubpath(page: Page, subpath: string): Promise<void> {
+  const url = new URL(page.url());
+  url.pathname += subpath;
+  await page.goto(url.toString());
 }
 
 /**

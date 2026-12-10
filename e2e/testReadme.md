@@ -3,11 +3,9 @@
 ### Test Information
 
 All tests are stored in `/explorer/e2e`. Playwright will run tests in any file with the suffix `*.spec.ts`, so long as these files are stored in `/explorer/e2e`.
-Tests for a specific configuration are stored as `config_name/config_name-test_name.spec.ts`. While these are the tests
-that Playwright actually runs, most test code is stored in `e2e/testFunctions.ts`. These functions contain the
-code that runs for all tests, except for tests that are not reused between configurations and that only run in one tab. This allows tests to be repeated
-for different tabs in different configurations without reusing code, and means that information that tests
-depend on can be stored in one place to make adjusting tests to changes in user-facing content straightforward.
+Tests for a specific configuration are stored as `config_name/config_name-test_name.spec.ts`. AnVIL-CMG specs keep their
+assertions in the test body, with spec-specific helpers at the bottom of the spec and shared helpers (locators, filters,
+constants) in `e2e/features/common/`. The AnVIL-Catalog specs still call the shared test functions in `e2e/testFunctions.ts`.
 Config-specific constants used for tests are kept in the `config_name/config_name-tabs.ts`, and use interfaces and
 custom types in `testInterfaces.ts`.
 
@@ -58,8 +56,8 @@ through the actions taken as part of the test and view the impact on the web pag
   - Check that paginating forwards by up to five pages changes the content on the first row of the table, and that paginating backwards causes that text to remain the same
     - Uses the "BioSamples" tab only
 - Sort (`anvil-sort.spec.ts`)
-  - Check that clicking each table header (the sort button) does not cause the first and last rows of the table to become empty
-    - Runs on all headers (so all sort buttons) on all tabs
+  - Check that clicking each sortable table header moves the sort icon to that column and keeps the first row of the table visible
+    - Runs on all sortable headers on all tabs
     - Does not check that any actual sorting occurs, only that the sort buttons exist and do not break the site
     - This limitation is difficult to avoid without making the test dependent on the site data
 - Navigation

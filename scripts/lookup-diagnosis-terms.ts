@@ -36,8 +36,8 @@ const HP_OBO_URL =
 const HPOA_URL =
   "https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype.hpoa";
 const ORPHADATA_URL = "https://www.orphadata.com/data/xml/en_product1.xml";
-// Resolved from this script's location (esrun sets __dirname), so the script
-// works from any directory.
+// Resolved from this script's location, so the script works from any directory.
+// (__dirname is available because the script is run as CommonJS in accordance with the package's type.)
 const OUTPUT_PATH = path.resolve(
   __dirname,
   "../site-config/anvil-cmg/dev/index/common/diagnosis.ts"
