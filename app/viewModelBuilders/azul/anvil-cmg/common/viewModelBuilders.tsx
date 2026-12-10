@@ -22,6 +22,8 @@ import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/c
 import type { IdentityChipProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/components/Chips/components/Chip/types";
 import type { IdentityLinkProps } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/types";
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
+import type { StatusChipColor } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
   findFacet,
@@ -30,7 +32,6 @@ import {
 } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/utils";
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
 import { SIZE } from "@databiosphere/findable-ui/lib/styles/common/constants/size";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
 import { CategoryKeyLabel } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/entities";
 import {
@@ -38,8 +39,7 @@ import {
   sanitizeString,
 } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/utils";
 import {
-  ChipProps as MChipProps,
-  FadeProps as MFadeProps,
+  type FadeProps as MFadeProps,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -51,6 +51,7 @@ import {
 } from "../../../../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../../../../site-config/anvil-cmg/dev/export/routes";
 import { mapDiagnosisValue } from "../../../../../site-config/anvil-cmg/dev/index/common/utils";
+import { TABULAR_BIG_DATA_EXPORT } from "../../../../../site-config/anvil-cmg/dev/layout/navigationItem";
 import {
   AggregatedBioSampleResponse,
   AggregatedDatasetResponse,
@@ -106,6 +107,7 @@ import {
 } from "../../../../apis/azul/common/utils";
 import * as C from "../../../../components";
 import * as MDX from "../../../../components/common/MDXContent/anvil-cmg";
+import type { AccessibilityBadgeProps } from "../../../../components/Detail/components/AccessibilityBadge/types";
 import { RequestAccess } from "../../../../components/Detail/components/AnVILCMG/components/RequestAccess/requestAccess";
 import { Description } from "../../../../components/Detail/components/MDX/components/Description/description";
 import { ExportEntity } from "../../../../components/Export/components/AnVILExplorer/components/ExportEntity/exportEntity";
@@ -113,6 +115,7 @@ import { ExportIcon } from "../../../../components/Export/components/AnVILExplor
 import { METADATA_KEY } from "../../../../components/Index/common/entities";
 import { getPluralizedMetadataLabel } from "../../../../components/Index/common/indexTransformer";
 import { isProductionEnvironment } from "../../../../config/utils";
+import { ANVIL_TABLE_PREFIX, IGNORED_NON_VERBATIM_TABLES } from "./constants";
 import { SUMMARY_DISPLAY_TEXT } from "./summaryMapper/constants";
 import { mapExportSummary } from "./summaryMapper/summaryMapper";
 
@@ -144,6 +147,32 @@ export const buildAggregatedDataModality = (
   return {
     label: getPluralizedMetadataLabel(METADATA_KEY.DATA_MODALITY),
     values: processAggregatedOrArrayValue(response.files, "data_modality"),
+  };
+};
+
+/**
+ * Build props for the dataset export omitted tables warning Alert component, listing the tables that exports using the
+ * verbatim PFB manifest reduce or leave out, and linking the tabular big data export guide.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the Alert component.
+ */
+export const buildAlertDatasetExportOmittedTablesWarning = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof MDX.Alert> => {
+  const tables = getDatasetExportOmittedTables(datasetsResponse);
+  return {
+    ...ALERT_PROPS.STANDARD_WARNING,
+    component: C.FluidPaper,
+    content: (
+      <span>
+        {getDatasetExportOmittedTablesMessage(tables)}{" "}
+        <C.Link
+          label="Learn how to work with this data"
+          url={TABULAR_BIG_DATA_EXPORT.url}
+        />
+        .
+      </span>
+    ),
   };
 };
 
@@ -276,7 +305,7 @@ export const buildCohortDownloadSectionProps = (
 export function buildDatasetAccessibilityBadge(
   datasetsResponse: DatasetsResponse
 ): React.ComponentProps<typeof C.AccessibilityBadge> {
-  const badgeProps = getDatasetStatusBadge(datasetsResponse);
+  const badgeProps = getDatasetAccessChipProps(datasetsResponse);
   const fadeProps = getAccessibleTransition(datasetsResponse);
   return { badgeProps, fadeProps };
 }
@@ -326,8 +355,7 @@ export const buildDatasetDetails = (
 };
 
 /**
- * Build base breadcrumbs for dataset export. Includes link to all datasets and
- * the selected dataset.
+ * Build base breadcrumbs for dataset export, following the "Explore" breadcrumb. Includes a link to the selected dataset.
  * @param datasetsResponse  - Response model return from datasets API.
  * @returns array of breadcrumbs to be used by dataset export and dataset export method pages.
  */
@@ -336,20 +364,17 @@ export function buildDatasetExportBreadcrumbs(
 ): Breadcrumb[] {
   const datasetPath = buildDatasetPath(datasetsResponse);
   const datasetTitle = getDatasetTitle(datasetsResponse);
-  return [
-    { path: "/datasets", text: "Datasets" },
-    { path: datasetPath, text: datasetTitle },
-  ];
+  return [{ path: datasetPath, text: datasetTitle }];
 }
 
 /**
- * Build props for dataset export BackPageHero component.
+ * Build props for dataset export ExploreBackPageHero component.
  * @param datasetsResponse  - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export function buildDatasetExportHero(
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
       ...buildDatasetExportBreadcrumbs(datasetsResponse),
@@ -361,15 +386,15 @@ export function buildDatasetExportHero(
 }
 
 /**
- * Returns breadcrumbs and title for dataset export method Hero component.
+ * Returns breadcrumbs and title for dataset export method ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
  * @param title - Short export method description (e.g. Request File Manifest).
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getDatasetExportMethodHero(
   datasetsResponse: DatasetsResponse,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   const datasetPath = buildDatasetPath(datasetsResponse);
   return {
     breadcrumbs: [
@@ -382,25 +407,25 @@ function getDatasetExportMethodHero(
 }
 
 /**
- * Build props for dataset manifest download BackPageHero component.
+ * Build props for dataset manifest download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroManifestDownload = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = "File Manifest";
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
 
 /**
- * Build props for dataset manifest download BackPageHero component.
+ * Build props for dataset manifest download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroTerraExport = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = "Analyze in Terra";
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
@@ -461,13 +486,13 @@ export const buildDatasetExportMethodTerra = (
 };
 
 /**
- * Build props for dataset curl download BackPageHero component.
+ * Build props for dataset curl download ExploreBackPageHero component.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportMethodHeroCurlCommand = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   const title = 'Download Selected Data Using "curl"';
   return getDatasetExportMethodHero(datasetsResponse, title);
 };
@@ -550,16 +575,15 @@ export const buildDatasetExportToPlatform = (
 };
 
 /**
- * Build props for dataset ExportToPlatform BackPageHero component.
+ * Build props for dataset ExportToPlatform ExploreBackPageHero component.
  * @param title - Title of the export method.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetExportToPlatformHero = (
   title: string
 ): ((
-  response: DatasetsResponse,
-  viewContext: ViewContext<unknown>
-) => React.ComponentProps<typeof C.BackPageHero>) => {
+  response: DatasetsResponse
+) => React.ComponentProps<typeof C.ExploreBackPageHero>) => {
   return (response: DatasetsResponse) => {
     return getDatasetExportMethodHero(response, title);
   };
@@ -592,13 +616,13 @@ export const buildDatasetExportToPlatformMethod = ({
 };
 
 /**
- * Build props for BackPageHero component from the given datasets response.
+ * Build props for ExploreBackPageHero component from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildDatasetHero = (
   datasetsResponse: DatasetsResponse
-): React.ComponentProps<typeof C.BackPageHero> => {
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   return {
     actions: getDatasetRequestAccess(datasetsResponse),
     breadcrumbs: getDatasetBreadcrumbs(datasetsResponse),
@@ -759,57 +783,36 @@ export const buildExportCurrentQuery = (
 };
 
 /**
- * Build props for export BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export function buildExportHero(
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> {
-  const { exploreState } = viewContext;
-  const { tabValue } = exploreState || {};
+export function buildExportHero(): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> {
   return {
-    breadcrumbs: [
-      { path: `/${tabValue}`, text: "Explore" },
-      { path: "", text: "Export Selected Data" },
-    ],
+    breadcrumbs: [{ path: "", text: "Export Selected Data" }],
     title: "Choose Export Method",
   };
 }
 
 /**
- * Build props for manifest download BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for manifest download ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroManifestDownload = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Request File Manifest";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroManifestDownload = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Request File Manifest");
 };
 
 /**
- * Build props for export to terra BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export to terra ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroTerra = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, "Export to Terra");
+export const buildExportMethodHeroTerra = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Export to Terra");
 };
 
 /**
@@ -905,20 +908,13 @@ export const buildExportMethodBulkDownload = (
 };
 
 /**
- * Build props for download curl command BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for download curl command ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroCurlCommand = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = 'Download Selected Data Using "curl"';
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroCurlCommand = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero('Download Selected Data Using "curl"');
 };
 
 /**
@@ -976,22 +972,14 @@ export const buildExportToPlatform = (
 };
 
 /**
- * Build props for ExportToPlatform BackPageHero component.
+ * Build props for ExportToPlatform ExploreBackPageHero component.
  * @param title - Title of the export method.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns view builder returning props for the ExploreBackPageHero component.
  */
 export const buildExportToPlatformHero = (
   title: string
-): ((
-  _: unknown,
-  viewContext: ViewContext<unknown>
-) => React.ComponentProps<typeof C.BackPageHero>) => {
-  return (_, viewContext) => {
-    const {
-      exploreState: { tabValue },
-    } = viewContext;
-    return getExportMethodHero(tabValue, title);
-  };
+): (() => React.ComponentProps<typeof C.ExploreBackPageHero>) => {
+  return () => getExportMethodHero(title);
 };
 
 /**
@@ -1264,6 +1252,21 @@ function getBioSampleIdentityChips(
 }
 
 /**
+ * Returns the dataset access status chip's color and label ("Access Granted" or "Access Required") from the given
+ * datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns dataset access status chip props.
+ */
+function getDatasetAccessChipProps(
+  datasetsResponse: DatasetsResponse
+): AccessibilityBadgeProps["badgeProps"] {
+  return {
+    color: getDatasetAccessColor(datasetsResponse),
+    label: `Access ${getDatasetAccessStatus(datasetsResponse)}`,
+  };
+}
+
+/**
  * Returns the dataset access chip color (success when access is granted, otherwise warning) from the given datasets
  * response.
  * @param datasetsResponse - Response model return from datasets API.
@@ -1271,10 +1274,10 @@ function getBioSampleIdentityChips(
  */
 function getDatasetAccessColor(
   datasetsResponse: DatasetsResponse
-): MChipProps["color"] {
+): StatusChipColor {
   return isDatasetAccessible(datasetsResponse)
-    ? CHIP_PROPS.COLOR.SUCCESS
-    : CHIP_PROPS.COLOR.WARNING;
+    ? STATUS_CHIP_PROPS.COLOR.SUCCESS
+    : STATUS_CHIP_PROPS.COLOR.WARNING;
 }
 
 /**
@@ -1287,17 +1290,14 @@ function getDatasetAccessStatus(datasetsResponse: DatasetsResponse): string {
 }
 
 /**
- * Returns dataset related breadcrumbs.
+ * Returns dataset related breadcrumbs, following the "Explore" breadcrumb.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns dataset breadcrumbs.
  */
 export function getDatasetBreadcrumbs(
   datasetsResponse: DatasetsResponse
 ): Breadcrumb[] {
-  return [
-    { path: "/datasets", text: "Datasets" },
-    { path: "", text: getDatasetTitle(datasetsResponse) },
-  ];
+  return [{ path: "", text: getDatasetTitle(datasetsResponse) }];
 }
 
 /**
@@ -1320,6 +1320,47 @@ function getDatasetCallToAction(
     };
   }
   // Otherwise, display nothing.
+}
+
+/**
+ * Returns the tables that Azul omits from, or reduces in, the dataset's verbatim PFB manifest.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns the dataset's non-verbatim tables, excluding the tables Azul reports for every dataset.
+ */
+export function getDatasetExportOmittedTables(
+  datasetsResponse: DatasetsResponse
+): string[] {
+  return datasetsResponse.datasets[0]._non_verbatim_tables.filter(
+    (table) => !IGNORED_NON_VERBATIM_TABLES.includes(table)
+  );
+}
+
+/**
+ * Returns the export omitted tables warning text: tables prefixed `anvil_` are exported with only the rows associated
+ * with a biosample, and the other tables are left out. Each of those sentences is included only when it lists a table.
+ * @param tables - Tables that are too large to export in full.
+ * @returns the warning text.
+ */
+export function getDatasetExportOmittedTablesMessage(tables: string[]): string {
+  const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
+  const reducedTables = tables.filter((table) =>
+    table.startsWith(ANVIL_TABLE_PREFIX)
+  );
+  const excludedTables = tables.filter(
+    (table) => !table.startsWith(ANVIL_TABLE_PREFIX)
+  );
+  const sentences = [
+    "Some of this dataset's tables are too large to export in full.",
+  ];
+  if (reducedTables.length > 0) {
+    sentences.push(
+      `${listFormat.format(reducedTables)} will contain only rows associated with a biosample.`
+    );
+  }
+  if (excludedTables.length > 0) {
+    sentences.push(`${listFormat.format(excludedTables)} will be left out.`);
+  }
+  return sentences.join(" ");
 }
 
 /**
@@ -1355,20 +1396,6 @@ function getDatasetRequestAccess(
   if (isAccessGranted) return null;
   // Display request access button if user is not authorized to access the dataset.
   return RequestAccess({ datasetsResponse });
-}
-
-/**
- * Returns StatusBadge component props from the given datasets response.
- * @param datasetsResponse - Response model return from datasets API.
- * @returns StatusBadge component props.
- */
-function getDatasetStatusBadge(
-  datasetsResponse: DatasetsResponse
-): Partial<MChipProps> {
-  return {
-    color: getDatasetAccessColor(datasetsResponse),
-    label: `Access ${getDatasetAccessStatus(datasetsResponse)}`,
-  };
 }
 
 /**
@@ -1520,18 +1547,15 @@ function getExportMethodAccessibility(
 }
 
 /**
- * Returns breadcrumbs and title for export method Hero component.
- * @param explorePath - Explore path.
+ * Returns breadcrumbs and title for export method ExploreBackPageHero component.
  * @param title - Export method title.
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getExportMethodHero(
-  explorePath: string,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
-      { path: `/${explorePath}`, text: "Explore" },
       { path: "/export", text: "Export Selected Data" },
       { path: "", text: title },
     ],
@@ -1933,6 +1957,20 @@ export const renderDatasetExport = (
 ): React.ComponentProps<typeof C.ConditionalComponent> => {
   return {
     isIn: isDatasetAccessible(datasetsResponse),
+  };
+};
+
+/**
+ * Renders the dataset export omitted tables warning component when the dataset's verbatim PFB manifest omits or
+ * reduces any tables.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the ConditionalComponent component.
+ */
+export const renderDatasetExportOmittedTablesWarning = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.ConditionalComponent> => {
+  return {
+    isIn: getDatasetExportOmittedTables(datasetsResponse).length > 0,
   };
 };
 

@@ -154,10 +154,13 @@ def export_data(
 
     # File downloads
     print("Exporting file downloads data...")
-    file_downloads = data.get("file_downloads", 0)
+    file_downloads = data["file_downloads"]
     with (output_dir / "file_downloads.json").open("w") as f:
         json.dump({"total": file_downloads}, f, indent=2)
-    print(f"  Wrote file_downloads.json (total: {file_downloads})")
+    print(
+        f"  Wrote file_downloads.json (total: "
+        f"{'turned off' if file_downloads is None else file_downloads})"
+    )
 
     # Access requests
     print("Exporting access requests data...")
@@ -168,10 +171,13 @@ def export_data(
 
     # File download events (GA4 enhanced measurement)
     print("Exporting file download events data...")
-    file_download_events = data.get("file_download_events", 0)
+    file_download_events = data["file_download_events"]
     with (output_dir / "file_download_events.json").open("w") as f:
         json.dump({"total": file_download_events}, f, indent=2)
-    print(f"  Wrote file_download_events.json (total: {file_download_events})")
+    print(
+        f"  Wrote file_download_events.json (total: "
+        f"{'turned off' if file_download_events is None else file_download_events})"
+    )
 
     # Search queries
     print("Exporting search queries data...")

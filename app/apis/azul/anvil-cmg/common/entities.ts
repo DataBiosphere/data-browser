@@ -43,6 +43,7 @@ export interface BioSampleEntityResponse {
  * Model of core dataset value returned from the /index/datasets API endpoint.
  */
 export interface DatasetEntity {
+  _non_verbatim_tables: string[];
   accessible: boolean;
   consent_group: (string | null)[];
   dataset_id: string;
