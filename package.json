@@ -52,7 +52,7 @@
     "csv-parse": "^7.0.2",
     "gray-matter": "^4",
     "ky": "^1.10.0",
-    "next": "^16.4.5",
+    "next": "^16.5.0",
     "next-mdx-remote": "^6",
     "next-sitemap": "^4.2.3",
     "react": "^19",
