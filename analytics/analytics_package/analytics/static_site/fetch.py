@@ -19,6 +19,8 @@ from ..entities import (
     METRIC_EVENT_COUNT,
     METRIC_PAGE_VIEWS,
     METRIC_SESSIONS,
+    SYNTHETIC_DIMENSION_CLICKED_LINK,
+    SYNTHETIC_METRIC_CLICKS,
 )
 
 METRIC_ENGAGEMENT_RATE = {
@@ -240,6 +242,35 @@ def get_file_download_events(params):
         return 0
 
     return int(df[METRIC_EVENT_COUNT["alias"]].sum())
+
+
+def _outbound_link_totals_df(analytics_params, ignore_index=False):
+    """Fetch outbound link clicks summed per link across source pages."""
+    df = (
+        elements.get_outbound_links_df(analytics_params)
+        .groupby(SYNTHETIC_DIMENSION_CLICKED_LINK["alias"])[
+            [SYNTHETIC_METRIC_CLICKS["alias"]]
+        ]
+        .sum()
+    )
+    return df.reset_index() if ignore_index else df
+
+
+def get_outbound_link_totals_change(
+    params, start_current, end_current, start_prior, end_prior
+):
+    """Fetch clicks per link clicked this month, with the change from the prior month."""
+    df = elements.get_one_period_change_df(
+        _outbound_link_totals_df,
+        [SYNTHETIC_METRIC_CLICKS],
+        params,
+        start_current,
+        end_current,
+        start_prior,
+        end_prior,
+        sort_results=[SYNTHETIC_METRIC_CLICKS],
+    )
+    return df.loc[df[SYNTHETIC_METRIC_CLICKS["alias"]] > 0]
 
 
 def get_search_queries(params, search_path="/search"):
@@ -502,7 +533,7 @@ def fetch_data(
             print(f"  Filtered {n_suspicious} suspicious page path(s)")
 
     with _fetching("outbound links"):
-        df_outbound = elements.get_outbound_links_change(
+        df_outbound = get_outbound_link_totals_change(
             params,
             start_date_current,
             end_date_current,

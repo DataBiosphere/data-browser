@@ -659,7 +659,7 @@
                     const current = e.current || 0;
                     const prior = e.prior || 0;
                     html += statCard(formatNumber(current), card.label, {
-                        change: pctChange(current, prior) ?? 0,
+                        change: pctChange(current, prior),
                         gridClass: 'fui-grid-item-6',
                     });
                 }

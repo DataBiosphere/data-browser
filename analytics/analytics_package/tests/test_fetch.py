@@ -33,7 +33,7 @@ CLICK_REGEX = r"integrated-object"
 QUERIES = [
     ("elements.get_page_views_over_time_df", "monthly traffic"),
     ("elements.get_page_views_change", "pageviews"),
-    ("elements.get_outbound_links_change", "outbound links"),
+    ("get_outbound_link_totals_change", "outbound links"),
     ("elements.get_index_filter_selected_change", "filter selections"),
     ("get_data_df_from_fields", "sessions and engagement"),
     ("get_file_downloads", "file downloads"),
@@ -66,7 +66,7 @@ def _stubs():
     return {
         "elements.get_page_views_over_time_df": mock.Mock(return_value="TRAFFIC"),
         "elements.get_page_views_change": mock.Mock(return_value=None),
-        "elements.get_outbound_links_change": mock.Mock(return_value="OUTBOUND"),
+        "get_outbound_link_totals_change": mock.Mock(return_value="OUTBOUND"),
         "elements.get_index_filter_selected_change": mock.Mock(return_value="FILTERS"),
         "get_data_df_from_fields": mock.Mock(return_value=SESSIONS_DF),
         "get_file_downloads": mock.Mock(return_value=5),
@@ -221,6 +221,40 @@ class TestEventDetailTable(unittest.TestCase):
                 }
             ],
         )
+
+
+class TestOutboundLinkTotals(unittest.TestCase):
+    def test_sums_clicks_per_link_across_pages_before_the_change(self):
+        link = fetch.SYNTHETIC_DIMENSION_CLICKED_LINK["alias"]
+        clicks = fetch.SYNTHETIC_METRIC_CLICKS["alias"]
+        clicks_change = fetch.SYNTHETIC_METRIC_CLICKS["change_alias"]
+        rows_by_start_date = {
+            "2026-08-01": [
+                ("/p1", "https://a.org", 3),
+                ("/p2", "https://a.org", 2),
+                ("/p1", "https://b.org", 9),
+            ],
+            # c.org is clicked only in the prior month, so it is left out.
+            "2026-07-01": [("/p1", "https://a.org", 4), ("/p1", "https://c.org", 6)],
+        }
+
+        def outbound_links_df(analytics_params):
+            return pd.DataFrame(
+                rows_by_start_date[analytics_params["start_date"]],
+                columns=[PAGE, link, clicks],
+            )
+
+        with mock.patch.object(
+            fetch.elements, "get_outbound_links_df", side_effect=outbound_links_df
+        ):
+            # July and August both have 31 days, so the change is not rescaled.
+            df = fetch.get_outbound_link_totals_change(
+                {}, "2026-08-01", "2026-08-31", "2026-07-01", "2026-07-31"
+            )
+        # Ranked by clicks, not by link, which is the order groupby leaves.
+        self.assertEqual(df[link].tolist(), ["https://b.org", "https://a.org"])
+        self.assertEqual(df[clicks].tolist(), [9, 5])
+        self.assertAlmostEqual(df[clicks_change].iloc[1], 0.25)
 
 
 if __name__ == "__main__":
