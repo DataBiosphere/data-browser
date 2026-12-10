@@ -1,38 +1,23 @@
-import { test } from "@playwright/test";
-import { testUrl } from "../testFunctions";
-import { ANVIL_TABS, ANVIL_TAB_LIST } from "./anvil-tabs";
+import { expect, test } from "@playwright/test";
+import { getTab } from "../features/common/locators";
+import { ANVIL_TAB_LIST } from "./anvil-tabs";
 
-test("Expect the activities tab to appear as selected when the corresponding url is accessed", async ({
-  page,
-}) => {
-  const tab = ANVIL_TABS.ACTIVITIES;
-  await testUrl(page, tab, ANVIL_TAB_LIST);
-});
-
-test("Expect the datasets tab to appear as selected when the corresponding url is accessed", async ({
-  page,
-}) => {
-  const tab = ANVIL_TABS.DATASETS;
-  await testUrl(page, tab, ANVIL_TAB_LIST);
-});
-
-test("Expect the files tab to appear as selected when the corresponding url is accessed", async ({
-  page,
-}) => {
-  const tab = ANVIL_TABS.FILES;
-  await testUrl(page, tab, ANVIL_TAB_LIST);
-});
-
-test("Expect the donors tab to appear as selected when the corresponding url is accessed", async ({
-  page,
-}) => {
-  const tab = ANVIL_TABS.DONORS;
-  await testUrl(page, tab, ANVIL_TAB_LIST);
-});
-
-test("Expect the biosamples tab to appear as selected when the corresponding url is accessed", async ({
-  page,
-}) => {
-  const tab = ANVIL_TABS.BIOSAMPLES;
-  await testUrl(page, tab, ANVIL_TAB_LIST);
+test.describe("AnVIL tab urls", () => {
+  for (const tab of ANVIL_TAB_LIST) {
+    test(`selects the ${tab.tabName} tab when its url is loaded`, async ({
+      page,
+    }) => {
+      await page.goto(tab.url);
+      await expect(getTab(page, tab.tabName)).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+      for (const otherTab of ANVIL_TAB_LIST.filter((t) => t !== tab)) {
+        await expect(getTab(page, otherTab.tabName)).toHaveAttribute(
+          "aria-selected",
+          "false"
+        );
+      }
+    });
+  }
 });

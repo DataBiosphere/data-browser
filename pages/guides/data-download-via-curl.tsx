@@ -6,13 +6,8 @@ import { JSX } from "react";
 import { Content } from "../../app/components/Layout/components/Content/content";
 import { MDX_COMPONENTS } from "../../app/content/common/constants";
 import { getContentStaticProps } from "../../app/content/common/contentPages";
-import {
-  ABOUT_ANVIL_EXPLORER,
-  DATA_DOWNLOAD_OPTIONS,
-  DATA_DOWNLOAD_VIA_CURL,
-  INDIVIDUAL_FILE_DOWNLOAD,
-  TSV_FILE_MANIFEST_DOWNLOAD,
-} from "../../site-config/anvil-cmg/dev/layout/navigationItem";
+import { DATA_DOWNLOAD_VIA_CURL } from "../../site-config/anvil-cmg/dev/layout/navigationItem";
+import { getGuidesNavigation } from "../../site-config/anvil-cmg/dev/layout/utils";
 const slug = ["guides", "data-download-via-curl"];
 
 export const getStaticProps: GetStaticProps = async () => {
@@ -31,15 +26,7 @@ const Page = ({
         </Content>
       }
       navigation={
-        <Nav
-          navigation={[
-            ABOUT_ANVIL_EXPLORER,
-            DATA_DOWNLOAD_OPTIONS,
-            TSV_FILE_MANIFEST_DOWNLOAD,
-            { active: true, ...DATA_DOWNLOAD_VIA_CURL },
-            INDIVIDUAL_FILE_DOWNLOAD,
-          ]}
-        />
+        <Nav navigation={getGuidesNavigation(DATA_DOWNLOAD_VIA_CURL)} />
       }
       layoutStyle={layoutStyle ?? undefined}
     />

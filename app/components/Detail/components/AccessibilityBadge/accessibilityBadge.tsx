@@ -1,10 +1,22 @@
-import { AccessibilityBadgeProps } from "@databiosphere/findable-ui/lib/components/Detail/components/AccessibilityBadge/accessibilityBadge";
-import { JSX } from "react";
-import { AccessibilityBadge as Badge } from "./accessibilityBadge.styles";
+import { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
+import { Fade } from "@mui/material";
+import type { JSX } from "react";
+import type { AccessibilityBadgeProps } from "./types";
 
+/**
+ * Status chip for the entity's accessibility, inside a fade transition.
+ * @param props - Component props.
+ * @param props.badgeProps - The status chip's color and label.
+ * @param props.fadeProps - Props for the fade.
+ * @returns The accessibility badge.
+ */
 export const AccessibilityBadge = ({
   badgeProps,
   fadeProps,
 }: AccessibilityBadgeProps): JSX.Element => {
-  return <Badge badgeProps={badgeProps} fadeProps={fadeProps} />;
+  return (
+    <Fade {...fadeProps}>
+      <StatusChip {...badgeProps} />
+    </Fade>
+  );
 };

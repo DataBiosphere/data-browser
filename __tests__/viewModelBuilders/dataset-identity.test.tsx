@@ -1,7 +1,10 @@
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 import type { DatasetEntity } from "../../app/apis/azul/anvil-cmg/common/entities";
 import type { DatasetsResponse } from "../../app/apis/azul/anvil-cmg/common/responses";
-import { buildDatasetIdentity } from "../../app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
+import {
+  buildDatasetAccessibilityBadge,
+  buildDatasetIdentity,
+} from "../../app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
 import { getChipLabels } from "./utils/identityCell";
 
 const DATASET_ID = "test-dataset-id";
@@ -69,8 +72,8 @@ describe("buildDatasetIdentity", () => {
   });
 
   it.each([
-    [true, CHIP_PROPS.COLOR.SUCCESS, "access Granted"],
-    [false, CHIP_PROPS.COLOR.WARNING, "access Required"],
+    [true, STATUS_CHIP_PROPS.COLOR.SUCCESS, "access Granted"],
+    [false, STATUS_CHIP_PROPS.COLOR.WARNING, "access Required"],
   ])(
     "renders the access chip when accessible is %s",
     (accessible, color, label) => {
@@ -104,6 +107,22 @@ describe("buildDatasetIdentity", () => {
         "access Granted",
         "identifier phs000693",
       ]);
+    }
+  );
+});
+
+describe("buildDatasetAccessibilityBadge", () => {
+  it.each([
+    [true, STATUS_CHIP_PROPS.COLOR.SUCCESS, "Access Granted"],
+    [false, STATUS_CHIP_PROPS.COLOR.WARNING, "Access Required"],
+  ])(
+    "builds the access status chip when accessible is %s",
+    (accessible, color, label) => {
+      const response = createMockDatasetsResponse({ accessible });
+      expect(buildDatasetAccessibilityBadge(response).badgeProps).toEqual({
+        color,
+        label,
+      });
     }
   );
 });

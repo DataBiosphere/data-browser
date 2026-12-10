@@ -1,6 +1,7 @@
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
-import { Stack, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import type { JSX } from "react";
+import { StyledStack } from "../../../common/stack.styles";
 
 /**
  * Returns section title and description for exporting dataset files and metadata.
@@ -8,7 +9,7 @@ import type { JSX } from "react";
  */
 export const ExportSection = (): JSX.Element => {
   return (
-    <Stack gap={1}>
+    <StyledStack gap={1}>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}
@@ -19,6 +20,6 @@ export const ExportSection = (): JSX.Element => {
         Send this dataset&apos;s files and metadata to a supported cloud
         workspace for analysis.
       </Typography>
-    </Stack>
+    </StyledStack>
   );
 };
