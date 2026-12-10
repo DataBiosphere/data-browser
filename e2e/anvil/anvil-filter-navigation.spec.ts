@@ -1,6 +1,7 @@
 import { expect, Locator, Page, test } from "@playwright/test";
 import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
 import { closeFilterPopover } from "../features/common/filters";
+import { getFirstRowCell } from "../features/common/locators";
 
 const DATASETS_URL = "/datasets";
 
@@ -21,7 +22,7 @@ test.describe("Filter navigation persistence", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(DATASETS_URL);
     filters = page.getByTestId(TEST_IDS.FILTERS);
-    await expect(firstTableCell(page)).toBeVisible();
+    await expect(getFirstRowCell(page, 0)).toBeVisible();
   });
 
   test("filters persist through detail page navigation and appear in export Current Query", async ({
@@ -47,14 +48,20 @@ test.describe("Filter navigation persistence", () => {
     await expectFilterTagCount(filters, 2);
 
     // Navigate to a dataset detail page.
-    await firstTableCell(page).locator("a").click();
-    await expect(page).not.toHaveURL(DATASETS_URL);
+    await getFirstRowCell(page, 0).locator("a").click();
+    // Wait for the detail page's replace that adds `?list=`; going back before it lands lets it overwrite the
+    // Datasets history entry. See DataBiosphere/findable-ui#1271.
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname.startsWith(`${DATASETS_URL}/`) &&
+        url.searchParams.get("list") === "datasets"
+    );
 
     // Return back to the Datasets page.
     await page.goBack();
 
     // Confirm filters persist after returning from the detail page.
-    await expect(firstTableCell(page)).toBeVisible();
+    await expect(getFirstRowCell(page, 0)).toBeVisible();
     await expect(page).toHaveURL(/filter=/);
     expectFilterParams(page, expectedCategoryKeys);
     await expectFilterTagCount(filters, 2);
@@ -138,33 +145,19 @@ function filterRegex(filterName: string): RegExp {
 }
 
 /**
- * Return a locator for the first table cell in the first data row.
- * @param page - a Playwright page object.
- * @returns a locator for the first cell.
- */
-function firstTableCell(page: Page): Locator {
-  return page
-    .getByRole("rowgroup")
-    .nth(1)
-    .getByRole("row")
-    .first()
-    .getByRole("cell")
-    .first();
-}
-
-/**
  * Extract the display name from a filter option element.
  * Filter options render as "[name]\n[count]" — this returns the name part.
  * @param filterOption - a locator for the filter option.
  * @returns the display name of the filter option.
+ * @throws Error when the filter option has no display name.
  */
 async function getOptionName(filterOption: Locator): Promise<string> {
-  return (
-    (await filterOption.innerText())
-      .split("\n")
-      .map((s) => s.trim())
-      .find((s) => s.length > 0) ?? ""
-  );
+  const name = (await filterOption.innerText())
+    .split("\n")
+    .map((s) => s.trim())
+    .find((s) => s.length > 0);
+  if (!name) throw new Error("Filter option has no display name");
+  return name;
 }
 
 /**

@@ -1,16 +1,53 @@
-import test, { ElementHandle, expect, Page, Response } from "@playwright/test";
+import type { ElementHandle, Locator, Page, Response } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
-import { testBulkDownloadFileManifestWorkflow } from "../testFunctions";
+import { getCard } from "../features/common/locators";
+import { ANVIL_TABS } from "./anvil-tabs";
+import { TITLE_TEXT_REQUEST_FILE_MANIFEST_SELECTED_DATA } from "./common/constants";
+import { expectExportSectionsAligned } from "./common/utils";
+
+const TIMEOUT_DOWNLOAD = 10000;
+const TIMEOUT_EXPORT_REQUEST = 60000;
 
 test.describe("AnVIL Data Explorer Export", () => {
-  test("Smoke test File Manifest Request index export workflow on the Files tab", async ({
-    page,
-  }) => {
+  test("downloads a file manifest from the files tab", async ({ page }) => {
     test.setTimeout(120000);
-    const testResult = await testBulkDownloadFileManifestWorkflow(page);
-    if (!testResult) {
-      test.fail();
-    }
+    await page.goto(ANVIL_TABS.FILES.url);
+
+    const exportButton = page.getByTestId(TEST_IDS.EXPORT_BUTTON);
+    await expect(exportButton).toBeVisible();
+    await exportButton.click();
+
+    // Select the file manifest export method.
+    const card = getCard(page, TITLE_TEXT_REQUEST_FILE_MANIFEST_SELECTED_DATA);
+    await expect(card).not.toHaveClass(/Mui-disabled/);
+    await card.click();
+    await page.waitForURL((url) =>
+      url.pathname.endsWith("/export/download-manifest")
+    );
+
+    // Complete the export request form.
+    const prepareButton = page.getByRole("button", {
+      exact: true,
+      name: "Prepare Manifest",
+    });
+    await expect(prepareButton).toBeVisible();
+    await makeMinimalExportRequest(page, prepareButton);
+
+    // Click the download link and check that a download starts.
+    const downloadLink = page.getByRole("link", {
+      exact: true,
+      name: "Download Manifest",
+    });
+    await expect(downloadLink).toBeEnabled({ timeout: TIMEOUT_EXPORT_REQUEST });
+    // Without its own timeout, waitForEvent would wait for the whole test timeout.
+    const downloadPromise = page.waitForEvent("download", {
+      timeout: TIMEOUT_DOWNLOAD,
+    });
+    await downloadLink.click();
+    const download = await downloadPromise;
+    // Cancel the download; the test only needs it to start.
+    await download.cancel();
   });
 
   test("Verifies that the Selected Data Summary on the export page displays the same label and count as the summary on the BioSamples tab", async ({
@@ -64,7 +101,59 @@ test.describe("AnVIL Data Explorer Export", () => {
       await expect(summaryItem).toContainText(count, { timeout: 5000 });
     }
   });
+
+  test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
+    page,
+  }) => {
+    await page.goto("/export");
+
+    await expectExportSectionsAligned(page);
+  });
 });
+
+/**
+ * Fills the export request form with the fewest checkboxes selected, then
+ * clicks the request button: every checkbox outside the table, and only the
+ * first row's checkbox in the table.
+ * @param page - Page.
+ * @param requestButton - Button that submits the export request.
+ */
+async function makeMinimalExportRequest(
+  page: Page,
+  requestButton: Locator
+): Promise<void> {
+  await expect(requestButton).toBeEnabled();
+  await expect(page.getByRole("table")).toHaveCount(1);
+
+  // locator.all() does not wait, so wait for the checkboxes to render first.
+  const nonTableCheckboxLocator = page.locator(
+    "input[type='checkbox']:not(table input[type='checkbox'])"
+  );
+  await expect(nonTableCheckboxLocator.first()).toBeVisible();
+  const nonTableCheckboxes = await nonTableCheckboxLocator.all();
+  for (const checkbox of nonTableCheckboxes) {
+    await checkbox.click();
+    await expect(checkbox).toBeChecked();
+    await expect(checkbox).toBeEnabled();
+  }
+
+  // The table's first checkbox is "select all"; the second is the first row's.
+  const tableCheckboxLocator = page.getByRole("table").getByRole("checkbox");
+  await expect(tableCheckboxLocator.nth(1)).toBeVisible();
+  const tableCheckboxes = await tableCheckboxLocator.all();
+  const [selectAllCheckbox, firstRowCheckbox, ...otherCheckboxes] =
+    tableCheckboxes;
+  await firstRowCheckbox.click();
+  await expect(firstRowCheckbox).toBeChecked();
+  await expect(firstRowCheckbox).toBeEnabled();
+  for (const checkbox of [selectAllCheckbox, ...otherCheckboxes]) {
+    await expect(checkbox).not.toBeChecked();
+    await expect(checkbox).toBeEnabled();
+  }
+
+  await expect(requestButton).toBeEnabled();
+  await requestButton.click();
+}
 
 /**
  * Checks if the response is the index summary API.

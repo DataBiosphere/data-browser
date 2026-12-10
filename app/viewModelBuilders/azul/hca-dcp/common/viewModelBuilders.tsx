@@ -14,7 +14,6 @@ import {
   KeyValueFn,
   Value,
 } from "@databiosphere/findable-ui/lib/components/common/KeyValuePairs/keyValuePairs";
-import { STATUS_BADGE_COLOR } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 import {
   FileSummaryFacet,
   FileSummaryTerm,
@@ -28,6 +27,8 @@ import {
 } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
 import { getConfig } from "@databiosphere/findable-ui/lib/config/config";
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
+import type { StatusChipColor } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
   findFacet,
@@ -43,10 +44,7 @@ import {
   mapCategoryKeyLabel,
   sanitizeString,
 } from "@databiosphere/findable-ui/lib/viewModelBuilders/common/utils";
-import {
-  ChipProps as MChipProps,
-  FadeProps as MFadeProps,
-} from "@mui/material";
+import type { FadeProps as MFadeProps } from "@mui/material";
 import { ColumnDef } from "@tanstack/react-table";
 import { NETWORK_KEYS } from "app/components/Index/common/constants";
 import React, { ElementType, Fragment, ReactElement } from "react";
@@ -75,6 +73,7 @@ import {
 } from "../../../../apis/azul/hca-dcp/common/responses";
 import * as C from "../../../../components";
 import * as MDX from "../../../../components/common/MDXContent/hca-dcp";
+import type { AccessibilityBadgeProps } from "../../../../components/Detail/components/AccessibilityBadge/types";
 import {
   METADATA_KEY,
   NetworkKey,
@@ -915,22 +914,14 @@ export const buildExportEntityToTerra = (
 };
 
 /**
- * Build props for export BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export function buildExportHero(
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> {
-  const { exploreState } = viewContext;
-  const { tabValue } = exploreState || {};
+export function buildExportHero(): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> {
   return {
-    breadcrumbs: [
-      { path: `/${tabValue}`, text: "Explore" },
-      { path: "", text: "Export Selected Data" },
-    ],
+    breadcrumbs: [{ path: "", text: "Export Selected Data" }],
     title: "Choose Export Method",
   };
 }
@@ -955,54 +946,33 @@ export const buildExportMethodBulkDownload = (
 };
 
 /**
- * Build props for download curl command BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for download curl command ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroCurlCommand = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = 'Download Selected Data Using "curl"';
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroCurlCommand = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero('Download Selected Data Using "curl"');
 };
 
 /**
- * Build props for manifest download BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for manifest download ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroManifestDownload = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Request File Manifest";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroManifestDownload = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Request File Manifest");
 };
 
 /**
- * Build props for export to terra BackPageHero component.
- * @param _ - Unused.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * Build props for export to terra ExploreBackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
-export const buildExportMethodHeroTerra = (
-  _: unknown,
-  viewContext: ViewContext<unknown>
-): React.ComponentProps<typeof C.BackPageHero> => {
-  const title = "Export to Terra";
-  const {
-    exploreState: { tabValue },
-  } = viewContext;
-  return getExportMethodHero(tabValue, title);
+export const buildExportMethodHeroTerra = (): React.ComponentProps<
+  typeof C.ExploreBackPageHero
+> => {
+  return getExportMethodHero("Export to Terra");
 };
 
 /**
@@ -1239,18 +1209,16 @@ export function getExportSelectedDataSummary(
 }
 
 /**
- * Build props for managed access BackPageHero component from the given projects response.
+ * Build props for managed access ExploreBackPageHero component from the given projects response.
  * @param projectsResponse - Response model return from projects API.
- * @param viewContext - View context.
- * @returns model to be used as props for the BackPageHero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 export const buildMAHero = (
-  projectsResponse: ProjectsResponse,
-  viewContext: ViewContext<ProjectsResponse>
-): React.ComponentProps<typeof C.BackPageHero> => {
+  projectsResponse: ProjectsResponse
+): React.ComponentProps<typeof C.ExploreBackPageHero> => {
   return {
     actions: getProjectCallToAction(projectsResponse),
-    breadcrumbs: getProjectBreadcrumbs(projectsResponse, viewContext),
+    breadcrumbs: getProjectBreadcrumbs(projectsResponse),
     title: processEntityValue(projectsResponse.projects, "projectTitle"),
   };
 };
@@ -1302,21 +1270,16 @@ export const buildManifestDownloadEntity = (
 };
 
 /**
- * Build dataset StatusBadge component from the given entity response.
+ * Build props for the project access StatusChip component ("Granted" or "Required") from the given entity response.
  * @param projectsResponse - Response model return from the entity response API.
- * @returns model to be used as props for the StatusBadge component.
+ * @returns model to be used as props for the StatusChip component.
  */
 export const buildProjectAccess = (
   projectsResponse: ProjectsResponse
-): React.ComponentProps<typeof C.StatusBadge> => {
-  const isAccessGranted = isProjectAccessible(projectsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Granted" : "Required";
+): React.ComponentProps<typeof C.StatusChip> => {
   return {
-    color,
-    label,
+    color: getProjectAccessColor(projectsResponse),
+    label: getProjectAccessStatus(projectsResponse),
   };
 };
 
@@ -1328,7 +1291,7 @@ export const buildProjectAccess = (
 export function buildProjectAccessibilityBadge(
   projectResponse: ProjectsResponse
 ): React.ComponentProps<typeof C.AccessibilityBadge> {
-  const badgeProps = getProjectStatusBadge(projectResponse);
+  const badgeProps = getProjectAccessChipProps(projectResponse);
   const fadeProps = getAccessibleTransition(projectResponse);
   return {
     badgeProps,
@@ -1799,18 +1762,15 @@ function getExportMethodAccessibility(
 }
 
 /**
- * Returns breadcrumbs and title for export method Hero component.
- * @param explorePath - Explore path.
+ * Returns breadcrumbs and title for export method ExploreBackPageHero component.
  * @param title - Export method title.
- * @returns model to be used as props for the Hero component.
+ * @returns model to be used as props for the ExploreBackPageHero component.
  */
 function getExportMethodHero(
-  explorePath: string,
   title: string
-): React.ComponentProps<typeof C.BackPageHero> {
+): React.ComponentProps<typeof C.ExploreBackPageHero> {
   return {
     breadcrumbs: [
-      { path: `/${explorePath}`, text: "Explore" },
       { path: "/export", text: "Export Selected Data" },
       { path: "", text: title },
     ],
@@ -2090,6 +2050,44 @@ function getNTagCellProps(
 }
 
 /**
+ * Returns the project access status chip's color and label ("Access Granted" or "Access Required") from the given
+ * projects response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access status chip props.
+ */
+function getProjectAccessChipProps(
+  projectsResponse: ProjectsResponse
+): AccessibilityBadgeProps["badgeProps"] {
+  return {
+    color: getProjectAccessColor(projectsResponse),
+    label: `Access ${getProjectAccessStatus(projectsResponse)}`,
+  };
+}
+
+/**
+ * Returns the project access chip color (success when access is granted, otherwise warning) from the given projects
+ * response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access chip color.
+ */
+function getProjectAccessColor(
+  projectsResponse: ProjectsResponse
+): StatusChipColor {
+  return isProjectAccessible(projectsResponse)
+    ? STATUS_CHIP_PROPS.COLOR.SUCCESS
+    : STATUS_CHIP_PROPS.COLOR.WARNING;
+}
+
+/**
+ * Returns the project access status ("Granted" or "Required") from the given projects response.
+ * @param projectsResponse - Response model return from the entity response API.
+ * @returns project access status.
+ */
+function getProjectAccessStatus(projectsResponse: ProjectsResponse): string {
+  return isProjectAccessible(projectsResponse) ? "Granted" : "Required";
+}
+
+/**
  * Returns project last modified date from the projects API response.
  * @param projectsResponse - Response model return from projects API.
  * @returns project last modified date.
@@ -2109,27 +2107,18 @@ export function getProjectAggregateLastModifiedDate(
 }
 
 /**
- * Returns project related breadcrumbs.
+ * Returns project related breadcrumbs, following the "Explore" breadcrumb.
  * @param projectsResponse - Response model return from projects API.
- * @param viewContext - View context.
  * @returns project breadcrumbs.
  */
 export function getProjectBreadcrumbs(
-  projectsResponse: ProjectsResponse,
-  viewContext?: ViewContext<ProjectsResponse>
+  projectsResponse: ProjectsResponse
 ): Breadcrumb[] {
-  const { exploreState } = viewContext || {};
-  const { tabValue } = exploreState || {};
-  const firstCrumb = { path: `/${tabValue}`, text: "Explore" };
   const projectTitle = processEntityValue(
     projectsResponse.projects,
     "projectTitle"
   );
-  const breadcrumbs = [firstCrumb];
-  if (projectTitle) {
-    breadcrumbs.push({ path: "", text: projectTitle });
-  }
-  return breadcrumbs;
+  return projectTitle ? [{ path: "", text: projectTitle }] : [];
 }
 
 /**
@@ -2203,25 +2192,6 @@ export function getProjectResponse(
   projectsResponse: ProjectsResponse
 ): ProjectResponse {
   return projectsResponse.projects[0];
-}
-
-/**
- * Returns StatusBadge component props from the given projects response.
- * @param projectsResponse - Response model return from the entity response API.
- * @returns StatusBadge component props.
- */
-function getProjectStatusBadge(
-  projectsResponse: ProjectsResponse
-): Partial<MChipProps> {
-  const isAccessGranted = isProjectAccessible(projectsResponse);
-  const color = isAccessGranted
-    ? STATUS_BADGE_COLOR.SUCCESS
-    : STATUS_BADGE_COLOR.WARNING;
-  const label = isAccessGranted ? "Access Granted" : "Access Required";
-  return {
-    color,
-    label,
-  };
 }
 
 /**

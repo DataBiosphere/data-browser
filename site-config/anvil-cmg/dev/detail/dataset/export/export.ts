@@ -12,14 +12,21 @@ import * as V from "../../../../../../app/viewModelBuilders/azul/anvil-cmg/commo
 import { EXPORT_METHODS, EXPORTS } from "../../../export/constants";
 import { sideColumn as exportSideColumn } from "../../../export/exportSideColumn";
 import { ROUTES } from "../../../export/routes";
+import { DATASET_ACCESSIBILITY_BADGE } from "../top";
 
 /**
- * Badge indicating dataset accessibility.
+ * Warning listing the tables that exports using the verbatim PFB manifest omit or reduce; rendered when there are any.
  */
-const DATASET_ACCESSIBILITY_BADGE = {
-  component: C.AccessibilityBadge,
-  viewBuilder: V.buildDatasetAccessibilityBadge,
-} as ComponentConfig<typeof C.AccessibilityBadge>;
+const DATASET_EXPORT_OMITTED_TABLES_WARNING = {
+  children: [
+    {
+      component: MDX.Alert,
+      viewBuilder: V.buildAlertDatasetExportOmittedTablesWarning,
+    } as ComponentConfig<typeof MDX.Alert, DatasetsResponse>,
+  ],
+  component: C.ConditionalComponent,
+  viewBuilder: V.renderDatasetExportOmittedTablesWarning,
+} as ComponentConfig<typeof C.ConditionalComponent, DatasetsResponse>;
 
 /**
  * Dataset export configuration.
@@ -74,9 +81,9 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportMethodHeroCurlCommand,
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
     {
@@ -106,6 +113,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: C.ExportToTerra,
                   viewBuilder: V.buildDatasetTerraExport,
@@ -124,9 +132,9 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportMethodHeroTerraExport,
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
     {
@@ -156,6 +164,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(
@@ -176,11 +185,11 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportToPlatformHero(
             EXPORTS.BIO_DATA_CATALYST.title
           ),
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
     {
@@ -210,6 +219,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(EXPORTS.CAVATICA),
@@ -228,11 +238,11 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportToPlatformHero(
             EXPORTS.CAVATICA.title
           ),
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
     {
@@ -262,6 +272,7 @@ export const exportConfig: ExportConfig = {
           children: [
             {
               children: [
+                DATASET_EXPORT_OMITTED_TABLES_WARNING,
                 {
                   component: ExportToPlatform,
                   viewBuilder: V.buildDatasetExportToPlatform(
@@ -282,11 +293,11 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportToPlatformHero(
             EXPORTS.CANCER_GENOMICS_CLOUD.title
           ),
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
     {
@@ -337,9 +348,9 @@ export const exportConfig: ExportConfig = {
       top: [
         {
           children: [DATASET_ACCESSIBILITY_BADGE],
-          component: C.BackPageHero,
+          component: C.ExploreBackPageHero,
           viewBuilder: V.buildDatasetExportMethodHeroManifestDownload,
-        } as ComponentConfig<typeof C.BackPageHero>,
+        } as ComponentConfig<typeof C.ExploreBackPageHero>,
       ],
     },
   ],
@@ -440,8 +451,8 @@ export const exportConfig: ExportConfig = {
   top: [
     {
       children: [DATASET_ACCESSIBILITY_BADGE],
-      component: C.BackPageHero,
+      component: C.ExploreBackPageHero,
       viewBuilder: V.buildDatasetExportHero,
-    } as ComponentConfig<typeof C.BackPageHero, DatasetsResponse>,
+    } as ComponentConfig<typeof C.ExploreBackPageHero, DatasetsResponse>,
   ],
 };

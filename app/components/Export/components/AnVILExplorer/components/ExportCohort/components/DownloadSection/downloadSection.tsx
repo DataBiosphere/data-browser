@@ -1,8 +1,9 @@
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
-import { Stack, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import type { JSX } from "react";
 import { hasNRESConsentGroup } from "../../../../../../../../viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
-import { Props } from "./types";
+import { StyledStack } from "../../../common/stack.styles";
+import type { Props } from "./types";
 
 /**
  * Returns section title and description for downloading cohort files and metadata.
@@ -13,7 +14,7 @@ import { Props } from "./types";
 export const DownloadSection = ({ viewContext }: Props): JSX.Element => {
   const isNRES = hasNRESConsentGroup(viewContext.fileManifestState);
   return (
-    <Stack gap={1}>
+    <StyledStack gap={1}>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}
@@ -39,6 +40,6 @@ export const DownloadSection = ({ viewContext }: Props): JSX.Element => {
           </span>
         )}
       </Typography>
-    </Stack>
+    </StyledStack>
   );
 };

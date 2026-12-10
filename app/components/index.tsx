@@ -33,11 +33,9 @@ export { Sections } from "@databiosphere/findable-ui/lib/components/common/Secti
 export { Divider } from "@databiosphere/findable-ui/lib/components/common/Stack/components/Divider/divider";
 export { Stack } from "@databiosphere/findable-ui/lib/components/common/Stack/stack";
 export { StaticImage } from "@databiosphere/findable-ui/lib/components/common/StaticImage/staticImage";
-export { StatusBadge } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 export { TagWarning } from "@databiosphere/findable-ui/lib/components/common/Tag/tag.styles";
 export { TypographyWordBreak } from "@databiosphere/findable-ui/lib/components/common/Typography/TypographyWordBreak/TypographyWordBreak";
 export { ConditionalComponent } from "@databiosphere/findable-ui/lib/components/ComponentCreator/components/ConditionalComponent/conditionalComponent";
-export { AccessibilityBadge as DXAccessibilityBadge } from "@databiosphere/findable-ui/lib/components/Detail/components/AccessibilityBadge/accessibilityBadge";
 export { DetailViewTable } from "@databiosphere/findable-ui/lib/components/Detail/components/DetailViewTable/detailViewTable";
 export { DownloadCurlCommandForm } from "@databiosphere/findable-ui/lib/components/Export/components/DownloadCurlCommand/components/DownloadCurlCommandForm/downloadCurlCommandForm";
 export { DownloadCurlCommand } from "@databiosphere/findable-ui/lib/components/Export/components/DownloadCurlCommand/downloadCurlCommand";
@@ -77,6 +75,7 @@ export { SupplementaryLinks } from "@databiosphere/findable-ui/lib/components/Pr
 export { BasicCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/BasicCell/basicCell";
 export { IdentityCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/IdentityCell/identityCell";
 export { NTagCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/NTagCell/nTagCell";
+export { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
 export { ExportMethodView } from "@databiosphere/findable-ui/lib/views/ExportMethodView/exportMethodView";
 export { AlertTitle } from "@mui/material";
 export { Announcements } from "./common/Banner/components/Announcements/announcements";
@@ -100,6 +99,7 @@ export { BioNetworkCell } from "./Index/components/BioNetworkCell/bioNetworkCell
 export { ConsentCodesCell } from "./Index/components/ConsentCodesCell/consentCodesCell";
 export { CopyCell } from "./Index/components/CopyCell/copyCell";
 export { BackPageHeroActions } from "./Layout/components/BackPage/components/BackPageHero/components/BackPageHeroActions/backPageHeroActions";
+export { ExploreBackPageHero } from "./Layout/components/BackPage/components/ExploreBackPageHero/exploreBackPageHero";
 export { ANVILBranding } from "./Layout/components/Footer/components/Branding/components/ANVILBranding/anvilBranding";
 export { HCABranding } from "./Layout/components/Footer/components/Branding/components/HCABranding/hcaBranding";
 export { ANVILExplorer } from "./Layout/components/Header/components/Content/components/Logo/components/LogoExplorer/components/ANVILExplorer/ANVILExplorer";

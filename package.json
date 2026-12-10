@@ -1,6 +1,6 @@
 {
   "name": "explorer",
-  "version": "3.8.1",
+  "version": "3.9.0",
   "private": true,
   "scripts": {
     "dev:anvil-catalog": "./scripts/dev.sh anvil-catalog dev && ./scripts/set-version.sh dev && next dev --webpack",
@@ -25,14 +25,14 @@
     "prepare": "husky",
     "test": "jest --watch",
     "test:e2e": "playwright test",
-    "get-cellxgene-projects-hca": "esrun ./site-config/hca-dcp/ma-dev/scripts/get-cellxgene-projects.ts ",
+    "get-cellxgene-projects-hca": "tsx ./site-config/hca-dcp/ma-dev/scripts/get-cellxgene-projects.ts ",
     "test:anvil-cmg": "playwright test -c playwright_anvil.config.ts --trace retain-on-failure",
     "test:anvil-catalog": "playwright test -c playwright_anvil-catalog.config.ts --trace retain-on-failure",
-    "check-system-status:anvil-cmg": "esrun e2e/anvil/anvil-check-system-status.ts",
-    "refresh-diagnosis-terms:anvil-cmg": "esrun scripts/lookup-diagnosis-terms.ts"
+    "check-system-status:anvil-cmg": "tsx e2e/anvil/anvil-check-system-status.ts",
+    "refresh-diagnosis-terms:anvil-cmg": "tsx scripts/lookup-diagnosis-terms.ts"
   },
   "dependencies": {
-    "@databiosphere/findable-ui": "^61.0.0",
+    "@databiosphere/findable-ui": "^64.0.0",
     "@emotion/react": "^11",
     "@emotion/server": "^11",
     "@emotion/styled": "^11",
@@ -49,11 +49,9 @@
     "@tanstack/react-virtual": "^3",
     "@types/fhir": "^0.0.35",
     "copy-to-clipboard": "3",
-    "csv-parse": "^5.0.4",
+    "csv-parse": "^7.0.2",
     "gray-matter": "^4",
-    "jwt-decode": "^3.1.2",
     "ky": "^1.10.0",
-    "match-sorter": "^6.3.1",
     "next": "^16.4.5",
     "next-mdx-remote": "^6",
     "next-sitemap": "^4.2.3",
@@ -74,23 +72,20 @@
     "yup": "^1"
   },
   "devDependencies": {
-    "@babel/core": "^7.17.10",
     "@commitlint/cli": "^20.2.0",
     "@commitlint/config-conventional": "^20.2.0",
-    "@digitak/esrun": "^3.2.26",
     "@eslint-community/eslint-plugin-eslint-comments": "^4",
     "@eslint/eslintrc": "^3",
     "@eslint/js": "^9",
     "@next/eslint-plugin-next": "^16.4.5",
     "@playwright/test": "^1.64.1",
-    "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^16.3.1",
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.19.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@types/react-gtm-module": "^2.0.1",
     "@typescript-eslint/eslint-plugin": "^8.50.0",
-    "babel-loader": "^9.2.1",
     "eslint": "^9",
     "eslint-config-next": "^16.4.5",
     "eslint-config-prettier": "^10.1.8",
@@ -106,15 +101,27 @@
     "jest-environment-jsdom": "^29.7.0",
     "prettier": "^3.7.4",
     "prettier-plugin-organize-imports": "^4.3.0",
-    "typescript": "^5.9.3",
-    "url-loader": "^4.1.1"
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": "22.13.0"
   },
   "overrides": {
     "eslint-plugin-sonarjs@^3": {
-      "minimatch": "^10.2.3"
+      "minimatch": "^11.0.1"
+    },
+    "@jest/reporters@^29": {
+      "glob": "^14.0.6"
+    },
+    "jest-config@^29": {
+      "glob": "^14.0.6"
+    },
+    "jest-runtime@^29": {
+      "glob": "^14.0.6"
+    },
+    "test-exclude@^6": {
+      "glob": "^14.0.6"
     }
   }
 }

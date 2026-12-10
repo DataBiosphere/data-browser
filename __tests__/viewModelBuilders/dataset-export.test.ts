@@ -1,18 +1,33 @@
-import { Breadcrumb } from "@databiosphere/findable-ui/lib/components/common/Breadcrumbs/breadcrumbs";
-import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
+import type {
+  ComponentConfig,
+  ViewContext,
+} from "@databiosphere/findable-ui/lib/config/entities";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import { FileManifestState } from "@databiosphere/findable-ui/lib/providers/fileManifestState";
+import { render, screen } from "@testing-library/react";
+import { isValidElement } from "react";
 import { DatasetsResponse } from "../../app/apis/azul/anvil-cmg/common/responses";
 import {
+  buildAlertDatasetExportOmittedTablesWarning,
+  buildDatasetExportHero,
+  buildDatasetExportMethodHeroCurlCommand,
+  buildDatasetExportMethodHeroManifestDownload,
+  buildDatasetExportMethodHeroTerraExport,
   buildDatasetExportToPlatform,
   buildDatasetExportToPlatformHero,
   buildDatasetExportToPlatformMethod,
+  getDatasetBreadcrumbs,
+  getDatasetExportOmittedTables,
+  getDatasetExportOmittedTablesMessage,
+  renderDatasetExportOmittedTablesWarning,
 } from "../../app/viewModelBuilders/azul/anvil-cmg/common/viewModelBuilders";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
+import { exportConfig } from "../../site-config/anvil-cmg/dev/detail/dataset/export/export";
 import {
   EXPORTS,
   EXPORT_METHODS,
 } from "../../site-config/anvil-cmg/dev/export/constants";
+import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
 
 /**
  * Creates a mock FileManifestState for testing.
@@ -93,7 +108,6 @@ const createMockViewContext = (
     exploreState: {
       categoryViews: [],
       filterState: [{ categoryKey: "test.filter", value: ["value1"] }],
-      tabValue: "datasets",
     },
     fileManifestState: createMockFileManifestState(),
     ...overrides,
@@ -206,45 +220,70 @@ describe("buildDatasetExportToPlatform", () => {
   });
 });
 
+describe("buildDatasetExportHero", () => {
+  it("builds the breadcrumbs that follow the explore breadcrumb", () => {
+    expect(buildDatasetExportHero(createMockDatasetsResponse())).toEqual({
+      breadcrumbs: [
+        { path: "/datasets/test-dataset-id", text: "Test Dataset Title" },
+        { path: "", text: "Choose Export Method" },
+      ],
+      title: "Test Dataset Title",
+    });
+  });
+});
+
+describe("dataset export method heroes", () => {
+  it.each([
+    [
+      buildDatasetExportMethodHeroCurlCommand,
+      'Download Selected Data Using "curl"',
+    ],
+    [buildDatasetExportMethodHeroManifestDownload, "File Manifest"],
+    [buildDatasetExportMethodHeroTerraExport, "Analyze in Terra"],
+  ])(
+    "%p builds the breadcrumbs that follow the explore breadcrumb",
+    (builder, title) => {
+      expect(builder(createMockDatasetsResponse())).toEqual({
+        breadcrumbs: [
+          { path: "/datasets/test-dataset-id", text: "Test Dataset Title" },
+          {
+            path: "/datasets/test-dataset-id/export",
+            text: "Choose Export Method",
+          },
+          { path: "", text: title },
+        ],
+        title: "Test Dataset Title",
+      });
+    }
+  );
+});
+
 describe("buildDatasetExportToPlatformHero", () => {
   it("returns provided title as dataset title", () => {
     const title = "Analyze in BioData Catalyst";
     const builder = buildDatasetExportToPlatformHero(title);
     const response = createMockDatasetsResponse();
-    const viewContext = createMockViewContext();
 
-    const result = builder(response, viewContext);
+    const result = builder(response);
 
     expect(result.title).toBe("Test Dataset Title");
   });
 
-  it("builds correct breadcrumb structure", () => {
+  it("builds the breadcrumbs that follow the explore breadcrumb", () => {
     const title = "Analyze in CAVATICA";
     const builder = buildDatasetExportToPlatformHero(title);
     const response = createMockDatasetsResponse();
-    const viewContext = createMockViewContext();
 
-    const result = builder(response, viewContext);
-    const breadcrumbs = result.breadcrumbs as Breadcrumb[];
+    const result = builder(response);
 
-    expect(result.breadcrumbs).toBeDefined();
-    expect(Array.isArray(result.breadcrumbs)).toBe(true);
-    expect(breadcrumbs.length).toBe(4);
-
-    // First breadcrumb should link to datasets list
-    expect(breadcrumbs[0].text).toBe("Datasets");
-    expect(breadcrumbs[0].path).toBe("/datasets");
-
-    // Second breadcrumb should link to the dataset
-    expect(breadcrumbs[1].text).toBe("Test Dataset Title");
-    expect(breadcrumbs[1].path).toBe("/datasets/test-dataset-id");
-
-    // Third breadcrumb should link to export choice
-    expect(breadcrumbs[2].text).toBe("Choose Export Method");
-    expect(breadcrumbs[2].path).toBe("/datasets/test-dataset-id/export");
-
-    // Fourth breadcrumb should be the current page title
-    expect(breadcrumbs[3].text).toBe(title);
+    expect(result.breadcrumbs).toEqual([
+      { path: "/datasets/test-dataset-id", text: "Test Dataset Title" },
+      {
+        path: "/datasets/test-dataset-id/export",
+        text: "Choose Export Method",
+      },
+      { path: "", text: title },
+    ]);
   });
 
   it("uses dataset ID from response for paths", () => {
@@ -260,13 +299,13 @@ describe("buildDatasetExportToPlatformHero", () => {
       ],
       entryId: "custom-dataset-123",
     } as Partial<DatasetsResponse>);
-    const viewContext = createMockViewContext();
 
-    const result = builder(response, viewContext);
-    const breadcrumbs = result.breadcrumbs as Breadcrumb[];
+    const result = builder(response);
 
-    expect(breadcrumbs[1].path).toBe("/datasets/custom-dataset-123");
-    expect(breadcrumbs[2].path).toBe("/datasets/custom-dataset-123/export");
+    expect(result.breadcrumbs[0].path).toBe("/datasets/custom-dataset-123");
+    expect(result.breadcrumbs[1].path).toBe(
+      "/datasets/custom-dataset-123/export"
+    );
   });
 });
 
@@ -407,3 +446,160 @@ describe("buildDatasetExportToPlatformMethod", () => {
     });
   });
 });
+
+describe("getDatasetBreadcrumbs", () => {
+  it("returns the dataset title as the breadcrumb that follows the explore breadcrumb", () => {
+    const response = createMockDatasetsResponse();
+
+    expect(getDatasetBreadcrumbs(response)).toEqual([
+      { path: "", text: "Test Dataset Title" },
+    ]);
+  });
+});
+
+/**
+ * Creates a mock DatasetsResponse with the given non-verbatim tables.
+ * @param nonVerbatimTables - Non-verbatim tables reported by Azul for the dataset.
+ * @returns Mock DatasetsResponse.
+ */
+const createMockDatasetsResponseWithNonVerbatimTables = (
+  nonVerbatimTables: string[]
+): DatasetsResponse => {
+  const [dataset] = createMockDatasetsResponse().datasets;
+  return createMockDatasetsResponse({
+    datasets: [{ ...dataset, _non_verbatim_tables: nonVerbatimTables }],
+  });
+};
+
+describe("getDatasetExportOmittedTables", () => {
+  it("returns an empty list when the dataset reports no non-verbatim tables", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([]);
+  });
+
+  it("returns an empty list when the dataset reports only the ignored tables", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "datarepo_row_ids",
+      "file_inventory",
+    ]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([]);
+  });
+
+  it("returns the non-verbatim tables other than the ignored tables, in the order Azul reports them", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "measurement",
+      "datarepo_row_ids",
+      "anvil_diagnosis",
+      "file_inventory",
+    ]);
+    expect(getDatasetExportOmittedTables(response)).toEqual([
+      "measurement",
+      "anvil_diagnosis",
+    ]);
+  });
+});
+
+describe("renderDatasetExportOmittedTablesWarning", () => {
+  it.each([
+    { expected: true, nonVerbatimTables: ["file_inventory", "observation"] },
+    { expected: false, nonVerbatimTables: ["file_inventory"] },
+  ])(
+    "returns isIn $expected for non-verbatim tables $nonVerbatimTables",
+    ({ expected, nonVerbatimTables }) => {
+      const response =
+        createMockDatasetsResponseWithNonVerbatimTables(nonVerbatimTables);
+      expect(renderDatasetExportOmittedTablesWarning(response).isIn).toBe(
+        expected
+      );
+    }
+  );
+});
+
+describe("buildAlertDatasetExportOmittedTablesWarning", () => {
+  it("renders the warning text and links the tabular big data export guide", () => {
+    const response = createMockDatasetsResponseWithNonVerbatimTables([
+      "anvil_diagnosis",
+      "condition_occurrence",
+      "datarepo_row_ids",
+      "file_inventory",
+    ]);
+    const { content } = buildAlertDatasetExportOmittedTablesWarning(response);
+    if (!isValidElement(content))
+      throw new Error("Expected the warning content to be an element");
+    const { container } = render(content);
+    expect(container.textContent).toBe(
+      "Some of this dataset's tables are too large to export in full. anvil_diagnosis will contain only rows associated with a biosample. condition_occurrence will be left out. Learn how to work with this data."
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "Learn how to work with this data" })
+        .getAttribute("href")
+    ).toBe("/guides/tabular-big-data-export");
+  });
+});
+
+describe("getDatasetExportOmittedTablesMessage", () => {
+  it.each([
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. anvil_diagnosis will contain only rows associated with a biosample. condition_occurrence, measurement, and observation will be left out.",
+      tables: [
+        "anvil_diagnosis",
+        "condition_occurrence",
+        "measurement",
+        "observation",
+      ],
+    },
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. anvil_diagnosis and anvil_variantcall will contain only rows associated with a biosample.",
+      tables: ["anvil_diagnosis", "anvil_variantcall"],
+    },
+    {
+      expected:
+        "Some of this dataset's tables are too large to export in full. measurement will be left out.",
+      tables: ["measurement"],
+    },
+  ])("describes the tables $tables", ({ expected, tables }) => {
+    expect(getDatasetExportOmittedTablesMessage(tables)).toBe(expected);
+  });
+});
+
+describe("dataset export routes", () => {
+  it.each([
+    { expected: true, route: ROUTES.BIO_DATA_CATALYST },
+    { expected: true, route: ROUTES.CANCER_GENOMICS_CLOUD },
+    { expected: true, route: ROUTES.CAVATICA },
+    { expected: true, route: ROUTES.TERRA },
+    { expected: false, route: ROUTES.CURL_DOWNLOAD },
+    { expected: false, route: ROUTES.MANIFEST_DOWNLOAD },
+  ])(
+    "renders the omitted tables warning on $route: $expected",
+    ({ expected, route }) => {
+      const exportMethod = exportConfig.exportMethods.find(
+        (method) => method.route === route
+      );
+      if (!exportMethod) throw new Error(`No export method for ${route}`);
+      const { mainColumn } = exportMethod;
+      if (typeof mainColumn === "function")
+        throw new Error(`Main column of ${route} is not a list`);
+      expect(
+        getViewBuilders(mainColumn).includes(
+          renderDatasetExportOmittedTablesWarning
+        )
+      ).toBe(expected);
+    }
+  );
+});
+
+/**
+ * Returns the view builders of the given component configs and all their descendants.
+ * @param configs - Component configs.
+ * @returns the view builders.
+ */
+function getViewBuilders(configs: ComponentConfig[]): unknown[] {
+  return configs.flatMap((config) => [
+    config.viewBuilder,
+    ...getViewBuilders(config.children ?? []),
+  ]);
+}

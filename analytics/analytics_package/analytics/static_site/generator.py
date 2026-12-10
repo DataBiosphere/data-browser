@@ -9,7 +9,8 @@ from .export import export_data
 from .fetch import fetch_data
 
 TEMPLATE_DIR = Path(__file__).parent / "template"
-STYLESHEET = "analytics.css"
+# findable-ui's static/analytics.css and static/analytics.js, copied next to each page.
+ASSETS = ("analytics.css", "analytics.js")
 
 
 def generate_site(
@@ -28,6 +29,9 @@ def generate_site(
     base_dimension_filter=None,
     search_path=None,
     exclude_dates=None,
+    filter_selections=True,
+    file_downloads=True,
+    file_download_events=True,
 ):
     """Generate a static analytics site.
 
@@ -59,6 +63,11 @@ def generate_site(
         exclude_dates: Optional list of dates (YYYY-MM-DD) to exclude from all queries,
             e.g. days with known synthetic/bot traffic. Applies to GA4 queries only,
             not to data merged from historic_data_path.
+        filter_selections, file_downloads, file_download_events: False skips that
+            query (see fetch_data), and the page leaves its section out.
+
+    Raises:
+        Exception: Any GA4 query error propagates and stops the run.
     """
     if custom_events is None:
         custom_events = []
@@ -84,6 +93,9 @@ def generate_site(
         base_dimension_filter=base_dimension_filter,
         search_path=search_path,
         exclude_dates=exclude_dates,
+        filter_selections=filter_selections,
+        file_downloads=file_downloads,
+        file_download_events=file_download_events,
     )
 
     if title_resolver:
@@ -150,7 +162,7 @@ def render_page(config):
 
 
 def write_page(config, output_dir):
-    """Write the rendered index.html and its stylesheet to output_dir.
+    """Write the rendered index.html, analytics.css and analytics.js to output_dir.
 
     Args:
         config: Site config dict, as passed to generate_site.
@@ -160,5 +172,6 @@ def write_page(config, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     output_html = output_dir / "index.html"
     output_html.write_text(render_page(config), encoding="utf-8")
-    shutil.copy2(TEMPLATE_DIR / STYLESHEET, output_dir / STYLESHEET)
-    print(f"Wrote {output_html} and {STYLESHEET}")
+    for asset in ASSETS:
+        shutil.copy2(TEMPLATE_DIR / asset, output_dir / asset)
+    print(f"Wrote {output_html}, {', '.join(ASSETS)}")

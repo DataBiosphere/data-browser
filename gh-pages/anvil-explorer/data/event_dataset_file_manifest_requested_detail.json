@@ -1,8 +1,32 @@
 [
   {
-    "page_path": "/datasets/303b5a92-57c8-4df2-8331-8ff308f21293/export/download-manifest",
+    "page_path": "/datasets/037a4f73-75b3-59ad-96e3-50be31b093af/export/download-manifest",
+    "entity_name": "(not set)",
+    "count": 2,
+    "dataset_title": "ANVIL_GTEx_v11_hg38"
+  },
+  {
+    "page_path": "/datasets/1f0cf44d-fded-55d4-ae4b-588c1fd2426a/export/download-manifest",
     "entity_name": "(not set)",
     "count": 1,
-    "dataset_title": "ANVIL_1000G_PRIMED_data_model"
+    "dataset_title": "ANVIL_GTEx_public_data"
+  },
+  {
+    "page_path": "/datasets/558b820f-995c-535d-91f9-90daf8099529/export/download-manifest",
+    "entity_name": "(not set)",
+    "count": 1,
+    "dataset_title": "AnVIL_DepMap_HMB_MDS_R3"
+  },
+  {
+    "page_path": "/datasets/57310ebe-3563-5e73-8829-bcaf2e2582d5/export/download-manifest",
+    "entity_name": "(not set)",
+    "count": 1,
+    "dataset_title": "AnVIL_DepMap_HMB_MDS_R4"
+  },
+  {
+    "page_path": "/datasets/e3d87dbd-574a-52c6-8616-ec953c27b387/export/download-manifest",
+    "entity_name": "(not set)",
+    "count": 1,
+    "dataset_title": "AnVIL_DepMap_GRU"
   }
 ]
