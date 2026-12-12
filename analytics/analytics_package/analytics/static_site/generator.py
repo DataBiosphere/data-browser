@@ -48,6 +48,7 @@ def generate_site(
               per-breakpoint --fui-header-logo-height override.
             - primary_color: Primary color hex (e.g., "#035C94").
             - primary_color_dark: Darker primary color hex.
+            - event_counts: Optional cards: dicts of "label" and "event_key", a custom event's "key" or "event_name".
         property_id: GA4 property ID.
         current_month: Current month string (YYYY-MM).
         analytics_start: Start date for all-time data (YYYY-MM-DD).

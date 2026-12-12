@@ -1,5 +1,6 @@
 """Fetch analytics data from GA4 for the static site."""
 
+import math
 import re
 from contextlib import contextmanager
 from datetime import date
@@ -20,6 +21,7 @@ from ..entities import (
     METRIC_EVENT_COUNT,
     METRIC_PAGE_VIEWS,
     METRIC_SESSIONS,
+    METRIC_TOTAL_USERS,
     SYNTHETIC_DIMENSION_CLICKED_LINK,
     SYNTHETIC_METRIC_CLICKS,
 )
@@ -334,6 +336,60 @@ def get_outbound_link_totals_change(
     return df.loc[df[SYNTHETIC_METRIC_CLICKS["alias"]] > 0].drop(columns=_LINK_KEY)
 
 
+def get_filter_selected_change(
+    params, start_current, end_current, start_prior, end_prior
+):
+    """Fetch filter selections made this month, with the change from the prior month."""
+    df = elements.get_index_filter_selected_change(
+        params, start_current, end_current, start_prior, end_prior
+    )
+    return df.loc[df[METRIC_EVENT_COUNT["alias"]] > 0]
+
+
+def _normalize_page_path(path):
+    """Return path without trailing slashes; a path of only slashes stays as it is."""
+    return path.rstrip("/") or path
+
+
+def _page_views_df(analytics_params, ignore_index=False):
+    """Fetch page views and users summed per _normalize_page_path path.
+
+    Paths matching SUSPICIOUS_PAGE_PATH_RE before normalizing are left out.
+    """
+    page = DIMENSION_PAGE_PATH["alias"]
+    df = elements.get_page_views_df(analytics_params, ignore_index=True)
+    df = df.loc[~df[page].str.match(SUSPICIOUS_PAGE_PATH_RE, na=False)]
+    df[page] = df[page].map(_normalize_page_path)
+    return df.groupby(page, as_index=not ignore_index).sum()
+
+
+def get_page_views_totals_change(
+    params, start_current, end_current, start_prior, end_prior
+):
+    """Fetch views per page viewed this month, with the change from the prior month.
+
+    Paths are grouped as _normalize_page_path gives.
+    """
+    metrics = [METRIC_PAGE_VIEWS, METRIC_TOTAL_USERS]
+    df = elements.get_one_period_change_df(
+        _page_views_df,
+        metrics,
+        params,
+        start_current,
+        end_current,
+        start_prior,
+        end_prior,
+        sort_results=metrics,
+    )
+    return df.loc[df[METRIC_PAGE_VIEWS["alias"]] > 0]
+
+
+def _mean_engagement_rate(df):
+    """Return df's mean engagement rate, or None when it is NaN, as for a df with no rows."""
+    mean = float(df[METRIC_ENGAGEMENT_RATE["alias"]].mean())
+    return None if math.isnan(mean) else mean
+
+
 def get_search_queries(params, search_path="/search"):
     """Fetch search queries by extracting query params from pagePathPlusQueryString.
 
@@ -589,7 +645,7 @@ def fetch_data(
         )
 
     with _fetching("pageviews"):
-        df_pageviews = elements.get_page_views_change(
+        df_pageviews = get_page_views_totals_change(
             params,
             start_date_current,
             end_date_current,
@@ -599,18 +655,9 @@ def fetch_data(
 
     if exclude_pages and df_pageviews is not None and len(df_pageviews) > 0:
         page_col = DIMENSION_PAGE_PATH["alias"]
-        df_pageviews = df_pageviews[~df_pageviews[page_col].isin(exclude_pages)]
+        excluded = {_normalize_page_path(page) for page in exclude_pages}
+        df_pageviews = df_pageviews[~df_pageviews[page_col].isin(excluded)]
         print(f"  Excluded {len(exclude_pages)} page(s) from pageviews")
-
-    if df_pageviews is not None and len(df_pageviews) > 0:
-        page_col = DIMENSION_PAGE_PATH["alias"]
-        suspicious_mask = df_pageviews[page_col].str.match(
-            SUSPICIOUS_PAGE_PATH_RE, na=False
-        )
-        n_suspicious = suspicious_mask.sum()
-        if n_suspicious > 0:
-            df_pageviews = df_pageviews[~suspicious_mask]
-            print(f"  Filtered {n_suspicious} suspicious page path(s)")
 
     with _fetching("outbound links"):
         df_outbound = get_outbound_link_totals_change(
@@ -625,7 +672,7 @@ def fetch_data(
     df_filter_selected = None
     if filter_selections:
         with _fetching("filter selections"):
-            df_filter_selected = elements.get_index_filter_selected_change(
+            df_filter_selected = get_filter_selected_change(
                 params,
                 start_date_current,
                 end_date_current,
@@ -654,16 +701,8 @@ def fetch_data(
         if len(df_sessions_prior) > 0
         else 0
     )
-    engagement_current = (
-        float(df_sessions_current[METRIC_ENGAGEMENT_RATE["alias"]].mean())
-        if len(df_sessions_current) > 0
-        else 0
-    )
-    engagement_prior = (
-        float(df_sessions_prior[METRIC_ENGAGEMENT_RATE["alias"]].mean())
-        if len(df_sessions_prior) > 0
-        else 0
-    )
+    engagement_current = _mean_engagement_rate(df_sessions_current)
+    engagement_prior = _mean_engagement_rate(df_sessions_prior)
 
     file_downloads_total = None
     if file_downloads:

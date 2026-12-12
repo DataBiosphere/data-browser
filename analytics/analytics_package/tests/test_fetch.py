@@ -32,9 +32,9 @@ CLICK_REGEX = r"integrated-object"
 # (patch target on fetch, note name) for every query fetch_data wraps.
 QUERIES = [
     ("elements.get_page_views_over_time_df", "monthly traffic"),
-    ("elements.get_page_views_change", "pageviews"),
+    ("get_page_views_totals_change", "pageviews"),
     ("get_outbound_link_totals_change", "outbound links"),
-    ("elements.get_index_filter_selected_change", "filter selections"),
+    ("get_filter_selected_change", "filter selections"),
     ("get_data_df_from_fields", "sessions and engagement"),
     ("get_file_downloads", "file downloads"),
     ("get_access_requests", "access requests"),
@@ -65,9 +65,9 @@ def _fetch(stubs, **kwargs):
 def _stubs():
     return {
         "elements.get_page_views_over_time_df": mock.Mock(return_value="TRAFFIC"),
-        "elements.get_page_views_change": mock.Mock(return_value=None),
+        "get_page_views_totals_change": mock.Mock(return_value=None),
         "get_outbound_link_totals_change": mock.Mock(return_value="OUTBOUND"),
-        "elements.get_index_filter_selected_change": mock.Mock(return_value="FILTERS"),
+        "get_filter_selected_change": mock.Mock(return_value="FILTERS"),
         "get_data_df_from_fields": mock.Mock(return_value=SESSIONS_DF),
         "get_file_downloads": mock.Mock(return_value=5),
         "get_access_requests": mock.Mock(return_value=[]),
@@ -92,11 +92,7 @@ class TestFetchData(unittest.TestCase):
 
     def test_flag_off_skips_query_and_sets_none(self):
         cases = [
-            (
-                "filter_selections",
-                "elements.get_index_filter_selected_change",
-                "filter_selected",
-            ),
+            ("filter_selections", "get_filter_selected_change", "filter_selected"),
             ("file_downloads", "get_file_downloads", "file_downloads"),
             (
                 "file_download_events",
@@ -117,6 +113,40 @@ class TestFetchData(unittest.TestCase):
         self.assertEqual(data["filter_selected"], "FILTERS")
         self.assertEqual(data["file_downloads"], 5)
         self.assertEqual(data["file_download_events"], 7)
+
+    def test_engagement_rate_is_none_for_an_empty_or_nan_month(self):
+        empty = pd.DataFrame(columns=["Sessions", "Engagement Rate"])
+        nan = pd.DataFrame({"Sessions": [3], "Engagement Rate": [float("nan")]})
+        cases = [
+            (empty, SESSIONS_DF, {"current": None, "prior": 0.5}),
+            (nan, SESSIONS_DF, {"current": None, "prior": 0.5}),
+            (SESSIONS_DF, SESSIONS_DF, {"current": 0.5, "prior": 0.5}),
+        ]
+        for current, prior, expected in cases:
+            frames = {"2026-10-01": current, "2026-09-01": prior}
+            stubs = _stubs()
+            stubs["get_data_df_from_fields"] = mock.Mock(
+                side_effect=lambda *_, frames=frames, **params: frames[
+                    params["start_date"]
+                ]
+            )
+            with self.subTest(expected=expected):
+                self.assertEqual(_fetch(stubs)["engagement_rate"], expected)
+
+    def test_exclude_pages_matches_paths_without_trailing_slashes(self):
+        stubs = _stubs()
+        stubs["get_page_views_totals_change"] = mock.Mock(
+            return_value=pd.DataFrame({PAGE: ["/foo", "/bar"], VIEWS: [5, 3]})
+        )
+        data = _fetch(stubs, exclude_pages=["/foo/"])
+        self.assertEqual(list(data["pageviews"][PAGE]), ["/bar"])
+
+    def test_keeps_merged_paths_that_only_look_suspicious_without_the_slash(self):
+        stubs = _stubs()
+        stubs["get_page_views_totals_change"] = mock.Mock(
+            return_value=pd.DataFrame({PAGE: ["/v2.0", "/feed"], VIEWS: [5, 3]})
+        )
+        self.assertEqual(list(_fetch(stubs)["pageviews"][PAGE]), ["/v2.0", "/feed"])
 
 
 class TestMonthlyCountsClickUrl(unittest.TestCase):
@@ -220,6 +250,68 @@ class TestEventDetailTable(unittest.TestCase):
                     "count": 3,
                 }
             ],
+        )
+
+
+VIEWS = fetch.METRIC_PAGE_VIEWS["alias"]
+VIEWS_CHANGE = fetch.METRIC_PAGE_VIEWS["change_alias"]
+USERS = fetch.METRIC_TOTAL_USERS["alias"]
+FILTER_NAME = fetch.elements.e.DIMENSION_FILTER_NAME["alias"]
+FILTER_VALUE = fetch.elements.e.DIMENSION_FILTER_VALUE["alias"]
+COUNT_CHANGE = fetch.METRIC_EVENT_COUNT["change_alias"]
+AUGUST_AND_JULY = ("2026-08-01", "2026-08-31", "2026-07-01", "2026-07-31")
+
+
+class TestPageViewsTotalsChange(unittest.TestCase):
+    def test_merges_trailing_slash_paths_and_drops_pages_not_viewed_this_month(self):
+        rows_by_start_date = {
+            "2026-08-01": [("/x/", 5), ("/x", 3), ("/", 4), ("/docs/", 7)],
+            "2026-07-01": [("/x/", 4), ("/gone", 6)],
+        }
+
+        def page_views_df(analytics_params, ignore_index):
+            self.assertIs(ignore_index, True)
+            rows = rows_by_start_date[analytics_params["start_date"]]
+            return pd.DataFrame(
+                [(page, views, views) for page, views in rows],
+                columns=[PAGE, VIEWS, USERS],
+            )
+
+        with mock.patch.object(
+            fetch.elements, "get_page_views_df", side_effect=page_views_df
+        ):
+            df = fetch.get_page_views_totals_change({}, *AUGUST_AND_JULY)
+        self.assertEqual(
+            list(zip(df[PAGE], df[VIEWS], strict=True)),
+            [("/x", 8), ("/", 4)],
+        )
+        self.assertEqual(df.loc[df[PAGE] == "/x", VIEWS_CHANGE].item(), 1.0)
+
+
+class TestFilterSelectedChange(unittest.TestCase):
+    def test_drops_filters_not_selected_this_month(self):
+        rows_by_start_date = {
+            "2026-08-01": [("Consent", "GRU", 3)],
+            "2026-07-01": [("Consent", "GRU", 2), ("Access", "Open", 5)],
+        }
+
+        def filter_selected_df(analytics_params, ignore_index):
+            self.assertIs(ignore_index, False)
+            rows = rows_by_start_date[analytics_params["start_date"]]
+            return pd.DataFrame(
+                [(name, value, count, count) for name, value, count in rows],
+                columns=[FILTER_NAME, FILTER_VALUE, COUNT, USERS],
+            ).set_index([FILTER_NAME, FILTER_VALUE])
+
+        with mock.patch.object(
+            fetch.elements,
+            "get_index_filter_selected_df",
+            side_effect=filter_selected_df,
+        ):
+            df = fetch.get_filter_selected_change({}, *AUGUST_AND_JULY)
+        self.assertEqual(
+            list(zip(df[FILTER_VALUE], df[COUNT], df[COUNT_CHANGE], strict=True)),
+            [("GRU", 3, 0.5)],
         )
 
 
