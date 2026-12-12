@@ -377,6 +377,16 @@ class TestFetchDataCaseInsensitiveLinkHosts(unittest.TestCase):
                     frozenset({"duos.org"}),
                 )
 
+    def test_rejects_a_str_or_an_entry_that_is_not_a_bare_host(self):
+        for hosts in [
+            "duos.org",
+            ["https://duos.org"],
+            ["duos.org/datalibrary"],
+            ["duos.org:443"],
+        ]:
+            with self.subTest(hosts=hosts), self.assertRaises(ValueError):
+                _fetch(_stubs(), case_insensitive_link_hosts=hosts)
+
 
 class TestAccessRequests(unittest.TestCase):
     def test_merges_path_case_per_page_only_for_listed_hosts(self):
@@ -386,13 +396,13 @@ class TestAccessRequests(unittest.TestCase):
                     "outbound_link_clicked",
                     "/p1",
                     "https://duos.org/datalibrary/anvil",
-                    3,
+                    20,
                 ),
                 (
                     "outbound_link_clicked",
                     "/p1",
                     "https://duos.org/datalibrary/AnVIL",
-                    20,
+                    3,
                 ),
                 (
                     "outbound_link_clicked",
@@ -407,15 +417,15 @@ class TestAccessRequests(unittest.TestCase):
             (
                 frozenset(),
                 [
-                    ("/p1", "https://duos.org/datalibrary/AnVIL", 20),
+                    ("/p1", "https://duos.org/datalibrary/anvil", 20),
                     ("/p2", "https://duos.org/datalibrary/anvil", 4),
-                    ("/p1", "https://duos.org/datalibrary/anvil", 3),
+                    ("/p1", "https://duos.org/datalibrary/AnVIL", 3),
                 ],
             ),
             (
                 DUOS,
                 [
-                    ("/p1", "https://duos.org/datalibrary/AnVIL", 23),
+                    ("/p1", "https://duos.org/datalibrary/anvil", 23),
                     ("/p2", "https://duos.org/datalibrary/anvil", 4),
                 ],
             ),
@@ -432,11 +442,6 @@ class TestAccessRequests(unittest.TestCase):
                     [(r["page_path"], r["click_url"], r["count"]) for r in rows],
                     expected,
                 )
-
-    def test_rejects_a_str_or_an_entry_that_is_not_a_bare_host(self):
-        for hosts in ["duos.org", ["https://duos.org"], ["duos.org/datalibrary"]]:
-            with self.subTest(hosts=hosts), self.assertRaises(ValueError):
-                _fetch(_stubs(), case_insensitive_link_hosts=hosts)
 
     def test_tie_shows_first_spelling_in_sort_order(self):
         df = pd.DataFrame(
