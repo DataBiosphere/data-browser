@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.9.1](https://github.com/DataBiosphere/data-browser/compare/v3.9.0...v3.9.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* drop zero-count analytics rows, merge trailing-slash pages and fix empty engagement ([#5174](https://github.com/DataBiosphere/data-browser/issues/5174)) ([#5184](https://github.com/DataBiosphere/data-browser/issues/5184)) ([dc4a6ca](https://github.com/DataBiosphere/data-browser/commit/dc4a6ca6678b96e01cee3e8ab18915dfdeae75b6))
+* group analytics outbound links that differ only in letter case into one row ([#5181](https://github.com/DataBiosphere/data-browser/issues/5181)) ([#5182](https://github.com/DataBiosphere/data-browser/issues/5182)) ([37f8f7b](https://github.com/DataBiosphere/data-browser/commit/37f8f7b902537152d8ebf32c9f8e78a5d102a2eb))
+
 ## [3.9.0](https://github.com/DataBiosphere/data-browser/compare/v3.8.1...v3.9.0) (2026-12-10)
 
 
