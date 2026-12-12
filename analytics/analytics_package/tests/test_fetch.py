@@ -141,6 +141,13 @@ class TestFetchData(unittest.TestCase):
         data = _fetch(stubs, exclude_pages=["/foo/"])
         self.assertEqual(list(data["pageviews"][PAGE]), ["/bar"])
 
+    def test_keeps_merged_paths_that_only_look_suspicious_without_the_slash(self):
+        stubs = _stubs()
+        stubs["get_page_views_totals_change"] = mock.Mock(
+            return_value=pd.DataFrame({PAGE: ["/v2.0", "/feed"], VIEWS: [5, 3]})
+        )
+        self.assertEqual(list(_fetch(stubs)["pageviews"][PAGE]), ["/v2.0", "/feed"])
+
 
 class TestMonthlyCountsClickUrl(unittest.TestCase):
     def test_counts_only_rows_whose_click_url_matches(self):
@@ -258,7 +265,7 @@ AUGUST_AND_JULY = ("2026-08-01", "2026-08-31", "2026-07-01", "2026-07-31")
 class TestPageViewsTotalsChange(unittest.TestCase):
     def test_merges_trailing_slash_paths_and_drops_pages_not_viewed_this_month(self):
         rows_by_start_date = {
-            "2026-08-01": [("/x/", 5), ("/x", 3), ("/", 4), ("//", 7)],
+            "2026-08-01": [("/x/", 5), ("/x", 3), ("/", 4), ("/docs/", 7)],
             "2026-07-01": [("/x/", 4), ("/gone", 6)],
         }
 
@@ -276,7 +283,7 @@ class TestPageViewsTotalsChange(unittest.TestCase):
             df = fetch.get_page_views_totals_change({}, *AUGUST_AND_JULY)
         self.assertEqual(
             list(zip(df[PAGE], df[VIEWS], strict=True)),
-            [("/x", 8), ("//", 7), ("/", 4)],
+            [("/x", 8), ("/", 4)],
         )
         self.assertEqual(df.loc[df[PAGE] == "/x", VIEWS_CHANGE].item(), 1.0)
 

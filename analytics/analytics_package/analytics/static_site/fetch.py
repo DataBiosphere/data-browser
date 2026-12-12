@@ -352,9 +352,13 @@ def _normalize_page_path(path):
 
 
 def _page_views_df(analytics_params, ignore_index=False):
-    """Fetch page views and users summed per _normalize_page_path path."""
+    """Fetch page views and users summed per _normalize_page_path path.
+
+    Paths matching SUSPICIOUS_PAGE_PATH_RE before normalizing are left out.
+    """
     page = DIMENSION_PAGE_PATH["alias"]
     df = elements.get_page_views_df(analytics_params, ignore_index=True)
+    df = df.loc[~df[page].str.match(SUSPICIOUS_PAGE_PATH_RE, na=False)]
     df[page] = df[page].map(_normalize_page_path)
     return df.groupby(page, as_index=not ignore_index).sum()
 
@@ -654,16 +658,6 @@ def fetch_data(
         excluded = {_normalize_page_path(page) for page in exclude_pages}
         df_pageviews = df_pageviews[~df_pageviews[page_col].isin(excluded)]
         print(f"  Excluded {len(exclude_pages)} page(s) from pageviews")
-
-    if df_pageviews is not None and len(df_pageviews) > 0:
-        page_col = DIMENSION_PAGE_PATH["alias"]
-        suspicious_mask = df_pageviews[page_col].str.match(
-            SUSPICIOUS_PAGE_PATH_RE, na=False
-        )
-        n_suspicious = suspicious_mask.sum()
-        if n_suspicious > 0:
-            df_pageviews = df_pageviews[~suspicious_mask]
-            print(f"  Filtered {n_suspicious} suspicious page path(s)")
 
     with _fetching("outbound links"):
         df_outbound = get_outbound_link_totals_change(
