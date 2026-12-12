@@ -223,11 +223,44 @@ class TestEventDetailTable(unittest.TestCase):
         )
 
 
+LINK = fetch.SYNTHETIC_DIMENSION_CLICKED_LINK["alias"]
+CLICKS = fetch.SYNTHETIC_METRIC_CLICKS["alias"]
+CLICKS_CHANGE = fetch.SYNTHETIC_METRIC_CLICKS["change_alias"]
+DUOS = frozenset({"duos.org"})
+
+
+def _outbound_link_totals_change(rows_by_start_date, case_insensitive_hosts):
+    """Run get_outbound_link_totals_change for August 2026 on stubbed GA4 rows.
+
+    rows_by_start_date maps "2026-08-01" and "2026-07-01" to (page, link, clicks)
+    tuples.
+    """
+
+    def outbound_links_df(analytics_params):
+        return pd.DataFrame(
+            rows_by_start_date.get(analytics_params["start_date"], []),
+            columns=[PAGE, LINK, CLICKS],
+        )
+
+    with mock.patch.object(
+        fetch.elements, "get_outbound_links_df", side_effect=outbound_links_df
+    ):
+        return fetch.get_outbound_link_totals_change(
+            {},
+            "2026-08-01",
+            "2026-08-31",
+            "2026-07-01",
+            "2026-07-31",
+            case_insensitive_hosts=case_insensitive_hosts,
+        )
+
+
+def _clicks_by_link(df):
+    return dict(zip(df[LINK], df[CLICKS], strict=True))
+
+
 class TestOutboundLinkTotals(unittest.TestCase):
     def test_sums_clicks_per_link_across_pages_before_the_change(self):
-        link = fetch.SYNTHETIC_DIMENSION_CLICKED_LINK["alias"]
-        clicks = fetch.SYNTHETIC_METRIC_CLICKS["alias"]
-        clicks_change = fetch.SYNTHETIC_METRIC_CLICKS["change_alias"]
         rows_by_start_date = {
             "2026-08-01": [
                 ("/p1", "https://a.org", 3),
@@ -238,23 +271,210 @@ class TestOutboundLinkTotals(unittest.TestCase):
             "2026-07-01": [("/p1", "https://a.org", 4), ("/p1", "https://c.org", 6)],
         }
 
-        def outbound_links_df(analytics_params):
-            return pd.DataFrame(
-                rows_by_start_date[analytics_params["start_date"]],
-                columns=[PAGE, link, clicks],
-            )
-
-        with mock.patch.object(
-            fetch.elements, "get_outbound_links_df", side_effect=outbound_links_df
-        ):
-            # July and August both have 31 days, so the change is not rescaled.
-            df = fetch.get_outbound_link_totals_change(
-                {}, "2026-08-01", "2026-08-31", "2026-07-01", "2026-07-31"
-            )
+        # July and August both have 31 days, so the change is not rescaled.
+        df = _outbound_link_totals_change(rows_by_start_date, frozenset())
         # Ranked by clicks, not by link, which is the order groupby leaves.
-        self.assertEqual(df[link].tolist(), ["https://b.org", "https://a.org"])
-        self.assertEqual(df[clicks].tolist(), [9, 5])
-        self.assertAlmostEqual(df[clicks_change].iloc[1], 0.25)
+        self.assertEqual(df[LINK].tolist(), ["https://b.org", "https://a.org"])
+        self.assertEqual(df[CLICKS].tolist(), [9, 5])
+        self.assertAlmostEqual(df[CLICKS_CHANGE].iloc[1], 0.25)
+
+    def test_merges_links_differing_only_in_scheme_and_host_case(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "HTTPS://DUOS.ORG/x", 2),
+                ("/p1", "https://duos.org/x", 5),
+            ]
+        }
+        df = _outbound_link_totals_change(rows, frozenset())
+        self.assertEqual(_clicks_by_link(df), {"https://duos.org/x": 7})
+
+    def test_keeps_user_info_case(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "https://User:Secret@EXAMPLE.org/x", 2),
+                ("/p1", "https://user:secret@example.org/x", 5),
+            ]
+        }
+        df = _outbound_link_totals_change(rows, frozenset())
+        self.assertEqual(
+            _clicks_by_link(df),
+            {
+                "https://User:Secret@EXAMPLE.org/x": 2,
+                "https://user:secret@example.org/x": 5,
+            },
+        )
+
+    def test_merges_path_case_only_for_listed_hosts(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "https://duos.org/datalibrary/AnVIL", 20),
+                ("/p2", "https://duos.org/datalibrary/anvil", 3),
+            ]
+        }
+        cases = [
+            (
+                frozenset(),
+                {
+                    "https://duos.org/datalibrary/AnVIL": 20,
+                    "https://duos.org/datalibrary/anvil": 3,
+                },
+            ),
+            (DUOS, {"https://duos.org/datalibrary/AnVIL": 23}),
+        ]
+        for hosts, expected in cases:
+            with self.subTest(hosts=sorted(hosts)):
+                df = _outbound_link_totals_change(rows, hosts)
+                self.assertEqual(_clicks_by_link(df), expected)
+
+    def test_change_counts_prior_clicks_under_another_spelling(self):
+        rows = {
+            "2026-08-01": [("/p1", "https://duos.org/datalibrary/AnVIL", 20)],
+            "2026-07-01": [("/p1", "https://duos.org/datalibrary/anvil", 10)],
+        }
+        df = _outbound_link_totals_change(rows, DUOS)
+        self.assertEqual(df[LINK].tolist(), ["https://duos.org/datalibrary/AnVIL"])
+        self.assertAlmostEqual(df[CLICKS_CHANGE].iloc[0], 1.0)
+
+    def test_tie_shows_first_spelling_in_sort_order(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "https://duos.org/datalibrary/anvil", 4),
+                ("/p1", "https://duos.org/datalibrary/AnVIL", 4),
+            ]
+        }
+        df = _outbound_link_totals_change(rows, DUOS)
+        self.assertEqual(_clicks_by_link(df), {"https://duos.org/datalibrary/AnVIL": 8})
+
+    def test_query_and_fragment_keep_their_case_for_listed_hosts(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "https://duos.org/x?id=AbC", 5),
+                ("/p1", "https://duos.org/x?id=abc", 4),
+                ("/p1", "https://duos.org/x#AbC", 3),
+                ("/p1", "https://duos.org/x#abc", 2),
+            ]
+        }
+        df = _outbound_link_totals_change(rows, DUOS)
+        self.assertEqual(
+            _clicks_by_link(df),
+            {
+                "https://duos.org/x?id=AbC": 5,
+                "https://duos.org/x?id=abc": 4,
+                "https://duos.org/x#AbC": 3,
+                "https://duos.org/x#abc": 2,
+            },
+        )
+
+
+class TestFetchDataCaseInsensitiveLinkHosts(unittest.TestCase):
+    def test_passes_hosts_lowercased_as_a_frozenset(self):
+        stubs = _stubs()
+        _fetch(stubs, case_insensitive_link_hosts=["DUOS.org"], **OPTIONAL_SECTIONS)
+        for target in ["get_outbound_link_totals_change", "get_access_requests"]:
+            with self.subTest(target):
+                self.assertEqual(
+                    stubs[target].call_args.kwargs["case_insensitive_hosts"],
+                    frozenset({"duos.org"}),
+                )
+
+    def test_rejects_a_str_or_an_entry_that_is_not_a_bare_host(self):
+        for hosts in [
+            "duos.org",
+            ["https://duos.org"],
+            ["duos.org/datalibrary"],
+            ["duos.org:443"],
+        ]:
+            with self.subTest(hosts=hosts), self.assertRaises(ValueError):
+                _fetch(_stubs(), case_insensitive_link_hosts=hosts)
+
+
+class TestAccessRequests(unittest.TestCase):
+    def test_merges_path_case_per_page_only_for_listed_hosts(self):
+        df = pd.DataFrame(
+            [
+                (
+                    "outbound_link_clicked",
+                    "/p1",
+                    "https://duos.org/datalibrary/anvil",
+                    20,
+                ),
+                (
+                    "outbound_link_clicked",
+                    "/p1",
+                    "https://duos.org/datalibrary/AnVIL",
+                    3,
+                ),
+                (
+                    "outbound_link_clicked",
+                    "/p2",
+                    "https://duos.org/datalibrary/anvil",
+                    4,
+                ),
+            ],
+            columns=[fetch.DIMENSION_EVENT_NAME["alias"], PAGE, URL, COUNT],
+        )
+        cases = [
+            (
+                frozenset(),
+                [
+                    ("/p1", "https://duos.org/datalibrary/anvil", 20),
+                    ("/p2", "https://duos.org/datalibrary/anvil", 4),
+                    ("/p1", "https://duos.org/datalibrary/AnVIL", 3),
+                ],
+            ),
+            (
+                DUOS,
+                [
+                    ("/p1", "https://duos.org/datalibrary/anvil", 23),
+                    ("/p2", "https://duos.org/datalibrary/anvil", 4),
+                ],
+            ),
+        ]
+        for hosts, expected in cases:
+            with (
+                self.subTest(hosts=sorted(hosts)),
+                mock.patch.object(fetch, "get_data_df_from_fields", return_value=df),
+            ):
+                rows = fetch.get_access_requests(
+                    {}, ["duos.org"], case_insensitive_hosts=hosts
+                )
+                self.assertEqual(
+                    [(r["page_path"], r["click_url"], r["count"]) for r in rows],
+                    expected,
+                )
+
+    def test_tie_shows_first_spelling_in_sort_order(self):
+        df = pd.DataFrame(
+            [
+                (
+                    "outbound_link_clicked",
+                    "/p1",
+                    "https://duos.org/datalibrary/anvil",
+                    4,
+                ),
+                (
+                    "outbound_link_clicked",
+                    "/p1",
+                    "https://duos.org/datalibrary/AnVIL",
+                    4,
+                ),
+            ],
+            columns=[fetch.DIMENSION_EVENT_NAME["alias"], PAGE, URL, COUNT],
+        )
+        with mock.patch.object(fetch, "get_data_df_from_fields", return_value=df):
+            rows = fetch.get_access_requests(
+                {}, ["duos.org"], case_insensitive_hosts=DUOS
+            )
+        self.assertEqual(
+            rows,
+            [
+                {
+                    "page_path": "/p1",
+                    "click_url": "https://duos.org/datalibrary/AnVIL",
+                    "count": 8,
+                }
+            ],
+        )
 
 
 if __name__ == "__main__":

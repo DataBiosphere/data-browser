@@ -32,6 +32,7 @@ def generate_site(
     filter_selections=True,
     file_downloads=True,
     file_download_events=True,
+    case_insensitive_link_hosts=None,
 ):
     """Generate a static analytics site.
 
@@ -65,8 +66,13 @@ def generate_site(
             not to data merged from historic_data_path.
         filter_selections, file_downloads, file_download_events: False skips that
             query (see fetch_data), and the page leaves its section out.
+        case_insensitive_link_hosts: Optional exact hosts, e.g. ["duos.org"],
+            whose outbound link paths ignore case. Every scheme and host ignores
+            case; no query or fragment does. A row shows its most-clicked
+            spelling, ties going to the first in sort order.
 
     Raises:
+        ValueError: If case_insensitive_link_hosts is a str or has a "/" or ":".
         Exception: Any GA4 query error propagates and stops the run.
     """
     if custom_events is None:
@@ -96,6 +102,7 @@ def generate_site(
         filter_selections=filter_selections,
         file_downloads=file_downloads,
         file_download_events=file_download_events,
+        case_insensitive_link_hosts=case_insensitive_link_hosts,
     )
 
     if title_resolver:
@@ -122,14 +129,7 @@ def generate_site(
 
 
 def render_page(config):
-    """Render index.html with the config's branding built in, for first paint.
-
-    Args:
-        config: Site config dict, as passed to generate_site.
-
-    Returns:
-        The rendered index.html as a str.
-    """
+    """Return index.html as a str, with generate_site's config branding built in."""
     logo_width = config.get("logo_width")
     logo_height = config.get("logo_height")
     if (logo_width is None) != (logo_height is None):
