@@ -501,12 +501,12 @@
             document.getElementById('generated-date').textContent = meta.generated_at;
         }
 
-        // Returns a signed percentage as a number, or null when there is no
-        // usable baseline. Rounding happens at render time so callers compare
+        // Returns a signed percentage as a number, or null when there is no current
+        // value or no usable baseline. Rounding happens at render time so callers compare
         // the true sign — rounding first turns -0.04% into "-0.0", which tests
         // as >= 0 and renders as a positive change.
         function pctChange(current, prior) {
-            if (!(prior > 0)) return null;
+            if (current == null || !(prior > 0)) return null;
             const pct = (current - prior) / prior * 100;
             return Number.isFinite(pct) ? pct : null;
         }
