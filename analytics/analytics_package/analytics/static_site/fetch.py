@@ -3,7 +3,8 @@
 import re
 from contextlib import contextmanager
 from datetime import date
-from urllib.parse import parse_qs, urlparse
+from functools import partial
+from urllib.parse import parse_qs, urlparse, urlsplit, urlunsplit
 
 from .. import report_elements as elements
 from .._report_utils import get_data_df_from_fields
@@ -43,6 +44,8 @@ SUSPICIOUS_PAGE_PATH_RE = re.compile(
     r"|^/docs(-\w+)?/"  # CMS probes e.g. /docs/, /docs-EN/
     r")"
 )
+
+_LINK_KEY = "link_key"
 
 _ENTITY_PATH_RE = re.compile(r"^(/[^/]+/[0-9a-f-]+).*", re.IGNORECASE)
 
@@ -181,16 +184,19 @@ def get_file_downloads(params):
     return int(df[METRIC_EVENT_COUNT["alias"]].sum())
 
 
-def get_access_requests(params, url_patterns):
+def get_access_requests(params, url_patterns, *, case_insensitive_hosts):
     """Fetch outbound_link_clicked events filtered by URL patterns.
 
     Args:
         params: Analytics params for the period.
         url_patterns: List of URL substrings to match (e.g., ["duos.org", "dbgap.ncbi.nlm.nih.gov"]).
+        case_insensitive_hosts: Hosts whose link paths ignore case, as in
+            get_outbound_link_totals_change.
 
     Returns:
         List of dicts with "page_path", "click_url", and "count" keys,
-        sorted by count descending.
+        sorted by count descending. Links are grouped per page as in
+        get_outbound_link_totals_change.
     """
     df = get_data_df_from_fields(
         [METRIC_EVENT_COUNT],
@@ -221,6 +227,16 @@ def get_access_requests(params, url_patterns):
         _ENTITY_PATH_RE, r"\1", regex=True
     )
     result = result.groupby(["page_path", "click_url"], as_index=False)["count"].sum()
+    result[_LINK_KEY] = result["click_url"].map(
+        lambda url: _link_group_key(url, case_insensitive_hosts)
+    )
+    # groupby left result sorted by click_url, so this stable sort keeps ties in that order.
+    result = (
+        result.sort_values("count", ascending=False, kind="stable")
+        .groupby(["page_path", _LINK_KEY], as_index=False)
+        .agg(click_url=("click_url", "first"), count=("count", "sum"))
+        .drop(columns=_LINK_KEY)
+    )
     result = result.sort_values("count", ascending=False)
     return result.to_dict(orient="records")
 
@@ -244,24 +260,68 @@ def get_file_download_events(params):
     return int(df[METRIC_EVENT_COUNT["alias"]].sum())
 
 
-def _outbound_link_totals_df(analytics_params, ignore_index=False):
-    """Fetch outbound link clicks summed per link across source pages."""
-    df = (
+def _link_group_key(link, case_insensitive_hosts):
+    """Return link with its scheme and host lowercased, and its path too for listed hosts."""
+    parts = urlsplit(link)
+    path = (
+        parts.path.lower() if parts.hostname in case_insensitive_hosts else parts.path
+    )
+    return urlunsplit(
+        (
+            parts.scheme.lower(),
+            parts.netloc.lower(),
+            path,
+            parts.query,
+            parts.fragment,
+        )
+    )
+
+
+def _outbound_link_totals_df(
+    analytics_params, case_insensitive_hosts, ignore_index=False
+):
+    """Fetch outbound link clicks summed per _link_group_key key across source pages.
+
+    The link column holds the key's most-clicked spelling, ties going to the
+    first in sort order.
+    """
+    link = SYNTHETIC_DIMENSION_CLICKED_LINK["alias"]
+    clicks = SYNTHETIC_METRIC_CLICKS["alias"]
+    per_link = (
         elements.get_outbound_links_df(analytics_params)
-        .groupby(SYNTHETIC_DIMENSION_CLICKED_LINK["alias"])[
-            [SYNTHETIC_METRIC_CLICKS["alias"]]
-        ]
+        .groupby(link, as_index=False)[clicks]
         .sum()
+    )
+    per_link[_LINK_KEY] = per_link[link].map(
+        lambda url: _link_group_key(url, case_insensitive_hosts)
+    )
+    # groupby left per_link sorted by link, so this stable sort keeps ties in that order.
+    df = (
+        per_link.sort_values(clicks, ascending=False, kind="stable")
+        .groupby(_LINK_KEY)
+        .agg(**{clicks: (clicks, "sum"), link: (link, "first")})
     )
     return df.reset_index() if ignore_index else df
 
 
 def get_outbound_link_totals_change(
-    params, start_current, end_current, start_prior, end_prior
+    params,
+    start_current,
+    end_current,
+    start_prior,
+    end_prior,
+    *,
+    case_insensitive_hosts,
 ):
-    """Fetch clicks per link clicked this month, with the change from the prior month."""
+    """Fetch clicks per link clicked this month, with the change from the prior month.
+
+    Links are grouped as _link_group_key gives, and each row shows the link's
+    most-clicked spelling this month.
+    """
     df = elements.get_one_period_change_df(
-        _outbound_link_totals_df,
+        partial(
+            _outbound_link_totals_df, case_insensitive_hosts=case_insensitive_hosts
+        ),
         [SYNTHETIC_METRIC_CLICKS],
         params,
         start_current,
@@ -270,7 +330,7 @@ def get_outbound_link_totals_change(
         end_prior,
         sort_results=[SYNTHETIC_METRIC_CLICKS],
     )
-    return df.loc[df[SYNTHETIC_METRIC_CLICKS["alias"]] > 0]
+    return df.loc[df[SYNTHETIC_METRIC_CLICKS["alias"]] > 0].drop(columns=_LINK_KEY)
 
 
 def get_search_queries(params, search_path="/search"):
@@ -418,6 +478,7 @@ def fetch_data(
     filter_selections=True,
     file_downloads=True,
     file_download_events=True,
+    case_insensitive_link_hosts=None,
 ):
     """Fetch all analytics data for the static site.
 
@@ -440,16 +501,34 @@ def fetch_data(
             "file_downloads" is None.
         file_download_events: Whether to query GA4 file_download events. When
             False, "file_download_events" is None.
+        case_insensitive_link_hosts: Optional list of hosts, such as
+            ["duos.org"], whose outbound link paths are grouped without regard
+            to case. See generate_site.
 
     Returns:
         Dict containing DataFrames and stats for each data type.
 
     Raises:
+        ValueError: If case_insensitive_link_hosts is a str, or has an entry
+            containing "/" or ":".
         Exception: Any error from a query propagates, with a note naming the
             section being fetched.
     """
     if custom_events is None:
         custom_events = []
+
+    if isinstance(case_insensitive_link_hosts, str):
+        raise ValueError(
+            "case_insensitive_link_hosts must be a list of hosts, "
+            f"got the str {case_insensitive_link_hosts!r}"
+        )
+    hosts = case_insensitive_link_hosts or ()
+    for host in hosts:
+        if "/" in host or ":" in host:
+            raise ValueError(
+                f"case_insensitive_link_hosts entries must be bare hosts, got: {host!r}"
+            )
+    case_insensitive_hosts = frozenset(host.lower() for host in hosts)
 
     if exclude_dates:
         for d in exclude_dates:
@@ -539,6 +618,7 @@ def fetch_data(
             end_date_current,
             start_date_prior,
             end_date_prior,
+            case_insensitive_hosts=case_insensitive_hosts,
         )
 
     df_filter_selected = None
@@ -592,7 +672,11 @@ def fetch_data(
     access_requests = []
     if access_request_urls:
         with _fetching("access requests"):
-            access_requests = get_access_requests(params, access_request_urls)
+            access_requests = get_access_requests(
+                params,
+                access_request_urls,
+                case_insensitive_hosts=case_insensitive_hosts,
+            )
 
     file_download_events_total = None
     if file_download_events:

@@ -10,8 +10,8 @@ from analytics.static_site import generator
 FLAGS = ["filter_selections", "file_downloads", "file_download_events"]
 
 
-def _fetch_flags(**flags):
-    """Run generate_site with flags and return the flag values fetch_data received."""
+def _fetch_data_kwargs(**kwargs):
+    """Run generate_site with kwargs and return the kwargs fetch_data received."""
     with ExitStack() as stack, tempfile.TemporaryDirectory() as tmp:
         stack.enter_context(redirect_stdout(StringIO()))
         stack.enter_context(mock.patch.object(generator, "write_page"))
@@ -24,9 +24,15 @@ def _fetch_flags(**flags):
             current_month="2026-10",
             analytics_start="2024-01-01",
             output_dir=tmp,
-            **flags,
+            **kwargs,
         )
-        return {flag: fetch_data.call_args.kwargs[flag] for flag in FLAGS}
+        return fetch_data.call_args.kwargs
+
+
+def _fetch_flags(**flags):
+    """Run generate_site with flags and return the flag values fetch_data received."""
+    kwargs = _fetch_data_kwargs(**flags)
+    return {flag: kwargs[flag] for flag in FLAGS}
 
 
 class GenerateSiteFlagsTest(unittest.TestCase):
@@ -35,6 +41,10 @@ class GenerateSiteFlagsTest(unittest.TestCase):
             with self.subTest(flag):
                 expected = {name: name != flag for name in FLAGS}
                 self.assertEqual(_fetch_flags(**{flag: False}), expected)
+
+    def test_case_insensitive_link_hosts_reaches_fetch_data(self):
+        kwargs = _fetch_data_kwargs(case_insensitive_link_hosts=["duos.org"])
+        self.assertEqual(kwargs["case_insensitive_link_hosts"], ["duos.org"])
 
 
 class WritePageTest(unittest.TestCase):
