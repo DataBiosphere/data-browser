@@ -288,6 +288,22 @@ class TestOutboundLinkTotals(unittest.TestCase):
         df = _outbound_link_totals_change(rows, frozenset())
         self.assertEqual(_clicks_by_link(df), {"https://duos.org/x": 7})
 
+    def test_keeps_user_info_case(self):
+        rows = {
+            "2026-08-01": [
+                ("/p1", "https://User:Secret@EXAMPLE.org/x", 2),
+                ("/p1", "https://user:secret@example.org/x", 5),
+            ]
+        }
+        df = _outbound_link_totals_change(rows, frozenset())
+        self.assertEqual(
+            _clicks_by_link(df),
+            {
+                "https://User:Secret@EXAMPLE.org/x": 2,
+                "https://user:secret@example.org/x": 5,
+            },
+        )
+
     def test_merges_path_case_only_for_listed_hosts(self):
         rows = {
             "2026-08-01": [

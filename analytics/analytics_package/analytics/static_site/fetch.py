@@ -266,10 +266,11 @@ def _link_group_key(link, case_insensitive_hosts):
     path = (
         parts.path.lower() if parts.hostname in case_insensitive_hosts else parts.path
     )
+    userinfo, at, host = parts.netloc.rpartition("@")
     return urlunsplit(
         (
             parts.scheme.lower(),
-            parts.netloc.lower(),
+            userinfo + at + host.lower(),
             path,
             parts.query,
             parts.fragment,
