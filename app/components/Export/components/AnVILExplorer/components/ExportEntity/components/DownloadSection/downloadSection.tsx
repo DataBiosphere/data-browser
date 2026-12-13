@@ -14,7 +14,7 @@ import type { Props } from "./types";
 export const DownloadSection = ({ dataset }: Props): JSX.Element => {
   const isNRES = isDatasetNRESConsentGroup(dataset);
   return (
-    <StyledStack gap={1}>
+    <StyledStack>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}

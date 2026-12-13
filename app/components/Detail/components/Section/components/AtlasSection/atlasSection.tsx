@@ -1,10 +1,11 @@
 import { SectionTitle } from "@databiosphere/findable-ui/lib/components/common/Section/components/SectionTitle/sectionTitle";
+import { SectionContent } from "@databiosphere/findable-ui/lib/components/common/Section/section.styles";
+import { STACK_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/stack";
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
-import { Grid, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { JSX } from "react";
 import { NetworkIcon } from "../../../../../common/NetworkIcon/networkIcon";
-import { StyledSection } from "./atlasSection.styles";
-import { GRID_PROPS } from "./constants";
+import { StyledAtlas, StyledSection } from "./atlasSection.styles";
 import { Atlas } from "./types";
 
 interface AtlasProps {
@@ -14,25 +15,23 @@ interface AtlasProps {
 export const AtlasSection = ({ atlases }: AtlasProps): JSX.Element => {
   return (
     <StyledSection>
-      <Grid {...GRID_PROPS.COLUMN} spacing={4}>
-        <SectionTitle title="Atlas" />
-        <Grid {...GRID_PROPS.COLUMN} spacing={2}>
-          {atlases.length > 0 ? (
-            atlases.map(({ atlasName, networkKey }, i) => (
-              <Grid key={i} alignItems="center" container spacing={2}>
-                <NetworkIcon networkKey={networkKey} />
-                <Typography variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}>
-                  {atlasName}
-                </Typography>
-              </Grid>
-            ))
-          ) : (
-            <Typography variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}>
-              None
-            </Typography>
-          )}
-        </Grid>
-      </Grid>
+      <SectionTitle title="Atlas" />
+      <SectionContent>
+        {atlases.length > 0 ? (
+          atlases.map(({ atlasName, networkKey }, i) => (
+            <StyledAtlas key={i} direction={STACK_PROPS.DIRECTION.ROW}>
+              <NetworkIcon networkKey={networkKey} />
+              <Typography variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}>
+                {atlasName}
+              </Typography>
+            </StyledAtlas>
+          ))
+        ) : (
+          <Typography variant={TYPOGRAPHY_PROPS.VARIANT.BODY_400}>
+            None
+          </Typography>
+        )}
+      </SectionContent>
     </StyledSection>
   );
 };

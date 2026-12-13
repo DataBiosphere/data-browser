@@ -1,5 +1,6 @@
-import { Stack as MStack } from "@mui/material";
+import { STACK_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/stack";
 import { JSX, ReactNode } from "react";
+import { StyledStack } from "./stack.styles";
 
 interface StackProps {
   children: ReactNode | ReactNode[];
@@ -7,14 +8,12 @@ interface StackProps {
 
 export const Stack = ({ children }: StackProps): JSX.Element => {
   return (
-    <MStack
-      alignItems="center"
-      direction="row"
-      mt={{ sm: -2 }}
+    <StyledStack
+      direction={STACK_PROPS.DIRECTION.ROW}
       spacing={4}
       useFlexGap={true}
     >
       {children}
-    </MStack>
+    </StyledStack>
   );
 };

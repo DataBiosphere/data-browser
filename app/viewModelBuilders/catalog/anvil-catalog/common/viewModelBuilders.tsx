@@ -374,7 +374,6 @@ export const buildStudyDetails = (
   keyValuePairs.set("APIs", getStudyAPIKeyValue(dbGapId));
   return {
     KeyElType: C.KeyElType,
-    KeyValuesElType: (props) => <C.Stack gap={4} {...props} />,
     ValueElType: C.ValueElType,
     keyValuePairs,
   };

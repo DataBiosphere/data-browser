@@ -60,6 +60,15 @@ class WritePageTest(unittest.TestCase):
                         (generator.TEMPLATE_DIR / asset).read_bytes(),
                     )
 
+    def test_keeps_each_toggletip_with_its_word_using_findable_ui_nowrap(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            generator.write_page({"site_title": "Test"}, tmp)
+            output = Path(tmp)
+            page = (output / "index.html").read_text()
+            self.assertIn('<span class="fui-nowrap">', page)
+            self.assertNotIn("stat-label-nowrap", page)
+            self.assertIn(".fui-nowrap {", (output / "analytics.css").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

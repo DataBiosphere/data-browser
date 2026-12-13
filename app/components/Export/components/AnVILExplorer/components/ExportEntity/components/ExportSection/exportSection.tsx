@@ -9,7 +9,7 @@ import { StyledStack } from "../../../common/stack.styles";
  */
 export const ExportSection = (): JSX.Element => {
   return (
-    <StyledStack gap={1}>
+    <StyledStack>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}

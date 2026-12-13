@@ -7,6 +7,8 @@ import { Stack } from "@mui/material";
  * export method cards on mobile.
  */
 export const StyledStack = styled(Stack)`
+  gap: 4px;
+
   ${bpDownSm} {
     padding: 0 16px;
   }

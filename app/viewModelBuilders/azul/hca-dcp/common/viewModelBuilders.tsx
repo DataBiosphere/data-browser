@@ -112,6 +112,11 @@ import {
   bindFileSummaryResponse,
   mapExportSummary,
 } from "./summaryMapper/summaryMapper";
+import {
+  StyledAccessionsGrid,
+  StyledAccessionsValue,
+  StyledFileCountsGrid,
+} from "./viewModelBuilders.styles";
 
 /**
  * Build props for the KeyValuePairs component for displaying the project accessions.
@@ -139,12 +144,8 @@ export const buildAccessions = (
   return {
     KeyElType: (props) => <C.KeyElType color="ink.main" {...props} />,
     KeyValueElType: Fragment,
-    KeyValuesElType: (props) => (
-      <C.Grid gap={1} gridTemplateColumns="auto 1fr" {...props} />
-    ),
-    ValueElType: (props) => (
-      <C.GridItem display="flex" flexWrap="wrap" {...props} />
-    ),
+    KeyValuesElType: StyledAccessionsGrid,
+    ValueElType: StyledAccessionsValue,
     keyValuePairs,
   };
 };
@@ -1098,16 +1099,7 @@ export const buildFileCounts = (
 ): React.ComponentProps<typeof C.KeyValuePairs> => {
   return {
     KeyValueElType: Fragment,
-    KeyValuesElType: (props) => (
-      <C.Grid
-        gridSx={{
-          alignSelf: "stretch",
-          gap: 2,
-          gridTemplateColumns: "1fr auto",
-        }}
-        {...props}
-      />
-    ),
+    KeyValuesElType: StyledFileCountsGrid,
     keyValuePairs: getFileCountsKeyValuePairs(projectsResponse),
   };
 };
@@ -1387,18 +1379,18 @@ export const buildTotalCells = (
 };
 
 /**
- * Returns grid props for the Grid component.
+ * Returns grid props for the Box component.
  * Views render as follows:
  * - mobile view: grid component is ignored and children are rendered as direct children of the next ancestor.
  * - tablet view: 2 columns.
  * - desktop view: 3 columns.
- * @returns model to be used as props for the Grid component.
+ * @returns model to be used as props for the Box component.
  */
 export const buildTripleColumnGrid = (): Partial<
-  React.ComponentProps<typeof C.Grid>
+  React.ComponentProps<typeof C.Box>
 > => {
   return {
-    gridSx: {
+    sx: {
       display: { sm: "grid", xs: "contents" },
       gap: 4,
       gridTemplateColumns: { md: "repeat(3, 1fr)", sm: "1fr 1fr" },
