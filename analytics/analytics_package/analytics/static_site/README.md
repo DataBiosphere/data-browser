@@ -15,8 +15,8 @@ See the [repository's main analytics readme](../../../readme.md) for details on 
 | `export.py` | Exports DataFrames and dicts to JSON files in `<output folder>/data/` |
 | `resolve.py` | Resolves entity UUIDs to titles via catalog APIs (AnVIL, HCA/LungMAP Azul) |
 | `template/index.html` | Config-driven HTML template with Chart.js charts and data tables |
-| `template/analytics.css` | Copy of `static/analytics.css` from `@databiosphere/findable-ui` v64.0.0 (re-copy from `node_modules` on upgrade, and re-sync `index.html` with its usage notes); copied next to each site's `index.html` |
-| `template/analytics.js` | Copy of `static/analytics.js` from `@databiosphere/findable-ui` v64.0.0, which runs the tooltips and toggletips (re-copy with `analytics.css`); copied next to each site's `index.html` |
+| `template/analytics.css` | Copy of `static/analytics.css` from `@databiosphere/findable-ui` v65.0.0 (re-copy from `node_modules` on upgrade, and re-sync `index.html` with its usage notes); copied next to each site's `index.html` |
+| `template/analytics.js` | Copy of `static/analytics.js` from `@databiosphere/findable-ui` v65.0.0, which runs the tooltips and toggletips (re-copy with `analytics.css`); copied next to each site's `index.html` |
 
 ### Per-app scripts
 

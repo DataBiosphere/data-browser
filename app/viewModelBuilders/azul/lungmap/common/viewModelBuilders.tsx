@@ -150,18 +150,18 @@ export const buildManifestDownload = (
 };
 
 /**
- * Returns grid props for the Grid component.
+ * Returns grid props for the Box component.
  * Views render as follows:
  * - mobile view: grid component is ignored and children are rendered as direct children of the next ancestor.
  * - tablet view: 2 columns.
  * - desktop view: 3 columns.
- * @returns model to be used as props for the Grid component.
+ * @returns model to be used as props for the Box component.
  */
 export const buildTripleColumnGrid = (): Partial<
-  React.ComponentProps<typeof C.Grid>
+  React.ComponentProps<typeof C.Box>
 > => {
   return {
-    gridSx: {
+    sx: {
       display: { sm: "grid", xs: "contents" },
       gap: 4,
       gridTemplateColumns: { md: "repeat(3, 1fr)", sm: "1fr 1fr" },

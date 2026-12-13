@@ -60,9 +60,9 @@ export const mainColumn: ComponentConfig[] = [
       } as ComponentConfig<typeof C.FluidPaper>,
       {
         children: getExportDataReleasePolicy(),
-        component: C.Grid,
+        component: C.Box,
         viewBuilder: V.buildTripleColumnGrid,
-      } as ComponentConfig<typeof C.Grid>,
+      } as ComponentConfig<typeof C.Box>,
     ],
     component: C.BackPageContentSingleColumn,
   } as ComponentConfig<typeof C.BackPageContentSingleColumn>,

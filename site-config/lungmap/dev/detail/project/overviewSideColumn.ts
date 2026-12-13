@@ -7,23 +7,15 @@ export const sideColumn: ComponentConfig[] = [
   {
     children: [
       {
-        children: [
-          {
-            component: C.SectionTitle,
-            props: {
-              title: "Analysis Portals",
-            },
-          } as ComponentConfig<typeof C.SectionTitle>,
-          {
-            component: C.KeyValuePairs,
-            viewBuilder: V.buildAnalysisPortals,
-          } as ComponentConfig<typeof C.KeyValuePairs, ProjectsResponse>,
-        ],
-        component: C.Grid,
+        component: C.SectionTitle,
         props: {
-          gridSx: { gap: 4 },
+          title: "Analysis Portals",
         },
-      } as ComponentConfig<typeof C.Grid>,
+      } as ComponentConfig<typeof C.SectionTitle>,
+      {
+        component: C.KeyValuePairs,
+        viewBuilder: V.buildAnalysisPortals,
+      } as ComponentConfig<typeof C.KeyValuePairs, ProjectsResponse>,
     ],
     component: C.GridPaperSection,
   } as ComponentConfig<typeof C.GridPaperSection>,

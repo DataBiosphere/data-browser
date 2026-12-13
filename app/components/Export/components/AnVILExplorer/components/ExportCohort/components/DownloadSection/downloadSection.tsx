@@ -14,7 +14,7 @@ import type { Props } from "./types";
 export const DownloadSection = ({ viewContext }: Props): JSX.Element => {
   const isNRES = hasNRESConsentGroup(viewContext.fileManifestState);
   return (
-    <StyledStack gap={1}>
+    <StyledStack>
       <Typography
         component="h2"
         variant={TYPOGRAPHY_PROPS.VARIANT.HEADING_SMALL}

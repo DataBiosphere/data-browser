@@ -233,6 +233,21 @@
  *   on a tap or click outside it, or when focus moves to another element on
  *   the page.
  *
+ * Trigger after text:
+ *   A browser can start a new line just before a tooltip or toggletip, so
+ *   an icon trigger such as an info icon can end up on a line by itself,
+ *   away from the text it explains. To keep the trigger on the line with
+ *   the word before it, wrap that word and the tooltip or toggletip in
+ *   .fui-nowrap. The tooltip or toggletip content inside it still wraps:
+ *
+ *   <p>
+ *     Engagement
+ *     <span class="fui-nowrap">
+ *       rate
+ *       <span class="fui-toggletip">...</span>
+ *     </span>
+ *   </p>
+ *
  * Narrow containers:
  *   Where the browser doesn't support CSS anchor positioning, tooltip and
  *   toggletip content is centred on its trigger and can run off screen from
@@ -245,8 +260,11 @@
  *   with anchor positioning ignore the class.
  *
  *   <p class="fui-tooltip-boundary">
- *     Engagement rate
- *     <span class="fui-toggletip">...</span>
+ *     Engagement
+ *     <span class="fui-nowrap">
+ *       rate
+ *       <span class="fui-toggletip">...</span>
+ *     </span>
  *   </p>
  */
 
@@ -837,6 +855,11 @@
   position: relative;
 }
 
+/* Keeps a tooltip or toggletip trigger on the line with the word before it */
+.fui-nowrap {
+  text-wrap: nowrap;
+}
+
 /* Removes the button styling, so the trigger looks like the text around it */
 .fui-tooltip-trigger,
 .fui-toggletip-trigger {
@@ -877,6 +900,9 @@
   padding: var(--fui-space-8) var(--fui-space-12);
   position: absolute;
   text-align: start;
+  /* Wraps the content under a nowrap ancestor, such as .fui-nowrap, and keeps
+     the line breaks it inherits */
+  text-wrap: wrap;
   transform: translateX(-50%);
   transition:
     opacity 150ms,

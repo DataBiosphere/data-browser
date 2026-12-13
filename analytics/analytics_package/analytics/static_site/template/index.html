@@ -37,14 +37,6 @@
             margin-left: var(--fui-space-4);
         }
 
-        .stat-label-nowrap {
-            white-space: nowrap;
-        }
-
-        .stat-label-nowrap .fui-toggletip-content {
-            white-space: normal;
-        }
-
         .stat-change {
             font: var(--fui-font-body-small-400);
             margin-top: var(--fui-space-8);
@@ -535,10 +527,10 @@
                 const toggletipId = `stat-toggletip-${++helpCount}`;
                 const buttonLabel = escapeHtml(`About ${label.replace(/\n/g, ' ')}`);
                 // No whitespace before the button, so the gap is only its margin.
-                // The label's last word shares a nowrap span with the button,
-                // so the button stays on the same line as that word.
+                // The label's last word shares findable-ui's .fui-nowrap span
+                // with the button, so the button stays on the same line as that word.
                 const lastSpace = labelHtml.lastIndexOf(' ');
-                labelContent = `${labelHtml.slice(0, lastSpace + 1)}<span class="stat-label-nowrap">${labelHtml.slice(lastSpace + 1)}<span class="fui-toggletip">
+                labelContent = `${labelHtml.slice(0, lastSpace + 1)}<span class="fui-nowrap">${labelHtml.slice(lastSpace + 1)}<span class="fui-toggletip">
                         <button type="button" class="fui-toggletip-trigger" aria-controls="${toggletipId}" aria-expanded="false" aria-label="${buttonLabel}">&#9432;</button>
                         <span class="fui-toggletip-content" id="${toggletipId}">${toggletip}</span>
                     </span></span>`;

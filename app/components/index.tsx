@@ -19,8 +19,6 @@ export { OpenInNewIcon } from "@databiosphere/findable-ui/lib/components/common/
 export { SlackIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/SlackIcon/slackIcon";
 export { XIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/XIcon/xIcon";
 export { YouTubeIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/YouTubeIcon/youTubeIcon";
-export { GridItem } from "@databiosphere/findable-ui/lib/components/common/Grid/components/GridItem/gridItem";
-export { Grid } from "@databiosphere/findable-ui/lib/components/common/Grid/grid";
 export { KeyElType } from "@databiosphere/findable-ui/lib/components/common/KeyValuePairs/components/KeyElType/keyElType";
 export { KeyValueElType } from "@databiosphere/findable-ui/lib/components/common/KeyValuePairs/components/KeyValueElType/keyValueElType";
 export { ValueElType } from "@databiosphere/findable-ui/lib/components/common/KeyValuePairs/components/ValueElType/valueElType";
@@ -31,7 +29,6 @@ export { SectionTitle } from "@databiosphere/findable-ui/lib/components/common/S
 export { GridPaperSection } from "@databiosphere/findable-ui/lib/components/common/Section/section.styles";
 export { Sections } from "@databiosphere/findable-ui/lib/components/common/Sections/sections";
 export { Divider } from "@databiosphere/findable-ui/lib/components/common/Stack/components/Divider/divider";
-export { Stack } from "@databiosphere/findable-ui/lib/components/common/Stack/stack";
 export { StaticImage } from "@databiosphere/findable-ui/lib/components/common/StaticImage/staticImage";
 export { TagWarning } from "@databiosphere/findable-ui/lib/components/common/Tag/tag.styles";
 export { TypographyWordBreak } from "@databiosphere/findable-ui/lib/components/common/Typography/TypographyWordBreak/TypographyWordBreak";
@@ -77,7 +74,7 @@ export { IdentityCell } from "@databiosphere/findable-ui/lib/components/Table/co
 export { NTagCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/NTagCell/nTagCell";
 export { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
 export { ExportMethodView } from "@databiosphere/findable-ui/lib/views/ExportMethodView/exportMethodView";
-export { AlertTitle } from "@mui/material";
+export { AlertTitle, Box, Stack } from "@mui/material";
 export { Announcements } from "./common/Banner/components/Announcements/announcements";
 export { ButtonOutline } from "./common/Button/components/ButtonOutline/buttonOutline";
 export { MdxMarkdown } from "./common/MDXMarkdown/mdxMarkdown";
