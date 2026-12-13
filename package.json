@@ -93,7 +93,7 @@
     "eslint-plugin-perfectionist": "^4",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react-hooks": "^7",
-    "eslint-plugin-sonarjs": "^3",
+    "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-sort-destructure-keys": "^3",
     "got": "^14.4.5",
     "husky": "^9.1.7",
@@ -105,12 +105,9 @@
     "typescript": "^5.9.3"
   },
   "engines": {
-    "node": "22.13.0"
+    "node": "^26.0.0"
   },
   "overrides": {
-    "eslint-plugin-sonarjs@^3": {
-      "minimatch": "^11.0.1"
-    },
     "@jest/reporters@^29": {
       "glob": "^14.0.6"
     },

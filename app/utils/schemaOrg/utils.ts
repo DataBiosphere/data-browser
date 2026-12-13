@@ -52,7 +52,7 @@ export function escapeJsonForHtml(json: string): string {
 export function stripHtmlTags(value: string): string {
   return (
     value
-      // eslint-disable-next-line sonarjs/slow-regex -- `[^>]+` is bounded by the next `>` or end-of-input; no nested quantifiers or alternation, so backtracking is linear.
+      // eslint-disable-next-line sonarjs/super-linear-regex -- `[^>]+` is bounded by the next `>` or end-of-input; no nested quantifiers or alternation, so backtracking is linear.
       .replace(/<[^>]+>/g, " ")
       .replace(/\s+/g, " ")
       .trim()

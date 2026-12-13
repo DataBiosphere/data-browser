@@ -5,6 +5,7 @@ import {
   ANVIL_CATALOG_TAB_LIST,
 } from "./anvilcatalog-tabs";
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testUrl`
 test("Expect the consortia tab to appear as selected when the corresponding url is accessed", async ({
   page,
 }) => {
@@ -12,6 +13,7 @@ test("Expect the consortia tab to appear as selected when the corresponding url 
   await testUrl(page, tab, ANVIL_CATALOG_TAB_LIST);
 });
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testUrl`
 test("Expect the studies tab to appear as selected when the corresponding url is accessedb", async ({
   page,
 }) => {
@@ -19,6 +21,7 @@ test("Expect the studies tab to appear as selected when the corresponding url is
   await testUrl(page, tab, ANVIL_CATALOG_TAB_LIST);
 });
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testUrl`
 test("Expect the workspaces tab to appear as selected when the corresponding url is accessed", async ({
   page,
 }) => {
