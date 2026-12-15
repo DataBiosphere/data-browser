@@ -5,6 +5,7 @@ import {
 } from "../testFunctions";
 import { ANVIL_CATALOG_TABS } from "./anvilcatalog-tabs";
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testSelectableColumns`
 test("Expect the checkboxes in the 'Edit Columns' menu to add those columns to the tab in the Consortia tab", async ({
   page,
 }) => {
@@ -12,6 +13,7 @@ test("Expect the checkboxes in the 'Edit Columns' menu to add those columns to t
   await testSelectableColumns(page, tab);
 });
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testPreSelectedColumns`
 test("Expect the checkboxes for preselected columns in the 'Edit Columns' menu to be checked and enabled on the Consortia tab", async ({
   page,
 }) => {
@@ -19,6 +21,7 @@ test("Expect the checkboxes for preselected columns in the 'Edit Columns' menu t
   await testPreSelectedColumns(page, tab);
 });
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testPreSelectedColumns`
 test("Expect the checkboxes for preselected columns in the 'Edit Columns' menu to be checked and enabled on the Studies tab", async ({
   page,
 }) => {
@@ -26,6 +29,7 @@ test("Expect the checkboxes for preselected columns in the 'Edit Columns' menu t
   await testPreSelectedColumns(page, tab);
 });
 
+// eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `testPreSelectedColumns`
 test("Expect the checkboxes for preselected columns in the 'Edit Columns' menu to be checked and enabled on the Workspaces tab", async ({
   page,
 }) => {

@@ -102,6 +102,7 @@ test.describe("AnVIL Data Explorer Export", () => {
     }
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `expectExportSectionsAligned` (#5186)
   test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
     page,
   }) => {
