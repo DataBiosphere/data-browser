@@ -51,9 +51,9 @@ const MOBILE_VIEWPORT = { height: 844, width: 390 };
 const VISIBLE_TIMEOUT = 15 * 1000;
 
 /**
- * Returns one message per alignment check the measured offsets fail: a heading missing or out of order at either
- * width, a heading off the title's left edge, or, at mobile width, a heading not ending `MOBILE_SIDE_PADDING` inside
- * the viewport's right edge.
+ * Returns one message per alignment check the measured offsets fail: measured headings other than
+ * `EXPORT_PAGE_SECTION_HEADINGS` at either width, a heading off the title's left edge, or, at mobile width, a heading
+ * not ending `MOBILE_SIDE_PADDING` inside the viewport's right edge.
  * @param offsets - Offsets from `measureExportSectionOffsets`.
  * @returns Failure messages; empty when every check passes.
  */
