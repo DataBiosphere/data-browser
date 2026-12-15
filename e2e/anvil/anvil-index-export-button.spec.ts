@@ -1,10 +1,10 @@
 import type { ElementHandle, Locator, Page, Response } from "@playwright/test";
-import { expect, test } from "@playwright/test";
+import { test } from "@playwright/test";
 import { MUI_CLASSES, TEST_IDS } from "../features/common/constants";
 import { getCard } from "../features/common/locators";
 import { ANVIL_TABS } from "./anvil-tabs";
 import { TITLE_TEXT_REQUEST_FILE_MANIFEST_SELECTED_DATA } from "./common/constants";
-import { expectExportSectionsAligned } from "./common/utils";
+import { expect } from "./common/matchers";
 
 const TIMEOUT_DOWNLOAD = 10000;
 const TIMEOUT_EXPORT_REQUEST = 60000;
@@ -102,13 +102,12 @@ test.describe("AnVIL Data Explorer Export", () => {
     }
   });
 
-  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts in `expectExportSectionsAligned` (#5186)
   test("lines up the export page's Export and Download sections with the title at desktop and mobile widths", async ({
     page,
   }) => {
     await page.goto("/export");
 
-    await expectExportSectionsAligned(page);
+    await expect(page).toHaveAlignedExportSections();
   });
 });
 

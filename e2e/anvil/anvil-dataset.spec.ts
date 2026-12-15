@@ -1,4 +1,4 @@
-import { expect, Locator, Page, Request, test } from "@playwright/test";
+import { Locator, Page, Request, test } from "@playwright/test";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
 import { MUI_CLASSES } from "../features/common/constants";
@@ -13,7 +13,7 @@ import {
   TITLE_TEXT_ANALYZE_IN_TERRA,
   TITLE_TEXT_REQUEST_FILE_MANIFEST,
 } from "./common/constants";
-import { expectExportSectionsAligned } from "./common/utils";
+import { expect } from "./common/matchers";
 
 const { describe } = test;
 
@@ -189,7 +189,7 @@ describe("Dataset", () => {
     await goToDataset(page, CHIP_TEXT_ACCESS_GRANTED);
     await goToDatasetSubpath(page, "/export");
 
-    await expectExportSectionsAligned(page);
+    await expect(page).toHaveAlignedExportSections();
   });
 });
 
