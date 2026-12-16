@@ -1,13 +1,37 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect } from "@playwright/test";
 
 type BoundingBox = NonNullable<Awaited<ReturnType<Locator["boundingBox"]>>>;
+
+interface ExportSectionOffsets {
+  desktop: SectionOffset[];
+  mobile: MobileSectionOffset[];
+}
+
+interface MobileSectionOffset extends SectionOffset {
+  /**
+   * Distance in pixels between the heading's right edge and `MOBILE_SIDE_PADDING` inside the viewport's right edge.
+   */
+  viewportRightOffset: number;
+}
 
 interface SectionHeadingMeasure {
   heading: BoundingBox;
   name: string;
   title: BoundingBox;
 }
+
+interface SectionOffset {
+  name: string;
+  /**
+   * Distance in pixels between the heading's left edge and the page title's left edge.
+   */
+  titleLeftOffset: number;
+}
+
+/**
+ * Largest offset, in pixels, that still counts as aligned.
+ */
+const ALIGNMENT_TOLERANCE = 1;
 
 /**
  * The export page's section headings, between the export method cards.
@@ -22,34 +46,45 @@ const MOBILE_SIDE_PADDING = 16;
 const MOBILE_VIEWPORT = { height: 844, width: 390 };
 
 /**
- * Asserts that the measured heading starts at the page title's left edge.
- * @param measure - Heading and title measurements.
+ * How long to wait for a heading to become visible, in milliseconds; matches the config's `expect.timeout`.
  */
-function expectAtTitleLeftEdge(measure: SectionHeadingMeasure): void {
-  expect(
-    Math.abs(measure.heading.x - measure.title.x),
-    `"${measure.name}" starts at the title's left edge`
-  ).toBeLessThanOrEqual(1);
-}
+const VISIBLE_TIMEOUT = 15 * 1000;
 
 /**
- * Asserts that the export page's "Export" and "Download" headings start at the page title's left edge at the current
- * viewport. Then switches to a mobile viewport and asserts that they start at the title's left edge and end 16px from
- * the viewport's right edge.
- * @param page - Page, on an export page.
+ * Returns one message per alignment check the measured offsets fail: measured headings other than
+ * `EXPORT_PAGE_SECTION_HEADINGS` at either width, a heading off the title's left edge, or, at mobile width, a heading
+ * not ending `MOBILE_SIDE_PADDING` inside the viewport's right edge.
+ * @param offsets - Offsets from `measureExportSectionOffsets`.
+ * @returns Failure messages; empty when every check passes.
  */
-export async function expectExportSectionsAligned(page: Page): Promise<void> {
-  (await measureSectionHeadings(page)).forEach(expectAtTitleLeftEdge);
-
-  await page.setViewportSize(MOBILE_VIEWPORT);
-  const rightEdge = MOBILE_VIEWPORT.width - MOBILE_SIDE_PADDING;
-  for (const measure of await measureSectionHeadings(page)) {
-    expectAtTitleLeftEdge(measure);
-    expect(
-      Math.abs(measure.heading.x + measure.heading.width - rightEdge),
-      `"${measure.name}" ends ${MOBILE_SIDE_PADDING}px from the viewport's right edge`
-    ).toBeLessThanOrEqual(1);
+export function getExportSectionMisalignments(
+  offsets: ExportSectionOffsets
+): string[] {
+  const { desktop, mobile } = offsets;
+  const failures: string[] = [];
+  for (const viewportOffsets of [desktop, mobile]) {
+    const names = viewportOffsets.map(({ name }) => name);
+    if (names.join() !== EXPORT_PAGE_SECTION_HEADINGS.join()) {
+      failures.push(
+        `Measured headings ${JSON.stringify(names)}, expected ${JSON.stringify(EXPORT_PAGE_SECTION_HEADINGS)}`
+      );
+    }
   }
+  for (const { name, titleLeftOffset } of [...desktop, ...mobile]) {
+    if (titleLeftOffset > ALIGNMENT_TOLERANCE) {
+      failures.push(
+        `"${name}" starts at the title's left edge: expected an offset of at most ${ALIGNMENT_TOLERANCE}px, got ${titleLeftOffset}px`
+      );
+    }
+  }
+  for (const { name, viewportRightOffset } of mobile) {
+    if (viewportRightOffset > ALIGNMENT_TOLERANCE) {
+      failures.push(
+        `"${name}" ends ${MOBILE_SIDE_PADDING}px from the viewport's right edge: expected an offset of at most ${ALIGNMENT_TOLERANCE}px, got ${viewportRightOffset}px`
+      );
+    }
+  }
+  return failures;
 }
 
 /**
@@ -58,10 +93,34 @@ export async function expectExportSectionsAligned(page: Page): Promise<void> {
  * @returns The bounding box.
  */
 async function getBoundingBox(locator: Locator): Promise<BoundingBox> {
-  await expect(locator).toBeVisible();
+  await locator.waitFor({ state: "visible", timeout: VISIBLE_TIMEOUT });
   const box = await locator.boundingBox();
   if (!box) throw new Error(`${locator} has no bounding box`);
   return box;
+}
+
+/**
+ * Measures how far the export page's section headings sit from the page title's left edge at the current viewport.
+ * Then switches to a mobile viewport and measures how far they sit from the title's left edge and from
+ * `MOBILE_SIDE_PADDING` inside the viewport's right edge.
+ * @param page - Page, on an export page.
+ * @returns One offset per section heading, at the current viewport and at mobile width.
+ */
+export async function measureExportSectionOffsets(
+  page: Page
+): Promise<ExportSectionOffsets> {
+  const desktop = (await measureSectionHeadings(page)).map(toSectionOffset);
+
+  await page.setViewportSize(MOBILE_VIEWPORT);
+  const rightEdge = MOBILE_VIEWPORT.width - MOBILE_SIDE_PADDING;
+  const mobile = (await measureSectionHeadings(page)).map((measure) => ({
+    ...toSectionOffset(measure),
+    viewportRightOffset: Math.abs(
+      measure.heading.x + measure.heading.width - rightEdge
+    ),
+  }));
+
+  return { desktop, mobile };
 }
 
 /**
@@ -81,4 +140,16 @@ async function measureSectionHeadings(
     measures.push({ heading, name, title });
   }
   return measures;
+}
+
+/**
+ * Returns the heading's distance from the page title's left edge.
+ * @param measure - Heading and title measurements.
+ * @returns The heading's name and left-edge offset.
+ */
+function toSectionOffset(measure: SectionHeadingMeasure): SectionOffset {
+  return {
+    name: measure.name,
+    titleLeftOffset: Math.abs(measure.heading.x - measure.title.x),
+  };
 }
