@@ -28,11 +28,12 @@ import { createTheme, CssBaseline, Theme, ThemeProvider } from "@mui/material";
 import { AppCacheProvider } from "@mui/material-nextjs/v16-pagesRouter";
 import { createBreakpoints } from "@mui/system";
 import { deepmerge } from "@mui/utils";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { OgMeta } from "app/components/common/OgMeta/ogMeta";
 import { config } from "app/config/config";
 import { FEATURES } from "app/shared/entities";
 import type { AppProps } from "next/app";
-import { JSX, useEffect } from "react";
+import { JSX, useEffect, useState } from "react";
 import TagManager from "react-gtm-module";
 import { BREAKPOINTS } from "../site-config/common/constants";
 
@@ -63,6 +64,7 @@ function MyApp(props: AppProps): JSX.Element {
   const { floating, footer, header } = layout || {};
   const theme = createAppTheme(themeOptions);
   const { entityListType, pageDescription, pageTitle } = pageProps as PageProps;
+  const [queryClient] = useState(() => new QueryClient());
 
   // Initialize Google Tag Manager.
   useEffect(() => {
@@ -73,86 +75,93 @@ function MyApp(props: AppProps): JSX.Element {
 
   return (
     <AppCacheProvider {...props}>
-      <EmotionThemeProvider theme={theme}>
-        <ThemeProvider theme={theme}>
-          <DXConfigProvider config={appConfig} entityListType={entityListType}>
-            <Head pageTitle={pageTitle ?? undefined} />
-            <OgMeta
-              appTitle={appTitle}
-              browserURL={browserURL}
-              defaultDescription={description}
-              pageDescription={pageDescription}
-              pageTitle={pageTitle}
-            />
-            <CssBaseline />
-            <CatalogProvider>
-              <ServicesProvider>
-                <SystemStatusProvider>
-                  <GoogleSignInAuthenticationProvider
-                    SessionController={TerraProfileProvider}
-                    timeout={SESSION_TIMEOUT}
-                  >
-                    <LoginGuardProvider>
-                      <AppLayout>
-                        <ThemeProvider
-                          theme={(theme: Theme): Theme => {
-                            // eslint-disable-next-line @typescript-eslint/no-unused-vars -- MUI internal property 'vars' is automatically added when cssVariables is enabled.
-                            const { vars, ...themeWithoutVars } = theme;
-                            return createTheme(
-                              deepmerge(themeWithoutVars, {
-                                breakpoints: createBreakpoints(BREAKPOINTS),
-                              })
-                            );
-                          }}
-                        >
-                          <Header {...header} />
-                        </ThemeProvider>
-                        <ExploreListProvider
-                          allowedLists={getAllowedLists(appConfig)}
-                          initialList={
-                            entityListType || redirectRootToPath.slice(1)
-                          }
-                        >
-                          <ExploreStateProvider entityListType={entityListType}>
-                            <DataDictionaryStateProvider>
-                              <Main>
-                                <ErrorBoundary
-                                  fallbackRender={({
-                                    error,
-                                    reset,
-                                  }: {
-                                    error: DataExplorerError;
-                                    reset: () => void;
-                                  }): JSX.Element => (
-                                    <Error
-                                      errorMessage={error.message}
-                                      requestUrlMessage={
-                                        error.requestUrlMessage
-                                      }
-                                      rootPath={redirectRootToPath}
-                                      onReset={reset}
-                                    />
-                                  )}
-                                >
-                                  <FileManifestStateProvider>
-                                    <Component {...pageProps} />
-                                    <Floating {...floating} />
-                                  </FileManifestStateProvider>
-                                </ErrorBoundary>
-                              </Main>
-                            </DataDictionaryStateProvider>
-                          </ExploreStateProvider>
-                        </ExploreListProvider>
-                        <Footer {...footer} />
-                      </AppLayout>
-                    </LoginGuardProvider>
-                  </GoogleSignInAuthenticationProvider>
-                </SystemStatusProvider>
-              </ServicesProvider>
-            </CatalogProvider>
-          </DXConfigProvider>
-        </ThemeProvider>
-      </EmotionThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <EmotionThemeProvider theme={theme}>
+          <ThemeProvider theme={theme}>
+            <DXConfigProvider
+              config={appConfig}
+              entityListType={entityListType}
+            >
+              <Head pageTitle={pageTitle ?? undefined} />
+              <OgMeta
+                appTitle={appTitle}
+                browserURL={browserURL}
+                defaultDescription={description}
+                pageDescription={pageDescription}
+                pageTitle={pageTitle}
+              />
+              <CssBaseline />
+              <CatalogProvider>
+                <ServicesProvider>
+                  <SystemStatusProvider>
+                    <GoogleSignInAuthenticationProvider
+                      SessionController={TerraProfileProvider}
+                      timeout={SESSION_TIMEOUT}
+                    >
+                      <LoginGuardProvider>
+                        <AppLayout>
+                          <ThemeProvider
+                            theme={(theme: Theme): Theme => {
+                              // eslint-disable-next-line @typescript-eslint/no-unused-vars -- MUI internal property 'vars' is automatically added when cssVariables is enabled.
+                              const { vars, ...themeWithoutVars } = theme;
+                              return createTheme(
+                                deepmerge(themeWithoutVars, {
+                                  breakpoints: createBreakpoints(BREAKPOINTS),
+                                })
+                              );
+                            }}
+                          >
+                            <Header {...header} />
+                          </ThemeProvider>
+                          <ExploreListProvider
+                            allowedLists={getAllowedLists(appConfig)}
+                            initialList={
+                              entityListType || redirectRootToPath.slice(1)
+                            }
+                          >
+                            <ExploreStateProvider
+                              entityListType={entityListType}
+                            >
+                              <DataDictionaryStateProvider>
+                                <Main>
+                                  <ErrorBoundary
+                                    fallbackRender={({
+                                      error,
+                                      reset,
+                                    }: {
+                                      error: DataExplorerError;
+                                      reset: () => void;
+                                    }): JSX.Element => (
+                                      <Error
+                                        errorMessage={error.message}
+                                        requestUrlMessage={
+                                          error.requestUrlMessage
+                                        }
+                                        rootPath={redirectRootToPath}
+                                        onReset={reset}
+                                      />
+                                    )}
+                                  >
+                                    <FileManifestStateProvider>
+                                      <Component {...pageProps} />
+                                      <Floating {...floating} />
+                                    </FileManifestStateProvider>
+                                  </ErrorBoundary>
+                                </Main>
+                              </DataDictionaryStateProvider>
+                            </ExploreStateProvider>
+                          </ExploreListProvider>
+                          <Footer {...footer} />
+                        </AppLayout>
+                      </LoginGuardProvider>
+                    </GoogleSignInAuthenticationProvider>
+                  </SystemStatusProvider>
+                </ServicesProvider>
+              </CatalogProvider>
+            </DXConfigProvider>
+          </ThemeProvider>
+        </EmotionThemeProvider>
+      </QueryClientProvider>
     </AppCacheProvider>
   );
 }
