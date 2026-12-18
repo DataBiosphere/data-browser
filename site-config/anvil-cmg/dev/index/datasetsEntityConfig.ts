@@ -20,6 +20,8 @@ import { sideColumn } from "../detail/dataset/overviewSideColumn";
 import { top } from "../detail/dataset/top";
 import { entityListSlot } from "../ui/datasetsEntityList";
 import { entityViewSlot } from "../ui/entityView";
+import { buildSummarySlot } from "../ui/summarySlot";
+import { ENTITY_ROUTE } from "./constants";
 
 /**
  * Entity config object responsible for config related to the /datasets route.
@@ -128,14 +130,14 @@ export const datasetsEntityConfig: EntityConfig<DatasetsResponse> = {
       },
     },
   } as ListConfig<DatasetsResponse>,
-  route: "datasets",
+  route: ENTITY_ROUTE.DATASETS,
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
     slots: {
       entityListSlot,
       entityViewSlot,
+      summarySlot: buildSummarySlot(ENTITY_ROUTE.DATASETS),
     },
   },
 };

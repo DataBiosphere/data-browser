@@ -15,7 +15,6 @@ import { exportConfig } from "./export/exportConfig";
 import { filesEntityConfig } from "./index/filesEntityConfig";
 import { projectsEntityConfig } from "./index/projectsEntityConfig";
 import { samplesEntityConfig } from "./index/samplesEntityConfig";
-import { buildSummaries } from "./index/summaryViewModelBuilder";
 import { socialMedia } from "./socialMedia";
 
 // Template constants
@@ -121,10 +120,6 @@ export function makeConfig(
     },
     portalURL: portalUrl,
     redirectRootToPath: HOME_PAGE_PATH,
-    summaryConfig: {
-      apiPath: "index/summary",
-      mapResponse: buildSummaries,
-    },
   };
 }
 

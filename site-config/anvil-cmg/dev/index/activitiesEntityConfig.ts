@@ -14,6 +14,8 @@ import {
 } from "../../category";
 import { entityListSlot } from "../ui/entityList";
 import { entityViewSlot } from "../ui/entityView";
+import { buildSummarySlot } from "../ui/summarySlot";
+import { ENTITY_ROUTE } from "./constants";
 
 /**
  * Entity config object responsible for config related to the /activities route.
@@ -121,14 +123,14 @@ export const activitiesEntityConfig: EntityConfig<ActivitiesResponse> = {
       },
     },
   } as ListConfig<ActivitiesResponse>,
-  route: "activities",
+  route: ENTITY_ROUTE.ACTIVITIES,
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
     slots: {
       entityListSlot,
       entityViewSlot,
+      summarySlot: buildSummarySlot(ENTITY_ROUTE.ACTIVITIES),
     },
   },
 };

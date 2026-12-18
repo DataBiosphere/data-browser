@@ -9,7 +9,6 @@ import { CATEGORY_GROUP_CONFIG } from "./categoryGroup/categoryGroupConfig";
 import { ENTITIES } from "./entities/entities";
 import { EXPORT } from "./export/export";
 import { getLayout } from "./layout/layout";
-import { SUMMARY } from "./summary/summary";
 import { THEME_OPTIONS } from "./themeOptions/themeOptions";
 
 const APP_TITLE = "HCA Data Explorer";
@@ -63,7 +62,6 @@ export function makeConfig(
     layout: getLayout(APP_TITLE, portalUrl),
     portalURL: portalUrl,
     redirectRootToPath: REDIRECT_ROOT_TO_PATH,
-    summaryConfig: SUMMARY,
     systemStatus: {
       apiPath: `${dataUrl}${APIEndpoints.INDEX_STATUS}`,
       bindResponse: <SystemStatusBindResponseFn>bindSystemStatusResponse,
