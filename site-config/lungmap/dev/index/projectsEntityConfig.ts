@@ -26,6 +26,7 @@ import { sideColumn as overviewSideColumn } from "../detail/project/overviewSide
 import { mainColumn as projectFilesMainColumn } from "../detail/project/projectFilesMainColumn";
 import { sideColumn as projectFilesSideColumn } from "../detail/project/projectFilesSideColumn";
 import { top } from "../detail/project/top";
+import { buildSummarySlot } from "./summarySlot";
 
 /**
  * Entity config object responsible to config anything related to the /projects route.
@@ -266,7 +267,9 @@ export const projectsEntityConfig: EntityConfig = {
   route: "projects",
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
+    slots: {
+      summarySlot: buildSummarySlot("projects"),
+    },
   },
 };

@@ -5,6 +5,7 @@ import {
   getTitle,
 } from "../../../../../app/apis/azul/hca-dcp/common/utils";
 import { projectEdits } from "../../../../../app/viewModelBuilders/azul/hca-dcp/common/projectMapper/projectEdits/projectEdits";
+import { ENTITY_ROUTE } from "../constants";
 import { COLUMNS } from "./columns";
 import { DETAIL } from "./entity/detail";
 import { TABLE_OPTIONS } from "./tableOptions";
@@ -22,6 +23,6 @@ export const projectsEntityConfig: EntityConfig = {
   label: "Projects",
   list: { columns: COLUMNS, tableOptions: TABLE_OPTIONS },
   overrides: projectEdits,
-  route: "projects",
+  route: ENTITY_ROUTE.PROJECTS,
   ui: UI,
 };

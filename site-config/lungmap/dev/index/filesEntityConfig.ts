@@ -12,6 +12,7 @@ import {
 import { FilesResponse } from "../../../../app/apis/azul/hca-dcp/common/responses";
 import * as C from "../../../../app/components";
 import * as V from "../../../../app/viewModelBuilders/azul/hca-dcp/common/viewModelBuilders";
+import { buildSummarySlot } from "./summarySlot";
 
 export const filesEntityConfig: EntityConfig = {
   apiPath: "index/files",
@@ -268,7 +269,9 @@ export const filesEntityConfig: EntityConfig = {
   route: "files",
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
+    slots: {
+      summarySlot: buildSummarySlot("files"),
+    },
   },
 };

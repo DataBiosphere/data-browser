@@ -2,7 +2,8 @@ import { EntityConfig } from "@databiosphere/findable-ui/lib/config/entities";
 import { EXPLORE_MODE } from "@databiosphere/findable-ui/lib/hooks/useExploreMode/types";
 import { FilesResponse } from "../../../../../app/apis/azul/hca-dcp/common/responses";
 import { DETAIL } from "../common/detail/detail";
-import { UI } from "../common/ui/ui";
+import { buildUI } from "../common/ui/ui";
+import { ENTITY_ROUTE } from "../constants";
 import { COLUMNS } from "./columns";
 import { TABLE_OPTIONS } from "./tableOptions";
 
@@ -15,6 +16,6 @@ export const filesEntityConfig: EntityConfig<FilesResponse> = {
   exploreMode: EXPLORE_MODE.SS_FETCH_SS_FILTERING,
   label: "Files",
   list: { columns: COLUMNS, tableOptions: TABLE_OPTIONS },
-  route: "files",
-  ui: UI,
+  route: ENTITY_ROUTE.FILES,
+  ui: buildUI(ENTITY_ROUTE.FILES),
 };

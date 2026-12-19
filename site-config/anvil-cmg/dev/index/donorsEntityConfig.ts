@@ -14,6 +14,8 @@ import {
 } from "../../category";
 import { entityListSlot } from "../ui/entityList";
 import { entityViewSlot } from "../ui/entityView";
+import { buildSummarySlot } from "../ui/summarySlot";
+import { ENTITY_ROUTE } from "./constants";
 
 /**
  * Entity config object responsible for config related to the /donors route.
@@ -79,14 +81,14 @@ export const donorsEntityConfig: EntityConfig<DonorsResponse> = {
       },
     },
   } as ListConfig<DonorsResponse>,
-  route: "donors",
+  route: ENTITY_ROUTE.DONORS,
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
     slots: {
       entityListSlot,
       entityViewSlot,
+      summarySlot: buildSummarySlot(ENTITY_ROUTE.DONORS),
     },
   },
 };

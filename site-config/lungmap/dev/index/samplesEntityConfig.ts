@@ -12,6 +12,7 @@ import {
 import { SamplesResponse } from "../../../../app/apis/azul/hca-dcp/common/responses";
 import * as C from "../../../../app/components";
 import * as V from "../../../../app/viewModelBuilders/azul/hca-dcp/common/viewModelBuilders";
+import { buildSummarySlot } from "./summarySlot";
 
 export const samplesEntityConfig: EntityConfig = {
   apiPath: "index/samples",
@@ -207,7 +208,9 @@ export const samplesEntityConfig: EntityConfig = {
   route: "samples",
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
+    slots: {
+      summarySlot: buildSummarySlot("samples"),
+    },
   },
 };

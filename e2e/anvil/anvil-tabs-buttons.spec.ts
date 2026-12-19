@@ -23,6 +23,7 @@ test.describe("AnVIL tab navigation", () => {
         "aria-selected",
         "true"
       );
+      await expect(page.getByTestId(TEST_IDS.ENTITY_SUMMARY)).toBeVisible();
 
       const columns = Object.values(tab.preselectedColumns);
       for (const column of columns) {

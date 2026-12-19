@@ -25,7 +25,6 @@ import { mapAccessibleValue, mapDiagnosisValue } from "./index/common/utils";
 import { datasetsEntityConfig } from "./index/datasetsEntityConfig";
 import { donorsEntityConfig } from "./index/donorsEntityConfig";
 import { filesEntityConfig } from "./index/filesEntityConfig";
-import { buildSummaries } from "./index/summaryViewModelBuilder";
 import { getGuidesMenuItems } from "./layout/utils";
 
 // Template constants
@@ -241,10 +240,6 @@ export function makeConfig(
     },
     portalURL: portalUrl,
     redirectRootToPath: "/datasets",
-    summaryConfig: {
-      apiPath: "index/summary",
-      mapResponse: buildSummaries,
-    },
     systemStatus: {
       apiPath: `${dataUrl}${APIEndpoints.INDEX_STATUS}`,
       bindResponse: <SystemStatusBindResponseFn>bindSystemStatusResponse,

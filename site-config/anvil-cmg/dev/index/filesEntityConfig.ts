@@ -16,6 +16,8 @@ import {
 } from "../../category";
 import { entityViewSlot } from "../ui/entityView";
 import { filesEntityListSlot } from "../ui/filesEntityList";
+import { buildSummarySlot } from "../ui/summarySlot";
+import { ENTITY_ROUTE } from "./constants";
 
 export const downloadColumn: ColumnConfig<FilesResponse> = {
   componentConfig: {
@@ -137,14 +139,14 @@ export const filesEntityConfig: EntityConfig<FilesResponse> = {
       },
     },
   } as ListConfig<FilesResponse>,
-  route: "files",
+  route: ENTITY_ROUTE.FILES,
   ui: {
     enableExportButton: true,
-    enableSummary: true,
     enableTabs: true,
     slots: {
       entityListSlot: filesEntityListSlot,
       entityViewSlot,
+      summarySlot: buildSummarySlot(ENTITY_ROUTE.FILES),
     },
   },
 };
