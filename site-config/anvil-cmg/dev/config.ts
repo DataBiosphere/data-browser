@@ -4,6 +4,7 @@ import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/c
 import { SystemStatusBindResponseFn } from "@databiosphere/findable-ui/lib/config/entities";
 import { CATALOG_DEFAULT } from "../../../app/apis/azul/anvil-cmg/common/constants";
 import * as C from "../../../app/components/index";
+import { mapSelectCategoryValue } from "../../../app/config/utils";
 import { buildDataDictionary } from "../../../app/viewModelBuilders/azul/anvil-cmg/common/dataDictionaryMapper/dataDictionaryMapper";
 import { TABLE_OPTIONS } from "../../../app/viewModelBuilders/azul/anvil-cmg/common/dataDictionaryMapper/tableOptions";
 import { bindSystemStatusResponse } from "../../../app/viewModelBuilders/azul/common/systemStatusMapper/systemStatusMapper";
@@ -13,6 +14,7 @@ import {
   GIT_HUB_REPO_URL,
 } from "../../common/constants";
 import { SiteConfig } from "../../common/entities";
+import { ANVIL_CMG_CATEGORY_KEY, ANVIL_CMG_CATEGORY_LABEL } from "../category";
 import { announcements } from "./announcements/announcements";
 import { authenticationConfig } from "./authentication/authentication";
 import dataDictionary from "./dataDictionary/data-dictionary.json";
@@ -20,7 +22,7 @@ import { exportConfig } from "./export/export";
 import { activitiesEntityConfig } from "./index/activitiesEntityConfig";
 import { allStudiesEntityConfig } from "./index/allStudiesEntityConfig";
 import { biosamplesEntityConfig } from "./index/biosamplesEntityConfig";
-import { MY_STUDIES_CATEGORY_GROUP_CONFIG } from "./index/common/categoryGroupConfig";
+import { mapAccessibleValue, mapDiagnosisValue } from "./index/common/utils";
 import { ENTITY_ROUTE } from "./index/constants";
 import { datasetsEntityConfig } from "./index/datasetsEntityConfig";
 import { donorsEntityConfig } from "./index/donorsEntityConfig";
@@ -51,7 +53,102 @@ export function makeConfig(
     appTitle: APP_TITLE,
     authentication: authenticationConfig,
     browserURL: browserUrl,
-    categoryGroupConfig: MY_STUDIES_CATEGORY_GROUP_CONFIG,
+    categoryGroupConfig: {
+      categoryGroups: [
+        {
+          categoryConfigs: [
+            {
+              chart: { enable: false },
+              key: ANVIL_CMG_CATEGORY_KEY.DATASET_TITLE,
+              label: ANVIL_CMG_CATEGORY_LABEL.DATASET_TITLE,
+            },
+            {
+              chart: { enable: false },
+              key: ANVIL_CMG_CATEGORY_KEY.DATASET_REGISTERED_ID,
+              label: ANVIL_CMG_CATEGORY_LABEL.DATASET_REGISTERED_ID,
+            },
+            {
+              chart: { enable: false },
+              key: ANVIL_CMG_CATEGORY_KEY.DATASET_CONSENT_GROUP,
+              label: ANVIL_CMG_CATEGORY_LABEL.DATASET_CONSENT_GROUP,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.ACCESSIBLE,
+              label: ANVIL_CMG_CATEGORY_LABEL.ACCESSIBLE,
+              mapSelectCategoryValue:
+                mapSelectCategoryValue(mapAccessibleValue),
+            },
+          ],
+          label: "Dataset",
+        },
+        {
+          categoryConfigs: [
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.DIAGNOSE_DISEASE,
+              label: ANVIL_CMG_CATEGORY_LABEL.DIAGNOSE_DISEASE,
+              mapSelectCategoryValue: mapSelectCategoryValue(mapDiagnosisValue),
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.DONOR_ORGANISM_TYPE,
+              label: ANVIL_CMG_CATEGORY_LABEL.DONOR_ORGANISM_TYPE,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.DIAGNOSIS_PHENOTYPE,
+              label: ANVIL_CMG_CATEGORY_LABEL.DIAGNOSIS_PHENOTYPE,
+              mapSelectCategoryValue: mapSelectCategoryValue(mapDiagnosisValue),
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.DONOR_REPORTED_ETHNICITY,
+              label: ANVIL_CMG_CATEGORY_LABEL.DONOR_REPORTED_ETHNICITY,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.DONOR_PHENOTYPIC_SEX,
+              label: ANVIL_CMG_CATEGORY_LABEL.DONOR_PHENOTYPIC_SEX,
+            },
+          ],
+          label: "Donor",
+        },
+        {
+          categoryConfigs: [
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.BIOSAMPLE_ANATOMICAL_SITE,
+              label: ANVIL_CMG_CATEGORY_LABEL.BIOSAMPLE_ANATOMICAL_SITE,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.BIOSAMPLE_BIOSAMPLE_TYPE,
+              label: ANVIL_CMG_CATEGORY_LABEL.BIOSAMPLE_BIOSAMPLE_TYPE,
+            },
+          ],
+          label: "Biosample",
+        },
+        {
+          categoryConfigs: [
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.FILE_FILE_FORMAT,
+              label: ANVIL_CMG_CATEGORY_LABEL.FILE_FILE_FORMAT,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.FILE_DATA_MODALITY,
+              label: ANVIL_CMG_CATEGORY_LABEL.FILE_DATA_MODALITY,
+            },
+          ],
+          label: "File",
+        },
+        {
+          categoryConfigs: [
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.FILE_FILE_TYPE,
+              label: ANVIL_CMG_CATEGORY_LABEL.FILE_FILE_TYPE,
+            },
+            {
+              key: ANVIL_CMG_CATEGORY_KEY.PREP_MATERIAL_NAME,
+              label: ANVIL_CMG_CATEGORY_LABEL.PREP_MATERIAL_NAME,
+            },
+          ],
+        },
+      ],
+      key: "anvil-cmg",
+    },
     contentDir: "anvil-cmg",
     dataDictionaries: [
       {

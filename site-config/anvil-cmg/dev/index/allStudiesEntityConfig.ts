@@ -19,7 +19,6 @@ import {
 import { entityListSlot } from "../ui/datasetsEntityList";
 import { entityViewSlot } from "../ui/entityView";
 import { buildHiddenSummarySlot } from "../ui/summarySlot";
-import { FIND_STUDIES_CATEGORY_GROUP_CONFIG } from "./common/categoryGroupConfig";
 import { ALL_STUDIES_COLUMN, ENTITY_ROUTE } from "./constants";
 import { datasetsEntityConfig } from "./datasetsEntityConfig";
 
@@ -29,7 +28,6 @@ import { datasetsEntityConfig } from "./datasetsEntityConfig";
  */
 export const allStudiesEntityConfig: EntityConfig<DatasetsResponse> = {
   apiPath: "index/datasets",
-  categoryGroupConfig: FIND_STUDIES_CATEGORY_GROUP_CONFIG,
   detail: { ...datasetsEntityConfig.detail, staticLoad: false },
   excludeFromTabs: true,
   exploreMode: EXPLORE_MODE.SS_FETCH_SS_FILTERING,
