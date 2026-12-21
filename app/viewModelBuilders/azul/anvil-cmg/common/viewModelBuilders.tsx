@@ -24,6 +24,7 @@ import type { IdentityLinkProps } from "@databiosphere/findable-ui/lib/component
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
 import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 import type { StatusChipColor } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
+import { BUTTON_PRESETS } from "@databiosphere/findable-ui/lib/contracts/mui/Button/presets";
 import { FileFacet } from "@databiosphere/findable-ui/lib/hooks/useFileManifest/common/entities";
 import {
   findFacet,
@@ -109,12 +110,17 @@ import * as C from "../../../../components";
 import * as MDX from "../../../../components/common/MDXContent/anvil-cmg";
 import type { AccessibilityBadgeProps } from "../../../../components/Detail/components/AccessibilityBadge/types";
 import { RequestAccess } from "../../../../components/Detail/components/AnVILCMG/components/RequestAccess/requestAccess";
+import { getDbGapAccessUrl } from "../../../../components/Detail/components/AnVILCMG/components/RequestAccess/utils";
 import { Description } from "../../../../components/Detail/components/MDX/components/Description/description";
 import { ExportEntity } from "../../../../components/Export/components/AnVILExplorer/components/ExportEntity/exportEntity";
 import { ExportIcon } from "../../../../components/Export/components/AnVILExplorer/components/ExportMethod/components/ExportIcon/exportIcon";
 import { METADATA_KEY } from "../../../../components/Index/common/entities";
 import { getPluralizedMetadataLabel } from "../../../../components/Index/common/indexTransformer";
+import type { MatchingDonorsCellProps } from "../../../../components/Index/components/MatchingDonorsCell/types";
+import { STUDY_ACTION_LABEL } from "../../../../components/Index/components/StudyActionCell/constants";
+import type { StudyActionCellProps } from "../../../../components/Index/components/StudyActionCell/types";
 import { isProductionEnvironment } from "../../../../config/utils";
+import { humanFileSize } from "../../../../utils/fileSize";
 import { ANVIL_TABLE_PREFIX, IGNORED_NON_VERBATIM_TABLES } from "./constants";
 import { SUMMARY_DISPLAY_TEXT } from "./summaryMapper/constants";
 import { mapExportSummary } from "./summaryMapper/summaryMapper";
@@ -298,6 +304,20 @@ export const buildCohortDownloadSectionProps = (
 };
 
 /**
+ * Build props for the dataset access StatusChip component ("Granted" or "Required") from the given datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the StatusChip component.
+ */
+export const buildDatasetAccess = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.StatusChip> => {
+  return {
+    color: getDatasetAccessColor(datasetsResponse),
+    label: getDatasetAccessStatus(datasetsResponse),
+  };
+};
+
+/**
  * Returns AccessibilityBadge component from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns model to be used as props for the AccessibilityBadge component.
@@ -309,6 +329,20 @@ export function buildDatasetAccessibilityBadge(
   const fadeProps = getAccessibleTransition(datasetsResponse);
   return { badgeProps, fadeProps };
 }
+
+/**
+ * Build props for the dataset consent group NTagCell component from the given datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the NTagCell component.
+ */
+export const buildDatasetConsentGroups = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.NTagCell> => {
+  return {
+    label: getPluralizedMetadataLabel(METADATA_KEY.CONSENT_CODE),
+    values: getConsentGroup(datasetsResponse),
+  };
+};
 
 /**
  * Build props for Description component from the given entity response.
@@ -650,6 +684,20 @@ export const buildDatasetIdentity = (
 };
 
 /**
+ * Build props for the dataset identifier (dbGaP ID) NTagCell component from the given datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the NTagCell component.
+ */
+export const buildDatasetIdentifiers = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.NTagCell> => {
+  return {
+    label: getPluralizedMetadataLabel(METADATA_KEY.DBGAP_ID),
+    values: getDatasetRegisteredIdentifiers(datasetsResponse),
+  };
+};
+
+/**
  * Build dataset ID NTagCell component from the given entity response.
  * @param response - Response model return from Azul that includes aggregated datasets.
  * @returns model to be used as props for theNTagCell component.
@@ -664,6 +712,35 @@ export const buildDatasetIds = (
 };
 
 /**
+ * Build props for the dataset Link component, linking the dataset title to its detail page, from the given datasets
+ * response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the Link component.
+ */
+export const buildDatasetLink = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.Link> => {
+  return {
+    label: getDatasetTitle(datasetsResponse),
+    url: buildDatasetPath(datasetsResponse),
+  };
+};
+
+/**
+ * Build props for the MatchingDonorsCell component from the given datasets response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the MatchingDonorsCell component.
+ */
+export const buildDatasetMatchingDonors = (
+  datasetsResponse: DatasetsResponse
+): MatchingDonorsCellProps => {
+  return {
+    accessible: isDatasetAccessible(datasetsResponse),
+    title: getDatasetTitle(datasetsResponse),
+  };
+};
+
+/**
  * Build path to dataset from the given datasets response.
  * @param datasetsResponse - Response model return from datasets API.
  * @returns path to the dataset.
@@ -672,6 +749,22 @@ export function buildDatasetPath(datasetsResponse: DatasetsResponse): string {
   const datasetId = getDatasetEntryId(datasetsResponse);
   return `/datasets/${datasetId}`;
 }
+
+/**
+ * Build props for the dataset size BasicCell component, the total size of the dataset's files, from the given datasets
+ * response.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the BasicCell component.
+ */
+export const buildDatasetSize = (
+  datasetsResponse: DatasetsResponse
+): React.ComponentProps<typeof C.BasicCell> => {
+  const size = datasetsResponse.files.reduce(
+    (total, { file_size }) => total + file_size,
+    0
+  );
+  return { value: humanFileSize(size) };
+};
 
 /**
  * Build props for dataset ExportToTerra component.
@@ -1216,6 +1309,30 @@ export const buildReportedEthnicities = (
   return {
     label: getPluralizedMetadataLabel(METADATA_KEY.REPORTED_ETHNICITY),
     values: getAggregatedReportedEthnicities(datasetsResponse),
+  };
+};
+
+/**
+ * Build props for the StudyActionCell component from the given datasets response: "Build cohort", linking to the
+ * dataset's detail page, for a dataset the user can open; otherwise "Get access", linking to the dataset's dbGaP access
+ * request, and disabled when the dataset has no dbGaP ID.
+ * @param datasetsResponse - Response model return from datasets API.
+ * @returns model to be used as props for the StudyActionCell component.
+ */
+export const buildStudyAction = (
+  datasetsResponse: DatasetsResponse
+): StudyActionCellProps => {
+  if (isDatasetAccessible(datasetsResponse)) {
+    return {
+      buttonProps: BUTTON_PRESETS.SECONDARY_OUTLINED,
+      label: STUDY_ACTION_LABEL.BUILD_COHORT,
+      url: buildDatasetPath(datasetsResponse),
+    };
+  }
+  return {
+    buttonProps: BUTTON_PRESETS.PRIMARY_CONTAINED,
+    label: STUDY_ACTION_LABEL.GET_ACCESS,
+    url: getDbGapAccessUrl(datasetsResponse),
   };
 };
 

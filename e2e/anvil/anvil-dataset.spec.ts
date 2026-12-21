@@ -1,6 +1,7 @@
 import { Locator, Page, Request, test } from "@playwright/test";
 import { ANVIL_CMG_CATEGORY_KEY } from "../../site-config/anvil-cmg/category";
 import { ROUTES } from "../../site-config/anvil-cmg/dev/export/routes";
+import { ENTITY_ROUTE } from "../../site-config/anvil-cmg/dev/index/constants";
 import { MUI_CLASSES } from "../features/common/constants";
 import { getCard, getHeadingWithText } from "../features/common/locators";
 import {
@@ -19,11 +20,23 @@ const { describe } = test;
 
 const API_ENDPOINT_SUMMARY = "summary";
 
-describe("Dataset", () => {
-  test.beforeEach(async ({ page }) => {
-    await goToDatasetsList(page);
-  });
+/**
+ * The list each access is picked from: My studies lists only datasets the user can open, so a dataset the user can't
+ * open comes from Find studies. Each list's dataset title link is in a different column.
+ */
+const DATASET_LIST: Record<DatasetAccess, { linkCell: string; route: string }> =
+  {
+    [CHIP_TEXT_ACCESS_GRANTED]: {
+      linkCell: "first-child",
+      route: ENTITY_ROUTE.DATASETS,
+    },
+    [CHIP_TEXT_ACCESS_REQUIRED]: {
+      linkCell: "nth-child(2)",
+      route: ENTITY_ROUTE.ALL_STUDIES,
+    },
+  };
 
+describe("Dataset", () => {
   test("hides request access button when only duos would apply", async ({
     page,
   }) => {
@@ -213,21 +226,13 @@ function getLinkWithText(page: Page, buttonText: string): Locator {
 }
 
 /**
- * Navigate to the datasets list.
- * @param page - Playwright page object.
- */
-async function goToDatasetsList(page: Page): Promise<void> {
-  if (page.url() !== "/") {
-    await page.goto("/");
-  }
-}
-
-/**
- * Select a dataset with the given access from the datasets list and navigate to it.
+ * Select a dataset with the given access from its list (see DATASET_LIST) and navigate to it.
  * @param page - Playwright page object.
  * @param access - The access of the dataset, either "Granted" or "Required"
  */
 async function goToDataset(page: Page, access: DatasetAccess): Promise<void> {
+  const { linkCell, route } = DATASET_LIST[access];
+  await page.goto(`/${route}`);
   // Find a dataset that user has access to.
   const datasetRow = page
     .locator(
@@ -236,7 +241,7 @@ async function goToDataset(page: Page, access: DatasetAccess): Promise<void> {
     .first();
   await expect(datasetRow).toBeVisible(); // Confirm at least one dataset has been found.
   const datasetLink = datasetRow.locator(
-    `${MUI_CLASSES.TABLE_CELL}:first-child a`
+    `${MUI_CLASSES.TABLE_CELL}:${linkCell} a`
   );
   const datasetTitle = await datasetLink.innerText();
   await datasetLink.click();
@@ -245,9 +250,7 @@ async function goToDataset(page: Page, access: DatasetAccess): Promise<void> {
   await page.waitForSelector(`h1:has-text("${datasetTitle}")`);
   // Wait for the detail page's replace that adds `?list=`; navigating on before it lands lets it overwrite the
   // next navigation. See DataBiosphere/findable-ui#1271.
-  await expect(page).toHaveURL(
-    (url) => url.searchParams.get("list") === "datasets"
-  );
+  await expect(page).toHaveURL((url) => url.searchParams.get("list") === route);
 }
 
 /**

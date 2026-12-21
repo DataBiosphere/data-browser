@@ -22,14 +22,27 @@ const ENTITIES = {
   FILES: { name: "Files", url: "/files" },
 };
 
-const FACET_NAMES = Object.values(ANVIL_CMG_CATEGORY_NAMES);
+// Find studies isn't a My studies tab and doesn't share their filters, so it stays out of ENTITIES.
+const FIND_STUDIES = { name: "Find studies", url: "/all-studies" };
+
+// Find studies has every filter; the My studies tabs have every filter but Access, as they list only datasets the user
+// can open.
+const FIND_STUDIES_FACET_NAMES = Object.values(ANVIL_CMG_CATEGORY_NAMES);
+const MY_STUDIES_FACET_NAMES = FIND_STUDIES_FACET_NAMES.filter(
+  (name) => name !== ANVIL_CMG_CATEGORY_NAMES.ACCESS
+);
 
 test.describe("AnVIL CMG filters", () => {
   // Two representative entities: the filter sidebar is the same component
   // across all entity pages, so per-entity coverage of the sidebar UI itself
   // is mostly redundant. Files and Donors give us opposite-shape data backing
   // (file-level rows vs donor-level rows) for catching entity-specific empties.
-  for (const entity of [ENTITIES.FILES, ENTITIES.DONORS]) {
+  // Find studies is checked too, as it has its own filters.
+  for (const [entity, facetNames] of [
+    [ENTITIES.FILES, MY_STUDIES_FACET_NAMES],
+    [ENTITIES.DONORS, MY_STUDIES_FACET_NAMES],
+    [FIND_STUDIES, FIND_STUDIES_FACET_NAMES],
+  ] as const) {
     test(`every filter on the ${entity.name} page is listed and opens`, async ({
       page,
     }) => {
@@ -38,10 +51,10 @@ test.describe("AnVIL CMG filters", () => {
 
       // Strict match — catches both missing AND unexpected filters.
       const names = await getFilterNames(filters);
-      expect([...names].sort()).toEqual([...FACET_NAMES].sort());
+      expect([...names].sort()).toEqual([...facetNames].sort());
 
       // Each opens with at least one option and closes cleanly.
-      for (const filterName of FACET_NAMES) {
+      for (const filterName of facetNames) {
         await openFilterDropdown(filters, filterName);
         await expect(firstFilterItem(page)).toBeVisible();
         await closeFilterPopover(page);

@@ -28,6 +28,12 @@ import { ENTITY_ROUTE } from "./constants";
  */
 export const datasetsEntityConfig: EntityConfig<DatasetsResponse> = {
   apiPath: "index/datasets",
+  // My studies lists only the datasets the user can open.
+  apiRequestParams: {
+    filters: [
+      { categoryKey: ANVIL_CMG_CATEGORY_KEY.ACCESSIBLE, value: [true] },
+    ],
+  },
   detail: {
     detailOverviews: ["Overview"],
     staticLoad: true,
