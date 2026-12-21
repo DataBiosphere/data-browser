@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.9.1](https://github.com/DataBiosphere/data-browser/compare/v3.9.0...v3.9.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* drop zero-count analytics rows, merge trailing-slash pages and fix empty engagement ([#5174](https://github.com/DataBiosphere/data-browser/issues/5174)) ([#5184](https://github.com/DataBiosphere/data-browser/issues/5184)) ([dc4a6ca](https://github.com/DataBiosphere/data-browser/commit/dc4a6ca6678b96e01cee3e8ab18915dfdeae75b6))
+* group analytics outbound links that differ only in letter case into one row ([#5181](https://github.com/DataBiosphere/data-browser/issues/5181)) ([#5182](https://github.com/DataBiosphere/data-browser/issues/5182)) ([37f8f7b](https://github.com/DataBiosphere/data-browser/commit/37f8f7b902537152d8ebf32c9f8e78a5d102a2eb))
+
+
+### Chores
+
+* **deps-dev:** bump semver from 7.7.4 to 7.8.6 ([#5192](https://github.com/DataBiosphere/data-browser/issues/5192)) ([79061ad](https://github.com/DataBiosphere/data-browser/commit/79061addf6e8f9fd42de05736ea1295825acbeab))
+* move to Node 26 and upgrade `eslint-plugin-sonarjs` to v4 ([#5178](https://github.com/DataBiosphere/data-browser/issues/5178)) ([#5187](https://github.com/DataBiosphere/data-browser/issues/5187)) ([b46295f](https://github.com/DataBiosphere/data-browser/commit/b46295fd66af8b670a923bcc574495531d7d8308))
+* upgrade findable-ui to v65 and MUI to v9 ([#5177](https://github.com/DataBiosphere/data-browser/issues/5177)) ([#5185](https://github.com/DataBiosphere/data-browser/issues/5185)) ([853d252](https://github.com/DataBiosphere/data-browser/commit/853d2525abba55417cb2364baf37ce92e2e38307))
+* upgrade findable-ui to v66 ([#5190](https://github.com/DataBiosphere/data-browser/issues/5190)) ([#5191](https://github.com/DataBiosphere/data-browser/issues/5191)) ([2d44b1b](https://github.com/DataBiosphere/data-browser/commit/2d44b1b978dafcd217d453795de83467fe2ae201))
+* upgrade findable-ui to v67 ([#5193](https://github.com/DataBiosphere/data-browser/issues/5193)) ([#5194](https://github.com/DataBiosphere/data-browser/issues/5194)) ([1b5032f](https://github.com/DataBiosphere/data-browser/commit/1b5032fc4845bb71ae236b10d43244a5f6e7c7d9))
+
+
+### Tests
+
+* move the AnVIL export alignment check into a `toHaveAlignedExportSections` matcher ([#5186](https://github.com/DataBiosphere/data-browser/issues/5186)) ([#5189](https://github.com/DataBiosphere/data-browser/issues/5189)) ([6013842](https://github.com/DataBiosphere/data-browser/commit/6013842986b0ad53fe8d49547085360e020223cd))
+
 ## [3.9.0](https://github.com/DataBiosphere/data-browser/compare/v3.8.1...v3.9.0) (2026-12-10)
 
 
