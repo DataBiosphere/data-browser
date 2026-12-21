@@ -9,7 +9,7 @@ import { JSX } from "react";
 import { StudyActionCellProps } from "./types";
 
 /**
- * Study action cell: a button to build a cohort from, or get access to, the dataset.
+ * Study action cell: a button to view, or get access to, the dataset.
  * An internal URL navigates in the app; an external URL opens in a new tab; with no URL, the button is disabled.
  * @param props - Component props.
  * @param props.buttonProps - Button props, e.g. its color and variant.

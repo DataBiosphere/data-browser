@@ -39,14 +39,15 @@ test.describe("AnVIL studies, signed out", () => {
     await expect(required).toBeVisible();
   });
 
-  test("links Build cohort to the dataset and shows its matching donor count", async ({
+  test("links View to the dataset and shows its matching donor count", async ({
     page,
   }) => {
     await goToList(page, ENTITY_ROUTE.ALL_STUDIES);
     const row = getRows(page, CHIP_TEXT_ACCESS_GRANTED).first();
-    await expect(
-      row.getByRole("link", { name: "Build cohort" })
-    ).toHaveAttribute("href", /^\/datasets\/[0-9a-f-]+$/);
+    await expect(row.getByRole("link", { name: "View" })).toHaveAttribute(
+      "href",
+      /^\/datasets\/[0-9a-f-]+$/
+    );
     await expect(row.locator(MATCHING_DONORS_CELL)).toHaveText(/^[\d,]+$/);
   });
 

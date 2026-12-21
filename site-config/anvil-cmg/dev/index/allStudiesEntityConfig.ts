@@ -46,7 +46,9 @@ export const allStudiesEntityConfig: EntityConfig<DatasetsResponse> = {
         enableSorting: false,
         header: ALL_STUDIES_COLUMN.ACTION.HEADER,
         id: ALL_STUDIES_COLUMN.ACTION.ID,
-        width: "auto",
+        // Fixed to fit the wider "Get access" button and the cell's padding, so the column doesn't change width with the
+        // rows shown, or with no rows.
+        width: "144px",
       },
       {
         // Pinned, so a collapsed row on a narrow screen shows the dataset's title, not the action button.

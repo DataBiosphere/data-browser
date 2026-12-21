@@ -1313,7 +1313,7 @@ export const buildReportedEthnicities = (
 };
 
 /**
- * Build props for the StudyActionCell component from the given datasets response: "Build cohort", linking to the
+ * Build props for the StudyActionCell component from the given datasets response: "View", linking to the
  * dataset's detail page, for a dataset the user can open; otherwise "Get access", linking to the dataset's dbGaP access
  * request, and disabled when the dataset has no dbGaP ID.
  * @param datasetsResponse - Response model return from datasets API.
@@ -1325,7 +1325,7 @@ export const buildStudyAction = (
   if (isDatasetAccessible(datasetsResponse)) {
     return {
       buttonProps: BUTTON_PRESETS.SECONDARY_OUTLINED,
-      label: STUDY_ACTION_LABEL.BUILD_COHORT,
+      label: STUDY_ACTION_LABEL.VIEW,
       url: buildDatasetPath(datasetsResponse),
     };
   }

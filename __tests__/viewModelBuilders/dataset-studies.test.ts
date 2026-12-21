@@ -41,10 +41,10 @@ const createMockDatasetsResponse = (
   }) as DatasetsResponse;
 
 describe("buildStudyAction", () => {
-  it("links Build cohort to the dataset page for a dataset the user can open", () => {
+  it("links View to the dataset page for a dataset the user can open", () => {
     expect(buildStudyAction(createMockDatasetsResponse())).toEqual({
       buttonProps: BUTTON_PRESETS.SECONDARY_OUTLINED,
-      label: "Build cohort",
+      label: "View",
       url: `/datasets/${DATASET_ID}`,
     });
   });
