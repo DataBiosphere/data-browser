@@ -13,6 +13,7 @@ import {
   ActivityType,
   BioSampleEntityResponse,
   DatasetEntityResponse,
+  DonorDataset,
   DonorEntityResponse,
   DonorSpecies,
   FileEntityResponse,
@@ -107,6 +108,7 @@ export type SummaryResponse = {
   biosampleCount: number;
   datasetCount: number;
   donorCount: number;
+  donorDatasets: DonorDataset[];
   donorSpecies: DonorSpecies[];
   fileCount: number;
   fileFormats: FileFormat[];

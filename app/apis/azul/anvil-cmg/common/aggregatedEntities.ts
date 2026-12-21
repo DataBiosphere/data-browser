@@ -92,6 +92,7 @@ export interface AggregatedFile {
   data_modality: (string | null)[];
   file_format: string[];
   file_id: string;
+  file_size: number;
   file_type: string;
 }
 

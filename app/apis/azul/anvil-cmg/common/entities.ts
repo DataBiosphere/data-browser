@@ -61,6 +61,15 @@ export interface DatasetEntityResponse {
 }
 
 /**
+ * Model of a dataset's donor count returned from the /index/summary API endpoint: the number of donors in the dataset
+ * that match the current filters.
+ */
+export interface DonorDataset {
+  count: number;
+  dataset: string;
+}
+
+/**
  * Model of core donor value returned from the /index/donors API endpoint.
  */
 export interface DonorEntity {

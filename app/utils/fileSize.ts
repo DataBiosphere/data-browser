@@ -23,6 +23,6 @@ export const humanFileSize = (size: number): string => {
   return (
     Number((size / Math.pow(1024, i)).toFixed(2)) * 1 +
     " " +
-    ["B", "kB", "MB", "GB", "TB"][i]
+    ["B", "kB", "MB", "GB", "TB", "PB"][i]
   );
 };

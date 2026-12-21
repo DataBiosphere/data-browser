@@ -22,6 +22,9 @@ const ENTITIES = {
   FILES: { name: "Files", url: "/files" },
 };
 
+// Find studies isn't a My studies tab, so it stays out of ENTITIES.
+const FIND_STUDIES = { name: "Find studies", url: "/all-studies" };
+
 const FACET_NAMES = Object.values(ANVIL_CMG_CATEGORY_NAMES);
 
 test.describe("AnVIL CMG filters", () => {
@@ -29,7 +32,8 @@ test.describe("AnVIL CMG filters", () => {
   // across all entity pages, so per-entity coverage of the sidebar UI itself
   // is mostly redundant. Files and Donors give us opposite-shape data backing
   // (file-level rows vs donor-level rows) for catching entity-specific empties.
-  for (const entity of [ENTITIES.FILES, ENTITIES.DONORS]) {
+  // Find studies is checked too, as it isn't a My studies tab.
+  for (const entity of [ENTITIES.FILES, ENTITIES.DONORS, FIND_STUDIES]) {
     test(`every filter on the ${entity.name} page is listed and opens`, async ({
       page,
     }) => {

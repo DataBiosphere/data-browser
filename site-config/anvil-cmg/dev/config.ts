@@ -20,8 +20,10 @@ import { authenticationConfig } from "./authentication/authentication";
 import dataDictionary from "./dataDictionary/data-dictionary.json";
 import { exportConfig } from "./export/export";
 import { activitiesEntityConfig } from "./index/activitiesEntityConfig";
+import { allStudiesEntityConfig } from "./index/allStudiesEntityConfig";
 import { biosamplesEntityConfig } from "./index/biosamplesEntityConfig";
 import { mapAccessibleValue, mapDiagnosisValue } from "./index/common/utils";
+import { ENTITY_ROUTE } from "./index/constants";
 import { datasetsEntityConfig } from "./index/datasetsEntityConfig";
 import { donorsEntityConfig } from "./index/donorsEntityConfig";
 import { filesEntityConfig } from "./index/filesEntityConfig";
@@ -169,6 +171,7 @@ export function makeConfig(
     description: DESCRIPTION,
     enableEntitiesView: true,
     entities: [
+      allStudiesEntityConfig,
       datasetsEntityConfig,
       donorsEntityConfig,
       biosamplesEntityConfig,
@@ -194,9 +197,22 @@ export function makeConfig(
       header: {
         announcements,
         authenticationEnabled: true,
-        logo: C.ANVILExplorer({ url: "/datasets" }),
+        logo: C.ANVILExplorer({ url: `/${ENTITY_ROUTE.ALL_STUDIES}` }),
         navigation: [
-          undefined,
+          [
+            { label: "Find studies", url: `/${ENTITY_ROUTE.ALL_STUDIES}` },
+            {
+              label: "My studies",
+              // My studies' other tabs, so the link stays highlighted on them.
+              selectedPatterns: [
+                `^/${ENTITY_ROUTE.DONORS}`,
+                `^/${ENTITY_ROUTE.BIOSAMPLES}`,
+                `^/${ENTITY_ROUTE.ACTIVITIES}`,
+                `^/${ENTITY_ROUTE.FILES}`,
+              ],
+              url: `/${ENTITY_ROUTE.DATASETS}`,
+            },
+          ],
           undefined,
           [
             {
@@ -239,7 +255,7 @@ export function makeConfig(
       },
     },
     portalURL: portalUrl,
-    redirectRootToPath: "/datasets",
+    redirectRootToPath: `/${ENTITY_ROUTE.ALL_STUDIES}`,
     systemStatus: {
       apiPath: `${dataUrl}${APIEndpoints.INDEX_STATUS}`,
       bindResponse: <SystemStatusBindResponseFn>bindSystemStatusResponse,
