@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "html-entities": "^2.3.3",
+    "html-entities": "^2.6.1",
     "node-fetch": "^3.2.10",
     "rehype-stringify": "^10"
   },
